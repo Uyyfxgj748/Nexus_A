@@ -1,0 +1,2 @@
+- [NPM overrides in imported projects](npm-overrides.md) — package installs may rewrite direct versions and trigger EOVERRIDE; preserve the project’s declared dependency and validate the tree afterward.
+- [WhatsApp sound-sticker wire format](sound-sticker-protocol.md) — current Baileys lacks the new fields; the experimental sender uses a scoped protobuf serialization workaround.
