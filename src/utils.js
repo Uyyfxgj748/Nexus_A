@@ -7,7 +7,7 @@ const os = require('os');
 const sharp = require('sharp');
 const axios = require('axios');
 const ffmpeg = require('fluent-ffmpeg');
-const ffmpegPath = require('@ffmpeg-installer/ffmpeg').path;
+const ffmpegPath = require('./plataforma').ffmpegPath();
 ffmpeg.setFfmpegPath(ffmpegPath);
 const botState = require('./botState');
 

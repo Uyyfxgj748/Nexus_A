@@ -16,8 +16,20 @@ const { imagenAWebpFull, inyectarExif, getBuffer } = require('./sticker');
 const { getUsuario } = require('./database');
 
 // ── Registro de fuentes (una sola vez) ──────────────────────────────────────
-const FONT_PATH       = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
-const BRAT_FONT_PATH  = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';   // regular, sin bold
+const { buscarFuente } = require('./plataforma');
+const _FONTS_LOCAL = path.join(__dirname, '..', 'fonts');
+// Orden: VPS/Replit (DejaVu) → fuentes locales del proyecto → fuentes de Android (Termux)
+const FONT_PATH       = buscarFuente([
+    '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
+    path.join(_FONTS_LOCAL, 'DejaVuSans-Bold.ttf'),
+    '/system/fonts/Roboto-Bold.ttf', '/system/fonts/DroidSans-Bold.ttf', '/system/fonts/NotoSans-Bold.ttf',
+    '/system/fonts/Roboto-Regular.ttf', '/system/fonts/DroidSans.ttf'
+]);
+const BRAT_FONT_PATH  = buscarFuente([   // regular, sin bold
+    '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+    path.join(_FONTS_LOCAL, 'DejaVuSans.ttf'),
+    '/system/fonts/Roboto-Regular.ttf', '/system/fonts/DroidSans.ttf', '/system/fonts/NotoSans-Regular.ttf'
+]);
 const EMOJI_FONT_PATH = path.join(__dirname, '..', 'fonts', 'NotoColorEmoji.ttf');
 let fontRegistered = false;
 let bratFontRegistered = false;

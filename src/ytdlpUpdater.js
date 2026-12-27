@@ -3,6 +3,7 @@ const fs    = require('fs');
 const path  = require('path');
 const { execFile } = require('child_process');
 const { promisify } = require('util');
+const { ytdlpPath } = require('./plataforma');
 
 const execFileAsync = promisify(execFile);
 const YTDLP_PATH    = path.join(__dirname, '..', 'yt-dlp');
@@ -37,6 +38,12 @@ function httpGet(url, seguirRedireccion = true) {
 
 async function actualizarYtdlp() {
     try {
+        // Si se usa un yt-dlp externo (Termux: pkg/pip), no se pisa el archivo local.
+        if (path.resolve(ytdlpPath()) !== path.resolve(YTDLP_PATH)) {
+            console.log(`ℹ️  yt-dlp externo (${ytdlpPath()}): actualízalo con 'pkg upgrade yt-dlp' o 'pip install -U yt-dlp'.`);
+            return;
+        }
+
         const versionActual = await obtenerVersionActual();
 
         const rawRelease = await httpGet(API_URL);

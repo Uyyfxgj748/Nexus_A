@@ -1243,17 +1243,19 @@ async function cmdToggleNsfw(sock, jid, groupMetadata, senderJid, args) {
     }
     const opcion = args[0];
     if (!opcion || !['enable', 'disable', 'on', 'off'].includes(opcion)) {
-        await sock.sendMessage(jid, { text: '❌ Uso: #nsfw enable | disable' });
+        await sock.sendMessage(jid, { text: '❌ Uso: *#nsfw enable* (o *on*) | *#nsfw disable* (o *off*)' });
         return;
     }
     const g = getGrupo(jid);
     g.nsfw = opcion === 'enable' || opcion === 'on';
     guardarGrupo(jid, g);
-    const estado = g.nsfw ? 'activado ✅' : 'desactivado ❌';
-    const detalleGacha = g.nsfw
-        ? '_Los rolls del gacha (#rw) mostrarán imágenes de fuentes explícitas (Rule34, Gelbooru)._'
-        : '_Los rolls del gacha (#rw) usarán solo fuentes SFW._';
-    await sock.sendMessage(jid, { text: `🔞 *NSFW ${estado}*\n\n${detalleGacha}` });
+    const texto = g.nsfw
+        ? '🔞 *NSFW activado ✅*\n\nYa pueden usar los comandos +18 en este grupo.\n' +
+          'Usa *#menunsfw* para ver la lista.\n\n' +
+          '_El gacha (#rw) también mostrará imágenes +18 de los personajes._'
+        : '🔞 *NSFW desactivado ❌*\n\nLos comandos +18 ya no están disponibles en este grupo.\n\n' +
+          '_El gacha (#rw) volverá a usar solo imágenes aptas para todo público._';
+    await sock.sendMessage(jid, { text: texto });
 }
 
 async function cmdGroupImage(sock, jid, groupMetadata, senderJid, msg) {

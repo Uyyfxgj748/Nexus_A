@@ -1,4 +1,7 @@
 const axios  = require('axios');
+const http   = require('http');
+const { tipoImagen } = require('./imagenValida');
+const https  = require('https');
 const path   = require('path');
 const fs     = require('fs-extra');
 const os     = require('os');
@@ -16,11 +19,29 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/
 const PIXIV_HISTORY_DIR = path.join(__dirname, '../data/pixiv_history');
 const PIXIV_HISTORY_FILE = path.join(PIXIV_HISTORY_DIR, 'results.json');
 const PIXIV_HISTORY_TTL = 12 * 60 * 60 * 1000;
-const PIXIV_SEARCH_PAGES = 8;
+const PIXIV_SEARCH_PAGES = 4;          // páginas de 30 obras por tipo de búsqueda (se piden en paralelo)
+const PIXIV_CONCURRENCIA = 6;          // peticiones simultáneas máximas a la API de Pixiv
+const PIXIV_CACHE_TTL = 10 * 60 * 1000;
+const PIXIV_CACHE_MAX = 40;
+
+// Un solo cliente HTTP con conexiones persistentes: las descargas de i.pximg.net
+// dejan de repetir el saludo TLS en cada imagen.
+const PIXIV_HTTP = axios.create({
+    httpAgent: new http.Agent({ keepAlive: true, maxSockets: 16 }),
+    httpsAgent: new https.Agent({ keepAlive: true, maxSockets: 16 }),
+});
 const PIXIV_GRAPHIC_TAGS = new Set([
     'guro', 'gore', 'grotesque', 'body_horror', 'horror', 'mutilation',
     'dismemberment', 'disembowelment', 'decapitation', 'amputation',
     'snuff', 'vore', 'cannibalism', 'blood', 'blood_splatter', 'r18g',
+    'グロ', 'リョナ', '猟奇', '欠損', '内臓', '流血',
+]);
+
+// Límite fijo: no se busca ni se envía contenido +18 de personajes con apariencia de menores.
+// (Solo aplica a obras R-18; las generales no se tocan.)
+const PIXIV_MENORES_TAGS = new Set([
+    'loli', 'lolicon', 'shota', 'shotacon', 'toddler', 'underage',
+    'ロリ', 'ロリコン', 'ショタ', 'ショタコン', '幼女', '幼児',
 ]);
 
 fs.ensureDirSync(PIXIV_HISTORY_DIR);
@@ -35,13 +56,24 @@ try {
     pixivHistory = {};
 }
 
-function guardarHistorialPixiv() {
+let _guardadoPendiente = null;
+function _escribirHistorialSync() {
     try {
         fs.writeJsonSync(PIXIV_HISTORY_FILE, pixivHistory, { spaces: 2 });
     } catch (err) {
         console.error('[Pixiv] No se pudo guardar el historial:', err.message);
     }
 }
+function guardarHistorialPixiv() {
+    if (_guardadoPendiente) return;
+    _guardadoPendiente = setTimeout(() => {
+        _guardadoPendiente = null;
+        fs.writeJson(PIXIV_HISTORY_FILE, pixivHistory, { spaces: 2 })
+            .catch(err => console.error('[Pixiv] No se pudo guardar el historial:', err.message));
+    }, 800);
+    if (_guardadoPendiente.unref) _guardadoPendiente.unref();
+}
+process.on('exit', () => { if (_guardadoPendiente) _escribirHistorialSync(); });
 
 function claveHistorialPixiv(query, scope = 'search') {
     return `${scope}:${String(query || '').toLowerCase().trim().replace(/\s+/g, ' ')}`;
@@ -92,10 +124,28 @@ function elegirCandidatosPixiv(items, key) {
 }
 
 function obtenerTagsPixiv(item) {
-    return (item.tags || [])
-        .map(tag => (typeof tag === 'string' ? tag : tag?.name))
-        .filter(Boolean)
-        .map(tag => String(tag).toLowerCase().replace(/\s+/g, '_'));
+    // Cada tag de Pixiv trae { name: '巨乳', translated_name: 'large breasts' }.
+    // Antes solo se miraba `name`, así que las búsquedas en español/inglés descartaban
+    // casi todas las obras encontradas por Pixiv (su tag está en japonés).
+    const nombres = [];
+    for (const tag of item.tags || []) {
+        if (typeof tag === 'string') nombres.push(tag);
+        else if (tag) {
+            if (tag.name) nombres.push(tag.name);
+            if (tag.translated_name) nombres.push(tag.translated_name);
+        }
+    }
+    return nombres.map(tag => String(tag).toLowerCase().replace(/\s+/g, '_'));
+}
+
+function esPixivMenor(item) {
+    return obtenerTagsPixiv(item).some(tag => PIXIV_MENORES_TAGS.has(tag));
+}
+
+function esConsultaMenorPixiv(query) {
+    return String(query || '').toLowerCase()
+        .split(/[\s+_,]+/)
+        .some(token => PIXIV_MENORES_TAGS.has(token));
 }
 
 function esPixivGrafico(item) {
@@ -115,33 +165,217 @@ function tokensBusquedaPixiv(query) {
         .filter(token => token.length > 1 && !['girl', 'girls', 'boy', 'boys', 'anime', 'hentai'].includes(token));
 }
 
-function puntuarCoincidenciaPixiv(item, query) {
-    const tokens = tokensBusquedaPixiv(query);
-    if (!tokens.length) return 1;
+// ── Relevancia ──────────────────────────────────────────────────────────────
+// Cada palabra pedida se compara con TODOS los tags de la obra (nombre original y traducción):
+//   tag igual 1.0 · palabra completa dentro del tag 0.9 · plural/singular 0.85 ·
+//   sinónimo 0.75-0.8 · parte de una palabra larga 0.7 · error de tipeo 0.6 · título 0.45
+// "Cobertura" = promedio de esas coincidencias; las obras que cubren TODA la consulta ganan.
+const PIXIV_PALABRAS_VACIAS = new Set([
+    'the', 'of', 'and', 'or', 'de', 'del', 'la', 'el', 'los', 'las', 'en', 'con', 'un', 'una', 'y',
+    'a', 'r', '18', 'r18', 'girl', 'girls', 'boy', 'boys', 'anime', 'hentai',
+]);
 
-    const tags = obtenerTagsPixiv(item);
-    const textoTags = tags.join(' ');
-    const titulo = String(item.title || '').toLowerCase();
-    let puntuacion = 0;
-    for (const token of tokens) {
-        if (tags.includes(token) || textoTags.includes(token)) puntuacion += 10;
-        else if (titulo.includes(token)) puntuacion += 4;
-    }
-    return puntuacion;
+// Tags parecidos (valen un poco menos que el tag pedido)
+const _SIN_BOOBS = ['breasts', 'large breasts', 'big breasts', 'huge breasts', 'oppai', '巨乳', 'おっぱい'];
+const PIXIV_SINONIMOS = {
+    ass: ['butt', 'big ass', 'large ass', 'ass focus', 'お尻', '尻'],
+    butt: ['ass', 'big ass', 'お尻'],
+    pussy: ['vagina', 'vulva', 'おまんこ', 'まんこ'],
+    milf: ['mature female', 'mature woman', '熟女', '人妻'],
+    boobs: _SIN_BOOBS,
+    tits: _SIN_BOOBS,
+    breasts: ['boobs', 'large breasts', 'big breasts', 'huge breasts', 'oppai', '巨乳', 'おっぱい'],
+    paizuri: ['titfuck', 'パイズリ'],
+    creampie: ['cum inside', '中出し'],
+    neko: ['catgirl', 'cat girl', 'nekomimi', 'cat ears', '猫耳', 'ネコミミ'],
+    catgirl: ['neko', 'cat girl', 'nekomimi', 'cat ears', '猫耳', 'ネコミミ'],
+    femdom: ['female domination', 'dominatrix', '女王様'],
+    trap: ['otoko no ko', 'crossdressing', '男の娘'],
+    ecchi: ['エッチ', 'sexy'],
+    ero: ['エロ', 'erotic'],
+};
+
+const esCJKPixiv = texto => /[\u3040-\u30ff\u3400-\u9fff]/.test(texto);
+
+function palabrasPixiv(texto) {
+    return String(texto || '').normalize('NFKC').toLowerCase()
+        .split(/[^\p{L}\p{N}]+/u)
+        .filter(Boolean);
 }
 
-function filtrarYOrdenarPixiv(items, query, { adulto = false } = {}) {
+function singularPixiv(palabra) {
+    return palabra.length > 3 ? palabra.replace(/(es|s)$/, '') : palabra;
+}
+
+// Coeficiente de Dice sobre pares de letras (tolera errores de tipeo)
+function diceCoefPixiv(a, b) {
+    if (a === b) return 1;
+    if (a.length < 2 || b.length < 2) return 0;
+    const pares = texto => {
+        const mapa = new Map();
+        for (let i = 0; i < texto.length - 1; i++) {
+            const par = texto.slice(i, i + 2);
+            mapa.set(par, (mapa.get(par) || 0) + 1);
+        }
+        return mapa;
+    };
+    const A = pares(a);
+    const B = pares(b);
+    let comunes = 0;
+    for (const [par, n] of A) comunes += Math.min(n, B.get(par) || 0);
+    return (2 * comunes) / (a.length - 1 + b.length - 1);
+}
+
+function prepararConsultaPixiv(query) {
+    const tokens = [...new Set(
+        palabrasPixiv(normalizarBusquedaPixiv(query))
+            .filter(t => (t.length > 1 || esCJKPixiv(t)) && !PIXIV_PALABRAS_VACIAS.has(t))
+    )];
+    const sinonimos = tokens.map(t => (PIXIV_SINONIMOS[t] || []).map(x => palabrasPixiv(x).join(' ')));
+    const bigramas = [];
+    for (let i = 0; i < tokens.length - 1; i++) bigramas.push([tokens[i], tokens[i + 1]]);
+    return { tokens, sinonimos, bigramas };
+}
+
+function similitudPalabraPixiv(token, tag) {
+    if (tag.texto === token) return 1;
+    if (tag.palabras.includes(token)) return 0.9;
+    const base = singularPixiv(token);
+    if (tag.palabras.some(w => singularPixiv(w) === base)) return 0.85;
+    if ((token.length >= 5 || esCJKPixiv(token)) && tag.texto.includes(token)) return 0.7;
+    if (token.length >= 6) {
+        for (const w of tag.palabras) {
+            if (w.length >= 5 && diceCoefPixiv(token, w) >= 0.85) return 0.6;
+        }
+    }
+    return 0;
+}
+
+function similitudSinonimoPixiv(sinonimo, tag) {
+    if (!sinonimo) return 0;
+    if (tag.texto === sinonimo) return 0.8;
+    if (tag.palabras.includes(sinonimo)) return 0.75;
+    if (sinonimo.length >= 4 && tag.texto.includes(sinonimo)) return 0.7;
+    return 0;
+}
+
+function tagsNormalizadosPixiv(item) {
+    const lista = [];
+    for (const tag of item.tags || []) {
+        const nombres = typeof tag === 'string' ? [tag] : [tag?.name, tag?.translated_name];
+        for (const nombre of nombres) {
+            const palabras = palabrasPixiv(nombre);
+            if (palabras.length) lista.push({ texto: palabras.join(' '), palabras });
+        }
+    }
+    return lista;
+}
+
+function evaluarCoincidenciaPixiv(item, consulta) {
+    const bookmarks = Number(item.total_bookmarks) || 0;
+    const popularidad = Math.min(10, Math.log10(1 + bookmarks) * 2.5);   // desempate suave: 0-10
+    if (!consulta.tokens.length) return { puntos: 100 + popularidad, cobertura: 1 };
+
+    const tags = tagsNormalizadosPixiv(item);
+    const tituloPalabras = palabrasPixiv(item.title);
+    let suma = 0;
+    consulta.tokens.forEach((token, i) => {
+        let mejor = 0;
+        for (const tag of tags) {
+            let sim = similitudPalabraPixiv(token, tag);
+            if (sim < 1) {
+                for (const sin of consulta.sinonimos[i]) sim = Math.max(sim, similitudSinonimoPixiv(sin, tag));
+            }
+            if (sim > mejor) mejor = sim;
+            if (mejor === 1) break;
+        }
+        if (mejor < 0.45 && tituloPalabras.includes(token)) mejor = 0.45;
+        suma += mejor;
+    });
+    const cobertura = suma / consulta.tokens.length;
+
+    // Bonus: palabras seguidas que aparecen juntas en un tag ("miku nakano" o "nakano miku")
+    let bonus = 0;
+    for (const [a, b] of consulta.bigramas) {
+        if (tags.some(t => t.texto.includes(`${a} ${b}`) || t.texto.includes(`${b} ${a}`))) bonus += 12;
+    }
+    return { puntos: Math.round((cobertura * 100 + Math.min(bonus, 24) + popularidad) * 10) / 10, cobertura };
+}
+
+function puntuarCoincidenciaPixiv(item, query) {
+    return evaluarCoincidenciaPixiv(item, prepararConsultaPixiv(query)).puntos;
+}
+
+// Copias con `_puntos` y `_cob` (cobertura 0-1) calculados contra la consulta ORIGINAL, de mejor a peor.
+// Son copias para no ensuciar los objetos que viven en la caché.
+function puntuarCandidatosPixiv(items, query) {
+    const consulta = prepararConsultaPixiv(query);
+    return items
+        .map(item => {
+            const r = evaluarCoincidenciaPixiv(item, consulta);
+            return { ...item, _puntos: r.puntos, _cob: r.cobertura };
+        })
+        .sort((a, b) => b._puntos - a._puntos);
+}
+
+// Las mejores: las que están a menos de un 20% de la mejor puntuación (máx. 30)
+function poolDePuntuadosPixiv(puntuados) {
+    const mejor = puntuados[0]?._puntos || 0;
+    let pool = puntuados.filter(c => c._puntos >= mejor * 0.8).slice(0, 30);
+    if (pool.length < 6) pool = puntuados.slice(0, 12);
+    return pool;
+}
+
+function poolRelevantePixiv(items, query) {
+    return poolDePuntuadosPixiv(puntuarCandidatosPixiv(items, query));
+}
+
+// Orden de envío: obras nuevas del grupo más relevante (en desorden, para variar) →
+// obras nuevas bastante relevantes → lo ya usado hace más tiempo. Así siempre sale algo muy parecido a lo pedido.
+function elegirPorRelevanciaPixiv(puntuados, key) {
+    if (!puntuados.length) return [];
+    const mejor = puntuados[0]._puntos || 0;
+    const pool = poolDePuntuadosPixiv(puntuados);
+    const idsPool = new Set(pool.map(c => String(c.id)));
+    const usados = obtenerHistorialReciente(key);
+    const fechas = new Map(usados.map(i => [String(i.id), Number(i.usadoEn || 0)]));
+    const esNuevo = c => !fechas.has(String(c.id));
+
+    const nuevosPool = pool.filter(esNuevo);
+    const aceptables = puntuados.filter(c => !idsPool.has(String(c.id)) && esNuevo(c) && c._puntos >= mejor * 0.5);
+    const reusados = pool.filter(c => !esNuevo(c)).sort((a, b) => fechas.get(String(a.id)) - fechas.get(String(b.id)));
+    return [...mezclarPixiv(nuevosPool), ...aceptables, ...reusados];
+}
+
+// Consultas de más a menos específica: completa → pares seguidos ("miku nakano") → palabras sueltas largas.
+// Se detiene en cuanto hay suficientes obras que cubran toda la consulta.
+function consultasRelajadasPixiv(limpio) {
+    const t = limpio.split(' ').filter(Boolean);
+    if (t.length <= 1) return [limpio];
+    const lista = [limpio];
+    for (let i = 0; i < t.length - 1 && lista.length < 3; i++) lista.push(`${t[i]} ${t[i + 1]}`);
+    [...t].sort((a, b) => b.length - a.length).slice(0, 2).forEach(w => lista.push(w));
+    return [...new Set(lista)].slice(0, 5);
+}
+
+function filtrarYOrdenarPixiv(items, query, { adulto = false, general = false } = {}) {
     const validos = items.filter(item => {
         if (esPixivGrafico(item)) return false;
+        if (Number(item.x_restrict) >= 1 && esPixivMenor(item)) return false;
         if (adulto && Number(item.x_restrict) !== 1) return false;
+        if (general && Number(item.x_restrict) !== 0) return false;
         return true;
     });
-    const puntuados = validos
-        .map(item => ({ item, puntuacion: puntuarCoincidenciaPixiv(item, query) }))
-        .filter(({ puntuacion }) => puntuacion > 0);
-    return puntuados
-        .sort((a, b) => b.puntuacion - a.puntuacion)
-        .map(({ item }) => item);
+    const consulta = prepararConsultaPixiv(query);
+    for (const item of validos) {
+        const r = evaluarCoincidenciaPixiv(item, consulta);
+        item._puntos = r.puntos;
+        item._cob = r.cobertura;
+    }
+    // Si casi nada coincide (tags en japonés, títulos raros) se confía en Pixiv en vez de devolver vacío.
+    const conCoincidencia = validos.filter(item => item._cob > 0);
+    const lista = conCoincidencia.length >= 5 ? conCoincidencia : validos;
+    return lista.sort((a, b) => b._puntos - a._puntos);
 }
 
 function consultasAlternativasPixiv(query) {
@@ -223,15 +457,18 @@ function esUrl(texto) {
 
 // ── Descargar imagen como Buffer pasando el Referer de Pixiv ─────────────
 async function descargarImagenPixiv(url) {
-    const res = await axios.get(url, {
+    const res = await PIXIV_HTTP.get(url, {
         responseType: 'arraybuffer',
-        timeout: 30_000,
+        timeout: 20_000,
         headers: {
             'User-Agent': UA,
             'Referer': 'https://www.pixiv.net/',
         },
     });
-    return Buffer.from(res.data);
+    const buffer = Buffer.from(res.data);
+    // Si Pixiv/Cloudflare responde con una página de error, no se manda como imagen
+    if (!tipoImagen(buffer)) throw new Error('la respuesta no es una imagen');
+    return buffer;
 }
 
 // ── Fallback: phixiv (sin token, solo por link) ───────────────────────────
@@ -326,34 +563,46 @@ function construirCaption(illust) {
 // ════════════════════════════════════════════════════════════════════════════
 //  COMANDO PRINCIPAL: #pixiv / #px
 // ════════════════════════════════════════════════════════════════════════════
-async function cmdPixiv(sock, jid, args) {
+async function cmdPixiv(sock, jid, args, { nsfw = false } = {}) {
     if (!args.length) {
         await sock.sendMessage(jid, {
             text: [
-                '🎨 *#pixiv — Pixiv para WhatsApp*',
+                '🎨 *#pixiv / #px*',
                 '',
-                '• *#pixiv <link>*  → descarga la imagen o video Ugoira',
-                '• *#pixiv <nombre>* → busca ilustraciones',
-                '• *#pixiv video [tag]* → busca y descarga un Ugoira',
+                '• *#px <nombre>* → 1 imagen',
+                '• *#px album <nombre>* → info + fotos en cascada',
+                '• *#px info <nombre>* → lista larga de resultados',
+                '• *#px pdf <nombre>* → PDF con todas las páginas',
+                '• *#px video <nombre>* → video / ugoira',
+                '• *#px <link o ID>* → descarga directa',
                 '',
                 '_Ejemplos:_',
-                '#pixiv https://www.pixiv.net/artworks/12345678',
-                '#pixiv hatsune miku',
+                '#px miku',
+                '#px album rem',
+                '#px pdf hatsune miku',
             ].join('\n'),
         });
         return;
     }
 
     const entrada = args.join(' ').trim();
-    const illustId = extraerIdPixiv(entrada);
-    const modoVideo = /^(video|videos|ugoira)$/i.test(args[0] || '');
+    const illustId = extraerIdPixiv(entrada) || extraerIdPixiv(args.slice(1).join(' '));
+    const primerArg = (args[0] || '').toLowerCase();
+    const modoVideo = /^(video|videos|ugoira)$/i.test(primerArg);
+    const modoAlbum = /^(album|fotos|photos|galeria)$/i.test(primerArg);
+    const modoPdf   = /^(pdf|todas|all|completo)$/i.test(primerArg);
+    const modoInfo  = /^(info|informacion|lista)$/i.test(primerArg);
 
     if (illustId || esUrl(entrada)) {
         await manejarDescargaPixiv(sock, jid, illustId || entrada);
     } else if (modoVideo) {
-        await manejarBusquedaVideoPixiv(sock, jid, args.slice(1).join(' ').trim() || 'video');
+        await manejarBusquedaVideoPixiv(sock, jid, args.slice(1).join(' ').trim() || 'video', { nsfw });
+    } else if (modoInfo) {
+        await manejarBusquedaPixiv(sock, jid, args.slice(1).join(' ').trim(), { nsfw, modo: 'info' });
+    } else if (modoAlbum || modoPdf) {
+        await manejarBusquedaPixiv(sock, jid, args.slice(1).join(' ').trim(), { nsfw, modo: modoPdf ? 'pdf' : 'album' });
     } else {
-        await manejarBusquedaPixiv(sock, jid, entrada);
+        await manejarBusquedaPixiv(sock, jid, entrada, { nsfw, modo: 'single' });
     }
 }
 
@@ -600,20 +849,54 @@ async function crearVideoUgoira(illustId) {
     }
 }
 
-async function buscarVideoPixiv(query) {
+async function buscarVideoPixiv(query, { adulto = false, general = false } = {}) {
+    if (adulto && esConsultaMenorPixiv(query)) return null;   // límite fijo
     const cliente = await obtenerCliente();
     if (!cliente) return null;
     // Si el usuario escribe solamente `#px video`, conservar "video" como
     // tag de Pixiv en vez de dejar una consulta vacía.
     const limpio = normalizarBusquedaPixiv(query);
     const consulta = limpio || 'video';
-    const resultados = limpio
-        ? await buscarVariantesPixiv(cliente, limpio, { sort: 'popular_desc' })
-        : await buscarResultadosPixiv(cliente, 'video', { sort: 'popular_desc' });
-    const candidatos = filtrarYOrdenarPixiv(resultados, consulta)
-        .filter(item => item.type === 'ugoira');
+
+    const keyCache = `video:${adulto ? 'a' : general ? 'g' : 'x'}:${consulta.toLowerCase()}`;
+    let candidatos = cacheLeerPixiv(keyCache);
+    if (!candidatos) {
+        // "うごイラ" es el tag con el que se publican los Ugoira en Pixiv.
+        const pasadas = adulto ? ['R-18 うごイラ', 'R-18', undefined] : ['うごイラ', undefined];
+        let ultimoError = null;
+        candidatos = [];
+        for (const etiquetaExtra of pasadas) {
+            try {
+                const resultados = limpio
+                    ? await buscarVariantesPixiv(cliente, limpio, { sort: 'popular_desc', etiquetaExtra })
+                    : await buscarResultadosPixiv(cliente, etiquetaExtra || 'うごイラ', { sort: 'popular_desc' });
+                candidatos = filtrarYOrdenarPixiv(resultados, limpio, { adulto, general })
+                    .filter(item => item.type === 'ugoira')
+                    .filter(item => {
+                        const tags = (item.tags || []).map(t => (typeof t === 'string' ? t : t.name || '').toLowerCase()).join(' ');
+                        const title = (item.title || '').toLowerCase();
+                        const text = (tags + ' ' + title).replace(/\s+/g, ' ');
+                        if (/\b3d\b|3dcg|render|blender|cinema ?4d|maya|unity|unreal|mmorpg|vrchat|koikatsu|illustrio/.test(text)) return false;
+                        if (item.total_bookmarks && item.total_bookmarks < 30) return false;
+                        return true;
+                    });
+            } catch (err) {
+                ultimoError = err;
+            }
+            if (candidatos.length) break;
+        }
+        if (!candidatos.length && ultimoError) throw ultimoError;
+        candidatos = candidatos.slice(0, 300).map(compactarPixiv);
+        // Shuffle to avoid always the same
+        for (let i = candidatos.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [candidatos[i], candidatos[j]] = [candidatos[j], candidatos[i]];
+        }
+        if (candidatos.length) cacheGuardarPixiv(keyCache, candidatos);
+    }
+
     const key = claveHistorialPixiv(consulta, 'video');
-    for (const candidato of elegirCandidatosPixiv(candidatos, key)) {
+    for (const candidato of elegirPorRelevanciaPixiv(puntuarCandidatosPixiv(candidatos, limpio), key)) {
         try {
             const video = await crearVideoUgoira(candidato.id);
             if (video) {
@@ -635,7 +918,7 @@ async function buscarVideoPixiv(query) {
     return null;
 }
 
-async function manejarBusquedaVideoPixiv(sock, jid, query) {
+async function manejarBusquedaVideoPixiv(sock, jid, query, { nsfw = false } = {}) {
     const cliente = await obtenerCliente();
     if (!cliente) {
         await sock.sendMessage(jid, {
@@ -648,9 +931,11 @@ async function manejarBusquedaVideoPixiv(sock, jid, query) {
         return;
     }
 
-    await sock.sendMessage(jid, { text: `🎞️ Buscando un Ugoira en Pixiv: *${query}*...` });
+    // Silenciado para mandar solo el video
     try {
-        const resultado = await buscarVideoPixiv(query);
+        let resultado = null;
+        if (nsfw) resultado = await buscarVideoPixiv(query, { adulto: true });
+        if (!resultado) resultado = await buscarVideoPixiv(query, { general: !nsfw });
         if (!resultado) {
             await sock.sendMessage(jid, {
                 text: `❌ No encontré un video Ugoira para: *${query}*`,
@@ -684,75 +969,198 @@ function normalizarBusquedaPixiv(query) {
         .trim();
 }
 
+// Ejecuta tareas async con un máximo de `limite` a la vez; nunca lanza, devuelve {ok,v|e} por tarea.
+async function ejecutarConLimitePixiv(tareas, limite = PIXIV_CONCURRENCIA) {
+    const salida = new Array(tareas.length);
+    let siguiente = 0;
+    const obreros = Array.from({ length: Math.min(limite, tareas.length) }, async () => {
+        while (siguiente < tareas.length) {
+            const idx = siguiente++;
+            try { salida[idx] = { ok: true, v: await tareas[idx]() }; }
+            catch (e) { salida[idx] = { ok: false, e }; }
+        }
+    });
+    await Promise.all(obreros);
+    return salida;
+}
+
 async function buscarResultadosPixiv(cliente, query, options = {}) {
-    const resultados = [];
-    const objetivos = options.searchTargets || [
+    const objetivos = [...new Set(options.searchTargets || [
         'exact_match_for_tags',
         options.search_target || 'partial_match_for_tags',
-    ];
-    let ultimoError = null;
+    ])];
+    const paginas = options.paginas || PIXIV_SEARCH_PAGES;
+    const base = { include_translated_tag_results: true, search_ai_type: 1, ...options };   // 1 = incluir obras de IA
+    delete base.searchTargets;
+    delete base.paginas;
 
-    for (const searchTarget of [...new Set(objetivos)]) {
-        try {
-            const parametros = { ...options, search_target: searchTarget };
-            delete parametros.searchTargets;
-            let pagina = await cliente.searchIllust(query, parametros);
-            for (let paginaN = 0; paginaN < PIXIV_SEARCH_PAGES && pagina; paginaN++) {
-                resultados.push(...(pagina.illusts || []));
-                if (!pagina.next_url) break;
-                pagina = await cliente.requestUrl(pagina.next_url);
-            }
-        } catch (err) {
-            ultimoError = err;
-            console.error(`[Pixiv] Error buscando "${query}" (${searchTarget}):`, err.message);
+    // Cada página se pide con `offset` (30 por página), así todas viajan a la vez.
+    const tareas = [];
+    for (const searchTarget of objetivos) {
+        for (let n = 0; n < paginas; n++) {
+            tareas.push(async () => {
+                const params = { ...base, search_target: searchTarget };
+                if (n) params.offset = n * 30;
+                const pagina = await cliente.searchIllust(query, params);
+                return pagina?.illusts || [];
+            });
         }
+    }
+    const respuestas = await ejecutarConLimitePixiv(tareas);
+
+    const resultados = [];
+    let ultimoError = null;
+    for (const r of respuestas) {
+        if (r.ok) resultados.push(...r.v);
+        else ultimoError = r.e;
+    }
+    if (!resultados.length && ultimoError) {
+        console.error(`[Pixiv] Error buscando "${query}":`, ultimoError.message);
+        throw ultimoError;
+    }
+    return [...new Map(resultados.map(item => [String(item.id), item])).values()];
+}
+
+async function buscarVariantesPixiv(cliente, query, options = {}) {
+    const { etiquetaExtra, ...resto } = options;
+    const respuestas = await Promise.allSettled(consultasAlternativasPixiv(query).map(consulta =>
+        buscarResultadosPixiv(
+            cliente,
+            etiquetaExtra ? `${consulta} ${etiquetaExtra}` : consulta,
+            { ...resto, searchTargets: ['exact_match_for_tags', 'partial_match_for_tags'] }
+        )
+    ));
+    const resultados = [];
+    let ultimoError = null;
+    for (const r of respuestas) {
+        if (r.status === 'fulfilled') resultados.push(...r.value);
+        else ultimoError = r.reason;
     }
     if (!resultados.length && ultimoError) throw ultimoError;
     return [...new Map(resultados.map(item => [String(item.id), item])).values()];
 }
 
-async function buscarVariantesPixiv(cliente, query, options = {}) {
-    const resultados = [];
-    for (const consulta of consultasAlternativasPixiv(query)) {
-        resultados.push(...await buscarResultadosPixiv(cliente, consulta, {
-            ...options,
-            searchTargets: ['exact_match_for_tags', 'partial_match_for_tags'],
-        }));
-    }
-    return [...new Map(resultados.map(item => [String(item.id), item])).values()];
+// ── Caché de candidatos (10 min): repetir la misma búsqueda responde al instante ──
+const cacheCandidatosPixiv = new Map();
+
+function cacheLeerPixiv(key) {
+    const hit = cacheCandidatosPixiv.get(key);
+    if (!hit) return null;
+    if (Date.now() - hit.t > PIXIV_CACHE_TTL) { cacheCandidatosPixiv.delete(key); return null; }
+    return hit.valor;
 }
 
-async function buscarImagenPixiv(query) {
-    const cliente = await obtenerCliente();
-    if (!cliente) return null;
-    const limpio = normalizarBusquedaPixiv(query);
-    const resultados = await buscarVariantesPixiv(cliente, limpio, {
-        sort: 'popular_desc',
-    });
-    const candidatos = filtrarYOrdenarPixiv(resultados, limpio, { adulto: true }).filter(item =>
-        item.type !== 'ugoira' &&
-        (item.image_urls?.large || item.image_urls?.medium || item.meta_single_page?.original_image_url)
-    );
-    if (!candidatos.length) return null;
+function cacheGuardarPixiv(key, valor) {
+    cacheCandidatosPixiv.delete(key);
+    cacheCandidatosPixiv.set(key, { t: Date.now(), valor });
+    while (cacheCandidatosPixiv.size > PIXIV_CACHE_MAX) {
+        cacheCandidatosPixiv.delete(cacheCandidatosPixiv.keys().next().value);
+    }
+}
 
-    const key = claveHistorialPixiv(limpio, 'image');
-    for (const candidato of elegirCandidatosPixiv(candidatos, key)) {
-        const url = candidato.image_urls?.large ||
-            candidato.image_urls?.medium ||
-            candidato.meta_single_page?.original_image_url;
+// Solo lo necesario de cada obra (la respuesta completa de Pixiv pesa mucho en memoria)
+function compactarPixiv(item) {
+    return {
+        id: item.id,
+        type: item.type,
+        x_restrict: item.x_restrict,
+        title: item.title,
+        tags: (item.tags || []).map(t => (typeof t === 'string' ? t : { name: t.name, translated_name: t.translated_name })),
+        image_urls: { large: item.image_urls?.large, medium: item.image_urls?.medium },
+        meta_single_page: { original_image_url: item.meta_single_page?.original_image_url },
+        user: { name: item.user?.name },
+        total_bookmarks: item.total_bookmarks,
+        page_count: item.page_count,
+    };
+}
+
+function urlImagenPixiv(item) {
+    return item.image_urls?.large || item.image_urls?.medium || item.meta_single_page?.original_image_url;
+}
+
+// Obras R-18 con imagen para una consulta. Primero con el tag "R-18" (así Pixiv devuelve
+// obras adultas y no lo más popular de todo el sitio); si salen pocas, se completa sin el tag.
+async function candidatosAdultosPixiv(cliente, limpio) {
+    const key = `adulto:${limpio.toLowerCase()}`;
+    const guardado = cacheLeerPixiv(key);
+    if (guardado) return guardado;
+
+    const intentos = [
+        () => buscarVariantesPixiv(cliente, limpio, { sort: 'popular_desc', etiquetaExtra: 'R-18' }),
+        () => buscarVariantesPixiv(cliente, limpio, { sort: 'popular_desc' }),
+    ];
+    let candidatos = [];
+    let ultimoError = null;
+    for (const intento of intentos) {
         try {
-            const buffer = await descargarImagenPixiv(url);
-            registrarResultadoPixiv(key, { id: candidato.id, url });
-            return buffer;
+            const nuevos = filtrarYOrdenarPixiv(await intento(), limpio, { adulto: true })
+                .filter(item => item.type !== 'ugoira' && urlImagenPixiv(item));
+            candidatos = [...new Map([...candidatos, ...nuevos].map(i => [String(i.id), i])).values()];
         } catch (err) {
-            console.error(`[Pixiv] Error descargando ilustración ${candidato.id}:`, err.message);
+            ultimoError = err;
+        }
+        if (candidatos.length >= 8) break;
+    }
+    if (!candidatos.length) {
+        if (ultimoError) throw ultimoError;
+        return [];
+    }
+    const compactos = candidatos.slice(0, 200).map(compactarPixiv);
+    cacheGuardarPixiv(key, compactos);
+    return compactos;
+}
+
+// Descarga de 2 en 2: las dos primeras compiten y gana la que llegue antes; si fallan, siguen las demás.
+async function descargarPrimeroDisponiblePixiv(lista, key) {
+    const intentar = async item => {
+        const url = urlImagenPixiv(item);
+        const buffer = await descargarImagenPixiv(url);
+        if (!buffer || buffer.length < 2000) throw new Error('imagen vacía');
+        return { item, url, buffer };
+    };
+    for (let i = 0; i < lista.length && i < 8; i += 2) {
+        try {
+            const ganador = await Promise.any(lista.slice(i, i + 2).map(intentar));
+            registrarResultadoPixiv(key, { id: ganador.item.id, url: ganador.url });
+            return ganador.buffer;
+        } catch (err) {
+            const causa = err.errors?.[0] || err;
+            console.error('[Pixiv] Error descargando ilustración:', causa.message);
         }
     }
     return null;
 }
 
+async function buscarImagenPixiv(query) {
+    const limpio = normalizarBusquedaPixiv(query);
+    if (esConsultaMenorPixiv(limpio)) return null;   // límite fijo, ver PIXIV_MENORES_TAGS
+    const cliente = await obtenerCliente();
+    if (!cliente) return null;
+
+    const reunidos = new Map();
+    let puntuados = [];
+    let ultimoError = null;
+    for (const consulta of consultasRelajadasPixiv(limpio)) {
+        try {
+            for (const c of await candidatosAdultosPixiv(cliente, consulta)) reunidos.set(String(c.id), c);
+        } catch (err) {
+            ultimoError = err;
+        }
+        // Siempre se puntúa contra lo que el usuario pidió (no contra la consulta aflojada)
+        puntuados = puntuarCandidatosPixiv([...reunidos.values()], limpio);
+        if (puntuados.filter(c => c._cob >= 0.99).length >= 6) break;
+    }
+    if (!puntuados.length) {
+        if (ultimoError) throw ultimoError;
+        return null;
+    }
+
+    const key = claveHistorialPixiv(limpio, 'image');
+    return descargarPrimeroDisponiblePixiv(elegirPorRelevanciaPixiv(puntuados, key), key);
+}
+
 // ── Búsqueda por nombre ───────────────────────────────────────────────────
-async function manejarBusquedaPixiv(sock, jid, query) {
+async function manejarBusquedaPixiv(sock, jid, query, { nsfw = false, modo = "single" } = {}) {
     const cliente = await obtenerCliente();
 
     if (!cliente) {
@@ -767,15 +1175,28 @@ async function manejarBusquedaPixiv(sock, jid, query) {
         return;
     }
 
-    await sock.sendMessage(jid, { text: `🔍 Buscando en Pixiv: *${query}*...` });
+    // Buscando solo para modos no-single
+    if (modo !== 'single' && modo !== 'info' && modo !== 'pdf') {
+        await sock.sendMessage(jid, { text: `🔍 Buscando en Pixiv: *${query}*...` });
+    }
 
     try {
-        const resultados = await buscarVariantesPixiv(cliente, query, {
-            sort: 'popular_desc',
-        });
-
-        const ilustraciones = filtrarYOrdenarPixiv(resultados, query)
-            .filter(i => i.type === 'illust' || i.type === 'manga');
+        const soloIlustraciones = i => i.type === 'illust' || i.type === 'manga';
+        let ilustraciones = [];
+        if (nsfw && !esConsultaMenorPixiv(query)) {
+            // Grupo con NSFW: primero obras R-18 (tag "R-18"); si salen pocas se completa con el resto.
+            const conTag = await buscarVariantesPixiv(cliente, query, {
+                sort: 'popular_desc',
+                etiquetaExtra: 'R-18',
+            }).catch(() => []);
+            ilustraciones = filtrarYOrdenarPixiv(conTag, query, { adulto: true }).filter(soloIlustraciones);
+        }
+        if (ilustraciones.length < 6) {
+            const normales = await buscarVariantesPixiv(cliente, query, { sort: 'popular_desc' });
+            // Sin NSFW en el grupo solo se muestran obras generales (x_restrict 0).
+            const resto = filtrarYOrdenarPixiv(normales, query, { general: !nsfw }).filter(soloIlustraciones);
+            ilustraciones = [...new Map([...ilustraciones, ...resto].map(i => [String(i.id), i])).values()];
+        }
 
         if (!ilustraciones.length) {
             await sock.sendMessage(jid, { text: `❌ No encontré ilustraciones para: *${query}*` });
@@ -786,6 +1207,106 @@ async function manejarBusquedaPixiv(sock, jid, query) {
             ilustraciones,
             claveHistorialPixiv(query, 'search')
         ).slice(0, 6);
+
+        // Modo single: solo manda la imagen, sin texto
+        if (modo === 'single') {
+            const primera = top[0];
+            const url = primera.meta_single_page?.original_image_url
+                || primera.image_urls?.large
+                || primera.image_urls?.medium;
+            if (url) {
+                const buf = await descargarImagenPixiv(url);
+                await sock.sendMessage(jid, { image: buf });
+            }
+            return;
+        }
+
+        if (modo === 'pdf') {
+            const obra = top[0];
+            let detalle = obra;
+            try {
+                const full = await cliente.illustDetail(obra.id);
+                if (full && full.illust) detalle = full.illust;
+            } catch (e) {}
+
+            const pages = (detalle.meta_pages && detalle.meta_pages.length)
+                ? detalle.meta_pages
+                : [detalle.meta_single_page || detalle];
+            const urls = pages.map(p => (p.image_urls && (p.image_urls.original || p.image_urls.large || p.image_urls.medium))).filter(Boolean);
+
+            const coverUrl = urls[0];
+            if (coverUrl) {
+                const coverBuf = await descargarImagenPixiv(coverUrl);
+                const caption = [
+                    '*' + (detalle.title || 'Sin titulo') + '*',
+                    'Artista: ' + (detalle.user && detalle.user.name || 'Desconocido'),
+                    'Likes: ' + (detalle.total_bookmarks || 0).toLocaleString(),
+                    'Paginas: ' + urls.length,
+                    'Link: https://www.pixiv.net/artworks/' + detalle.id,
+                ].join('\n');
+                await sock.sendMessage(jid, { image: coverBuf, caption });
+            }
+
+            if (urls.length > 1) {
+                const PDFDocument = require('pdfkit');
+                const sharp = require('sharp');
+                const doc = new PDFDocument({ autoFirstPage: false, margin: 0, compress: true });
+                const chunks = [];
+                doc.on('data', c => chunks.push(c));
+                const pdfPromise = new Promise(res => doc.on('end', () => res(Buffer.concat(chunks))));
+
+                for (const url of urls) {
+                    try {
+                        const buf = await descargarImagenPixiv(url);
+                        const meta = await sharp(buf).metadata();
+                        if (!meta.width || !meta.height) continue;
+                        const ancho = 595;
+                        const alto = Math.round(ancho * meta.height / meta.width);
+                        doc.addPage({ size: [ancho, alto], margin: 0 });
+                        doc.image(buf, 0, 0, { width: ancho, height: alto });
+                    } catch (e) {}
+                }
+                doc.end();
+                const pdfBuf = await pdfPromise;
+                await sock.sendMessage(jid, {
+                    document: pdfBuf,
+                    mimetype: 'application/pdf',
+                    fileName: (detalle.title || 'pixiv') + '_' + detalle.id + '.pdf',
+                });
+            }
+            return;
+        }
+
+        // Modo album: info + fotos en cascada
+        if (modo === 'album') {
+            const info = top.slice(0, 4).map((il, i) => {
+                return (i+1) + '. ' + (il.title || 'Sin titulo') + ' - ' + (il.user?.name || '?') + ' ❤️' + (il.total_bookmarks||0);
+            }).join('\n');
+            await sock.sendMessage(jid, { text: '📸 *Álbum: ' + query + '*\n\n' + info + '\n\n_Enviando fotos..._' });
+
+            for (const il of top.slice(0, 6)) {
+                const url = il.meta_single_page?.original_image_url || il.image_urls?.large || il.image_urls?.medium;
+                if (!url) continue;
+                try {
+                    const buf = await descargarImagenPixiv(url);
+                    await sock.sendMessage(jid, { image: buf });
+                } catch {}
+            }
+            return;
+        }
+
+        // Modo info: solo lista larga compacta
+        if (modo === 'info') {
+            const muchos = (ilustraciones.length > top.length ? ilustraciones : top).slice(0, 25);
+            const listaInfo = muchos.map((il, i) => {
+                const tags = (il.tags || []).slice(0, 2).map(t => typeof t === 'string' ? t : t.name).filter(Boolean).join(', ');
+                return (i+1) + '. *' + (il.title || 'Sin titulo') + '*\n   ✏️ ' + (il.user?.name || '?') + '  ❤️ ' + (il.total_bookmarks||0) + '\n   🏷️ ' + tags + '\n   🔗 #pixiv ' + il.id;
+            }).join('\n\n');
+            await sock.sendMessage(jid, {
+                text: '📋 *Info Pixiv: ' + query + '*\n_(' + ilustraciones.length + ' encontradas)_\n\n' + listaInfo + '\n\n_Usa #pixiv <ID> para ver una._'
+            });
+            return;
+        }
 
         const lista = top.map((il, i) => {
             const tags = (il.tags || [])
@@ -838,10 +1359,23 @@ async function manejarBusquedaPixiv(sock, jid, query) {
     }
 }
 
+{
+    const t = setTimeout(() => {
+        if (process.env.PIXIV_REFRESH_TOKEN) obtenerCliente().catch(() => {});
+    }, 4000);
+    if (t.unref) t.unref();
+}
+
 module.exports = {
     cmdPixiv,
     obtenerCliente,
     descargarImagenPixiv,
     buscarImagenPixiv,
     buscarVideoPixiv,
+    _internos: {
+        obtenerTagsPixiv, filtrarYOrdenarPixiv, esPixivGrafico, esPixivMenor, esConsultaMenorPixiv,
+        buscarResultadosPixiv, manejarBusquedaPixiv,
+        puntuarCoincidenciaPixiv, puntuarCandidatosPixiv, elegirPorRelevanciaPixiv, poolRelevantePixiv, prepararConsultaPixiv,
+        limpiarCachePixiv: () => cacheCandidatosPixiv.clear(),
+    },
 };

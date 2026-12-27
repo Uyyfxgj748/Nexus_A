@@ -4,6 +4,7 @@ const path = require('path');
 const { H, FI, FC, OK, ERR, WARN, INFO, DIV } = require('./style');
 const { isOwner, isSuperOwner, addOwner, removeOwner, getOwners, SUPER_OWNER } = require('./owners');
 const { resolverJid } = require('./lidResolver');
+const { dominioPublico } = require('./plataforma');
 const { getCommandWeight, increaseRisk, applyRiskDelay, getRiskLevel, isMediaLimited, MEDIA_LIMIT_PER_MIN } = require('./antiban');
 
 const rutaEstado = './data/estado.json';
@@ -98,6 +99,7 @@ const {
     cmdMega, cmdTerabox, cmdGitclone, cmdUniversalDl
 } = require('./downloads');
 
+const { cmdHitomila } = require('./hitomila');
 const { cmdPixiv } = require('./pixiv');
 const {
     esPinUrl, descargarPin, buscarPinterest, buscarPinsDirecto, formatearInfoPin, fetchPinInfo,
@@ -106,9 +108,11 @@ const {
 const _axiosPinImg = require('axios');
 
 const {
-    cmdHitomi, cmdNhentai, cmdVermangasporno, cmdXnxx, cmdPornhub, cmdXvideos,
+    cmdHitomi, cmdVermangasporno, cmdXnxx, cmdPornhub, cmdXvideos,
     TODO_NSFW_DOWNLOADS
 } = require('./nsfwdownloads');
+const { cmdNhentai } = require('./nhentai');
+const { cmdEhentai } = require('./ehentai');
 
 const { cmdTranslate, cmdWikipedia, cmdSsweb, cmdIpLookup, cmdCalc, cmdQr, cmdManga,
     cmdEmojimix, cmdTempmail, cmdInspectGrupo, cmdNpmjs, cmdShazam } = require('./utiltools');
@@ -878,7 +882,7 @@ async function cmdEstadisticas(sock, jid, senderJid) {
     const { getStats } = require('./database');
     const s = getStats();
     const top = s.topEconomia.map((u, i) => `  ${i + 1}. ${u.nombre} — ${u.total.toLocaleString()} ⓃNC`).join('\n');
-    const panel = process.env.REPLIT_DEV_DOMAIN ? `https://${process.env.REPLIT_DEV_DOMAIN}/dashboard` : 'http://localhost:3000/dashboard';
+    const panel = dominioPublico() ? `https://${dominioPublico()}/dashboard` : 'http://localhost:3000/dashboard';
     await sock.sendMessage(jid, {
         text:
 `${H('Estadísticas Nexus')}
@@ -2251,8 +2255,10 @@ async function manejarMensaje(sock, msg, groupMetadata) {
                 await cmdGitclone(sockR, jid, args); break;
             case 'dl': case 'aio':
                 await cmdUniversalDl(sockR, jid, args); break;
+            case 'hitomila': case 'hitomi':
+                await cmdHitomila(sockR, jid, args); break;
             case 'pixiv': case 'px':
-                await cmdPixiv(sockR, jid, args); break;
+                await cmdPixiv(sockR, jid, args, { nsfw: esGrupo ? g?.nsfw === true : isOwner(senderJid) }); break;
             case 'vermangasporno': case 'vmp':
                 await sockR.sendMessage(jid, { text: `${INFO} *VerMangasPorno*\nUso: *#vmp <URL del manga>*\n\n_Esta función está en desarrollo._` }); break;
 
@@ -2524,9 +2530,11 @@ async function manejarMensaje(sock, msg, groupMetadata) {
                 } else if (TODO_NSFW_ACCION.includes(cmd)) {
                     await cmdNsfwAccion(sockR, jid, senderJid, cmd, mencionados, pushName);
                 } else if (cmd === 'hitomi' || cmd === 'hitomila') {
-                    await cmdHitomi(sockR, jid, args);
+                    await cmdHitomila(sockR, jid, args);
                 } else if (cmd === 'nhentai' || cmd === 'nh' || cmd === 'nhdl') {
                     await cmdNhentai(sockR, jid, args);
+                } else if (cmd === 'ehentai' || cmd === 'eh') {
+                    await cmdEhentai(sockR, jid, args);
                 } else if (cmd === 'vermangasporno' || cmd === 'vmp') {
                     await cmdVermangasporno(sockR, jid, args);
                 } else if (cmd === 'xnxx') {

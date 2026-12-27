@@ -1,0 +1,16 @@
+NEXUS - OPTIMIZACION V4: MEDIOS LOCALES
+
+Reemplaza src/mediaUtils.js.
+
+Cambios:
+- readdir y readFile pasan a operaciones asíncronas.
+- caché de listado de archivos por carpeta durante 30 segundos.
+- conserva selección aleatoria, anti-repetición, tipos de medio y formato de envío.
+- conserva la firma de enviarMediaLocal y los exports utilizados por economy.js/profile.js.
+
+Instalación sugerida:
+1) cp src/mediaUtils.js src/mediaUtils.js.bak_v4
+2) unzip -o ~/storage/downloads/Nexus_optimizacion_media_v4.zip -d ~/Nexus_A
+3) node --check src/mediaUtils.js && pm2 restart nexus-bot
+
+No borra ni modifica archivos dentro de media/.

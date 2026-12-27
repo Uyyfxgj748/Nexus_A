@@ -208,142 +208,43 @@ const lastSearch = new Map(); // por grupo jid
 // ══════════════════════════════════════════
 //  SISTEMA 1: Giphy + Tenor (en paralelo)
 // ══════════════════════════════════════════
+//  BUSCAR CON KLIPY (reemplazo de Giphy/Tenor)
+// ══════════════════════════════════════════
+const KLIPY_KEY = 'OvGjt0dWZF6A13Nw9Ghe94S5EWAvnyLT7Y7Tfb5ecE2SNztHvlSgBAQdc3Hc7v0p';
 async function buscarSistema1(query, buscarAnimado) {
-    const offsetPage  = Math.floor(Math.random() * 5);
-    const offsetTenor = Math.floor(Math.random() * 50);
-    const candidatos  = [];
-
-    const tareas = [];
-
-    if (buscarAnimado) {
-        // Giphy GIFs
-        tareas.push(axios.get(
-            `https://api.giphy.com/v1/gifs/search?api_key=dc6zaTOxFJmzC&q=${encodeURIComponent(query)}&limit=50&offset=${offsetPage * 25}&rating=pg-13`,
-            { timeout: 10000 }
-        ).then(res => {
-            for (const r of (res.data?.data || [])) {
-                const u = r.images?.original?.url || r.images?.fixed_height?.url;
-                if (u) candidatos.push(u);
-            }
-        }).catch(() => {}));
-
-        // Tenor v2
-        tareas.push(axios.get(
-            `https://tenor.googleapis.com/v2/search?q=${encodeURIComponent(query)}&key=AIzaSyAyimkuYQYF_FXVALexPuGQctUWRURdCYQ&limit=50&pos=${offsetTenor}`,
-            { timeout: 10000 }
-        ).then(res => {
-            for (const r of (res.data?.results || [])) {
-                const u = r.media_formats?.gif?.url || r.media_formats?.mediumgif?.url || r.media_formats?.tinygif?.url;
-                if (u) candidatos.push(u);
-            }
-        }).catch(() => {}));
-
-        // Tenor v1 (fallback)
-        tareas.push(axios.get(
-            `https://g.tenor.com/v1/search?q=${encodeURIComponent(query)}&key=LIVDSRZULELA&limit=50&pos=${offsetTenor}&media_filter=minimal`,
-            { timeout: 10000 }
-        ).then(res => {
-            for (const r of (res.data?.results || [])) {
-                const u = r.media?.[0]?.gif?.url;
-                if (u) candidatos.push(u);
-            }
-        }).catch(() => {}));
-
-        // nekos.best (anime)
-        const terminosAnime = ['hug','kiss','pat','slap','dance','cry','laugh','wave','blush','bite','bored','cuddle','feed','happy','highfive','lurk','nod','nope','peck','poke','pout','punch','shoot','shrug','smile','smug','stare','think','thumbsup','tickle','wink','yawn','yeet'];
-        const matchAnime = terminosAnime.find(t => query.toLowerCase().includes(t));
-        if (matchAnime) {
-            for (let i = 0; i < 3; i++) {
-                tareas.push(axios.get(`https://nekos.best/api/v2/${matchAnime}`, { timeout: 8000 })
-                    .then(res => { const u = res.data?.results?.[0]?.url; if (u) candidatos.push(u); })
-                    .catch(() => {}));
-            }
-        }
-
-        // waifu.pics SFW (anime)
-        const wfTerms = { hug:'hug', kiss:'kiss', pat:'pat', slap:'slap', cry:'cry', dance:'dance', smile:'smile', wave:'wave', wink:'wink', cuddle:'cuddle', poke:'poke', highfive:'highfive', bonk:'bonk', happy:'happy', glomp:'glomp', yeet:'yeet', kill:'kill' };
-        const k = Object.keys(wfTerms).find(t => query.toLowerCase().includes(t));
-        if (k) {
-            for (let i = 0; i < 2; i++) {
-                tareas.push(axios.get(`https://api.waifu.pics/sfw/${wfTerms[k]}`, { timeout: 8000 })
-                    .then(res => { if (res.data?.url) candidatos.push(res.data.url); })
-                    .catch(() => {}));
-            }
-        }
-    } else {
-        // ESTÁTICOS — Giphy Stickers
-        tareas.push(axios.get(
-            `https://api.giphy.com/v1/stickers/search?api_key=dc6zaTOxFJmzC&q=${encodeURIComponent(query)}&limit=50&offset=${offsetPage * 25}&rating=pg-13`,
-            { timeout: 10000 }
-        ).then(res => {
-            for (const r of (res.data?.data || [])) {
-                const u = r.images?.fixed_height_still?.url || r.images?.original_still?.url || r.images?.fixed_height?.url;
-                if (u) candidatos.push(u);
-            }
-        }).catch(() => {}));
-
-        // Tenor v2 estático
-        tareas.push(axios.get(
-            `https://tenor.googleapis.com/v2/search?q=${encodeURIComponent(query)}&key=AIzaSyAyimkuYQYF_FXVALexPuGQctUWRURdCYQ&limit=50&pos=${offsetTenor}`,
-            { timeout: 10000 }
-        ).then(res => {
-            for (const r of (res.data?.results || [])) {
-                const u = r.media_formats?.gifpreview?.url || r.media_formats?.tinygifpreview?.url || r.media_formats?.gif?.url;
-                if (u) candidatos.push(u);
-            }
-        }).catch(() => {}));
-
-        // Tenor v1 estático
-        tareas.push(axios.get(
-            `https://g.tenor.com/v1/search?q=${encodeURIComponent(query)}&key=LIVDSRZULELA&limit=50&pos=${offsetTenor}&media_filter=minimal`,
-            { timeout: 10000 }
-        ).then(res => {
-            for (const r of (res.data?.results || [])) {
-                const u = r.media?.[0]?.tinygif?.url || r.media?.[0]?.gif?.url;
-                if (u) candidatos.push(u);
-            }
-        }).catch(() => {}));
-    }
-
-    await Promise.allSettled(tareas);
-    return candidatos;
-}
-
-// ══════════════════════════════════════════
-//  SISTEMA 2: Reddit (API pública, sin clave)
-// ══════════════════════════════════════════
-async function buscarSistema2(query, buscarAnimado) {
     const candidatos = [];
-    const subreddits = buscarAnimado
-        ? ['gifs', 'AnimatedEmoji', 'animegifs', 'reactiongifs', 'HighQualityGifs']
-        : ['stickers', 'memes', 'aww', 'pics', 'me_irl'];
-
-    const sub = subreddits[Math.floor(Math.random() * subreddits.length)];
-    const sort = ['relevance', 'top', 'new'][Math.floor(Math.random() * 3)];
-
-    const tareas = subreddits.map(s =>
-        axios.get(
-            `https://www.reddit.com/r/${s}/search.json?q=${encodeURIComponent(query)}&restrict_sr=1&sort=${sort}&limit=25&t=all`,
-            { timeout: 10000, headers: { 'User-Agent': 'NexusBot/2.0' } }
-        ).then(res => {
-            for (const post of (res.data?.data?.children || [])) {
-                const d = post.data;
-                if (d.url && (d.url.endsWith('.gif') || d.url.endsWith('.gifv') || d.url.includes('i.imgur.com') || d.url.includes('i.redd.it'))) {
-                    const u = d.url.replace('.gifv', '.gif');
-                    candidatos.push(u);
-                }
-                const preview = d.preview?.images?.[0]?.source?.url;
-                if (!buscarAnimado && preview) {
-                    candidatos.push(preview.replace(/&amp;/g, '&'));
-                }
-            }
-        }).catch(() => {})
-    );
-
-    await Promise.allSettled(tareas);
+    const tipo = buscarAnimado ? 'gifs' : 'stickers';
+    try {
+        const url = `https://api.klipy.com/api/v1/${KLIPY_KEY}/${tipo}/search?q=${encodeURIComponent(query)}&per_page=30&content_filter=medium`;
+        const res = await axios.get(url, { timeout: 12000 });
+        const items = res.data?.data?.data || res.data?.data || [];
+        console.log('[Klipy] items encontrados:', items.length);
+        for (const item of items) {
+            const media = item.file?.hd?.gif?.url || item.file?.md?.gif?.url || item.file?.sm?.gif?.url;
+            if (media) candidatos.push(media);
+        }
+        console.log('[Klipy] urls validas:', candidatos.length);
+    } catch (e) {
+        console.error('[Klipy] Error:', e.message);
+    }
     return candidatos;
 }
 
+async function buscarSistema2(query, buscarAnimado) {
+    // Fallback simple con nekos.best para anime
+    const candidatos = [];
+    if (!buscarAnimado) return candidatos;
+    const terminos = ['hug','kiss','pat','slap','dance','cry','laugh','wave','blush','bite','cuddle','happy','smile','wink'];
+    const match = terminos.find(t => query.toLowerCase().includes(t));
+    if (match) {
+        try {
+            const res = await axios.get(`https://nekos.best/api/v2/${match}`, { timeout: 8000 });
+            const u = res.data?.results?.[0]?.url;
+            if (u) candidatos.push(u);
+        } catch {}
+    }
+    return candidatos;
+}
 // ══════════════════════════════════════════
 //  BUSCAR URL: lanza ambos sistemas en paralelo + caché
 // ══════════════════════════════════════════
@@ -437,7 +338,7 @@ async function cmdStickerSearch(sock, jid, args, repliedMsgId = null) {
                     '• *#ss F[n] [búsqueda]* — n stickers estáticos (máx 5)\n' +
                     '• *#ss foto [búsqueda]* — Sticker estático\n\n' +
                     'Ejemplo: *#ss A3 gato* · *#ss F2 anime* · *#ss 5 perro*\n\n' +
-                    '_Responde cualquier sticker con *#again* para obtener uno diferente._'
+''
             });
             return;
         }
@@ -445,7 +346,7 @@ async function cmdStickerSearch(sock, jid, args, repliedMsgId = null) {
 
     const buscarAnimado = tipo !== 'foto';
     const tipoLabel = buscarAnimado ? 'animado' : 'estático';
-    await sock.sendMessage(jid, { text: `🔍 Buscando *${cantidad}* sticker${cantidad > 1 ? 's' : ''} ${tipoLabel}: *${query}*...` });
+    // Silenciado
 
     // Guardar búsqueda como última (para #again sin reply exacto)
     lastSearch.set(jid, { query, tipo });
@@ -460,7 +361,10 @@ async function cmdStickerSearch(sock, jid, args, repliedMsgId = null) {
             }
             const stickerBuffer = await enviarStickerDesdeUrl(sock, jid, gifUrl, buscarAnimado);
             const finalBuf = await inyectarExif(stickerBuffer, query);
-            const sentMsg = await sock.sendMessage(jid, { sticker: finalBuf });
+            const sentMsg = await sock.sendMessage(jid, { 
+                sticker: finalBuf,
+                mimetype: 'image/webp'
+            });
 
             // Guardar en ssMap por ID del mensaje enviado
             if (sentMsg?.key?.id) {
@@ -481,11 +385,7 @@ async function cmdStickerSearch(sock, jid, args, repliedMsgId = null) {
         }
     }
 
-    if (enviados > 0) {
-        await sock.sendMessage(jid, {
-            text: `_Responde cualquier sticker con *#again* para obtener otro de: *${query}*_`
-        });
-    }
+    // Mensaje de again eliminado
 }
 
 module.exports = { cmdSticker, cmdStickerSearch, ssMap, lastSearch, videoAWebpAnimado, imagenAWebpFull, inyectarExif, getBuffer };

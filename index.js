@@ -47,6 +47,7 @@ const { iniciarBackupAutomatico } = require('./src/backup');
 const { logError, logInfo, logWarn } = require('./src/logger');
 const { renderDashboard } = require('./src/dashboard');
 const { actualizarYtdlp } = require('./src/ytdlpUpdater');
+const { dominioPublico } = require('./src/plataforma');
 const { restaurarDesdeBackup } = require('./scripts/restaurar_backup');
 
 // ── Auto-restaurar datos si faltan o están vacíos (útil tras clonar desde GitHub) ──
@@ -563,7 +564,7 @@ const _server = http.createServer(async (req, res) => {
     // ── Pinterest OAuth: paso 1 — redirigir al consentimiento ──────────────
     if (url === '/pinterest/auth') {
         const appId       = process.env.PINTEREST_APP_ID;
-        const redirectUri = `https://${process.env.REPLIT_DEV_DOMAIN}/pinterest/callback`;
+        const redirectUri = `https://${dominioPublico()}/pinterest/callback`;
         if (!appId) {
             res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
             res.end('❌ PINTEREST_APP_ID no configurado.');
@@ -586,7 +587,7 @@ const _server = http.createServer(async (req, res) => {
         const error       = parsed.query.error;
         const appId       = process.env.PINTEREST_APP_ID;
         const appSecret   = process.env.PINTEREST_APP_SECRET;
-        const redirectUri = `https://${process.env.REPLIT_DEV_DOMAIN}/pinterest/callback`;
+        const redirectUri = `https://${dominioPublico()}/pinterest/callback`;
 
         if (error || !code) {
             res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -658,7 +659,7 @@ h2{color:#e60023;margin-bottom:8px;}p{color:#555;}</style></head>
     // sus meta tags og:image para generar la tarjeta grande — por eso el
     // dominio debe servir contenido real, no un thumbnail inventado.
     if (url === '/menu-preview') {
-        const dominio = process.env.REPLIT_DEV_DOMAIN || (process.env.REPLIT_DOMAINS || '').split(',')[0];
+        const dominio = dominioPublico();
         if (!dominio) {
             res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8' });
             res.end('❌ No hay dominio disponible para generar el preview.');
@@ -698,7 +699,7 @@ h2{color:#e60023;margin-bottom:8px;}p{color:#555;}</style></head>
     }
     // ── Igual que /menu-preview pero para el banner del #menu18 (NSFW) ──────
     if (url === '/menu18-preview') {
-        const dominio = process.env.REPLIT_DEV_DOMAIN || (process.env.REPLIT_DOMAINS || '').split(',')[0];
+        const dominio = dominioPublico();
         if (!dominio) {
             res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8' });
             res.end('❌ No hay dominio disponible para generar el preview.');
@@ -753,8 +754,8 @@ function iniciarServidor(puerto) {
         console.log(`🌐 Servidor keep-alive activo en el puerto ${puerto}`);
 
         // Auto-ping interno cada 4 minutos
-        const urlPropia = process.env.REPLIT_DEV_DOMAIN
-            ? `https://${process.env.REPLIT_DEV_DOMAIN}`
+        const urlPropia = dominioPublico()
+            ? `https://${dominioPublico()}`
             : `http://localhost:${puerto}`;
 
         setInterval(() => {

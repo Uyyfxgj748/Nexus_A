@@ -5,6 +5,7 @@ const fs = require('fs-extra');
 const path = require('path');
 const { TODO_SFW, TODO_NSFW_IMG, TODO_NSFW_ACCION, TODO_IMAGEBOARDS, TODO_IMAGEBOARDS_VIDEO } = require('./interactions');
 const { TODO_NSFW_DOWNLOADS } = require('./nsfwdownloads');
+const { dominioPublico } = require('./plataforma');
 
 const MENU_IMAGE_PATH = path.join(__dirname, '../data/menu_image.jpg');
 const MENU_MEDIA_META = path.join(__dirname, '../data/menu_media.json');
@@ -140,12 +141,29 @@ ${footer}`;
     return { texto, categoria };
 }
 
+// Los .json de media guardan la ruta ABSOLUTA donde se subió el archivo (ej. /home/runner/...
+// en Replit). Si el proyecto se mueve (Termux, VPS) esa ruta ya no existe: se busca el
+// mismo nombre de archivo dentro de data/.
+function _resolverRutaMedia(ruta) {
+    if (!ruta) return null;
+    try {
+        if (fs.existsSync(ruta)) return ruta;
+        const nombre = path.basename(ruta);
+        for (const dir of [path.join(__dirname, '../data'), path.join(__dirname, '../data/images')]) {
+            const candidata = path.join(dir, nombre);
+            if (fs.existsSync(candidata)) return candidata;
+        }
+    } catch {}
+    return null;
+}
+
 // Lee metadatos de la media del menú: { tipo: 'image'|'video'|'gif', path }
 function leerMenuMedia() {
     try {
         if (fs.existsSync(MENU_MEDIA_META)) {
             const meta = JSON.parse(fs.readFileSync(MENU_MEDIA_META, 'utf8'));
-            if (meta && meta.path && fs.existsSync(meta.path)) return meta;
+            const real = meta && _resolverRutaMedia(meta.path);
+            if (real) return { ...meta, path: real };
         }
     } catch {}
     if (fs.existsSync(MENU_IMAGE_PATH)) {
@@ -177,7 +195,8 @@ function leerNsfwMenuMedia() {
     try {
         if (fs.existsSync(NSFW_MENU_MEDIA_META)) {
             const meta = JSON.parse(fs.readFileSync(NSFW_MENU_MEDIA_META, 'utf8'));
-            if (meta && meta.path && fs.existsSync(meta.path)) return meta;
+            const real = meta && _resolverRutaMedia(meta.path);
+            if (real) return { ...meta, path: real };
         }
     } catch {}
     return null;
@@ -798,7 +817,7 @@ Diagnóstico, info, búsqueda y comandos secundarios.
 > Ver los últimos logs del bot
 \`#setprimary\`
 > Establecer cuenta primaria
-\`#hitomi\` / \`#nhentai\` / \`#vmp\`
+\`#hitomi\` / \`#nhentai\` / \`#ehentai\` / \`#vmp\`
 > Lectores de manga (en desarrollo)
 \`#manga\` \`#buscarman\` _[nombre]_
 > Buscar información de un manga (MyAnimeList)
@@ -1056,8 +1075,11 @@ async function enviarMenu(sock, jid, pushName, groupMetadata, senderJid, categor
                 // verdad sirve esa imagen (así funcionan Nekos Club/Yuki-Bot).
                 // Por eso usamos nuestro propio endpoint /menu-preview en vez
                 // de un thumbnail local inventado o del link del canal.
-                const dominio = process.env.REPLIT_DEV_DOMAIN || (process.env.REPLIT_DOMAINS || '').split(',')[0];
-                const previewUrl = dominio ? `https://${dominio}/menu-preview` : null;
+                // Si hay CATALOGO_URL (página estática con og:image, ver scripts/generar_catalogo.js)
+                // se usa esa; si no, el endpoint propio /menu-preview con el dominio público.
+                const catalogoUrl = (process.env.CATALOGO_URL || '').trim();
+                const dominio = dominioPublico();
+                const previewUrl = catalogoUrl || (dominio ? `https://${dominio}/menu-preview` : null);
 
                 let linkPreview;
                 if (previewUrl) {
@@ -1278,7 +1300,7 @@ _Todos los comandos NSFW requieren NSFW activado en el grupo._`;
             if (nsfwMedia.tipo === 'image') {
                 // Mismo truco de "link preview" grande que usa el #menu
                 // normal: apuntamos a una página real con og:image propia.
-                const dominio = process.env.REPLIT_DEV_DOMAIN || (process.env.REPLIT_DOMAINS || '').split(',')[0];
+                const dominio = dominioPublico();
                 const previewUrl = dominio ? `https://${dominio}/menu18-preview` : null;
 
                 let linkPreview;
@@ -1450,5 +1472,5 @@ module.exports = {
     enviarMenu, enviarMenuNsfw, cmdSetMenuImage, cmdDelMenuImage,
     cmdSetMultimediaMenu, cmdSearchCmd,
     leerNsfwMenuMedia, guardarNsfwMenuMedia, borrarNsfwMenuMedia,
-    leerMenuMedia, construirMenuCategoria
+    leerMenuMedia, construirMenuCategoria, construirMenu
 };

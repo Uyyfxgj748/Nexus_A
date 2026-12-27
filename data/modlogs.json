@@ -38,6 +38,27 @@
   ],
   "120363426185401970@g.us": [
     {
+      "ts": 1798334066494,
+      "adminJid": "573042894652@s.whatsapp.net",
+      "accion": "kick",
+      "objetivoJid": "5219617164688@s.whatsapp.net",
+      "extra": ""
+    },
+    {
+      "ts": 1798314638060,
+      "adminJid": "573042894652@s.whatsapp.net",
+      "accion": "warn",
+      "objetivoJid": "5219611163599@s.whatsapp.net",
+      "extra": "por mandas cosa prohibida"
+    },
+    {
+      "ts": 1797791377738,
+      "adminJid": "573157682235@s.whatsapp.net",
+      "accion": "kick",
+      "objetivoJid": "573206742448@s.whatsapp.net",
+      "extra": ""
+    },
+    {
       "ts": 1783873267054,
       "adminJid": "573042894652@s.whatsapp.net",
       "accion": "kick",

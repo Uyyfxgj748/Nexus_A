@@ -1,6 +1,6 @@
 const sharp = require('sharp');
 const ffmpeg = require('fluent-ffmpeg');
-const ffmpegPath = require('@ffmpeg-installer/ffmpeg').path;
+const ffmpegPath = require('./plataforma').ffmpegPath();
 const fs = require('fs-extra');
 const path = require('path');
 const os = require('os');

@@ -18,6 +18,111 @@ const { esAdmin, esMuteadoBot } = require('./admin');
 const { manejarMensaje, getBotActivo, getModoMantenimiento, getMensajeMantenimiento } = require('./handler');
 const { manejarMensajePersonajes } = require('./personajes');
 
+// Cola por chat + límite de concurrencia por socket.
+// Mantiene el orden de comandos dentro de cada chat y evita que una ráfaga
+// de grupos dispare trabajo ilimitado en el mismo proceso.
+const commandQueueState = new WeakMap();
+const MAX_COMMANDS_CONCURRENTES = 8;
+
+function obtenerEstadoCola(sock) {
+    let state = commandQueueState.get(sock);
+    if (!state) {
+        state = { queues: new Map(), active: 0, waiters: [] };
+        commandQueueState.set(sock, state);
+    }
+    return state;
+}
+
+async function ejecutarConLimite(sock, tarea) {
+    const state = obtenerEstadoCola(sock);
+    if (state.active < MAX_COMMANDS_CONCURRENTES) {
+        state.active++;
+    } else {
+        // La plaza se transfiere directamente al siguiente en espera.
+        // No se incrementa active al despertar, porque la plaza ya está reservada.
+        await new Promise(resolve => state.waiters.push(resolve));
+    }
+    try {
+        return await tarea();
+    } finally {
+        const siguiente = state.waiters.shift();
+        if (siguiente) siguiente();
+        else state.active--;
+    }
+}
+
+function encolarComando(sock, msg, tarea) {
+    const state = obtenerEstadoCola(sock);
+    const chatJid = msg.key?.remoteJid || msg.key?.participant || 'chat-desconocido';
+    const anterior = state.queues.get(chatJid) || Promise.resolve();
+
+    // Un fallo previo no debe bloquear permanentemente la cola del chat.
+    const actual = anterior
+        .catch(() => {})
+        .then(() => ejecutarConLimite(sock, tarea));
+
+    state.queues.set(chatJid, actual);
+    const limpiar = () => {
+        if (state.queues.get(chatJid) === actual) state.queues.delete(chatJid);
+    };
+    actual.then(limpiar, limpiar);
+    return actual;
+}
+
+// Caché de metadatos por socket: evita consultar groupMetadata en cada mensaje.
+// Se invalida cuando cambian participantes o datos del grupo y usa TTL como respaldo.
+const groupMetaState = new WeakMap();
+const GROUP_META_TTL_MS = 60 * 1000;
+const GROUP_META_MAX_ENTRIES = 500;
+
+function obtenerEstadoMeta(sock) {
+    let state = groupMetaState.get(sock);
+    if (state) return state;
+
+    state = { cache: new Map(), pending: new Map(), listenersReady: false };
+    groupMetaState.set(sock, state);
+
+    if (sock.ev?.on && !state.listenersReady) {
+        state.listenersReady = true;
+        sock.ev.on('group-participants.update', ({ id } = {}) => {
+            if (id) state.cache.delete(id);
+        });
+        sock.ev.on('groups.update', (updates = []) => {
+            for (const update of updates) {
+                if (update?.id) state.cache.delete(update.id);
+            }
+        });
+    }
+    return state;
+}
+
+async function obtenerGroupMetadata(sock, groupJid) {
+    const state = obtenerEstadoMeta(sock);
+    const now = Date.now();
+    const cached = state.cache.get(groupJid);
+    if (cached && now - cached.ts < GROUP_META_TTL_MS) return cached.meta;
+
+    // Compartir una única petición si llegan varios mensajes del mismo grupo juntos.
+    if (state.pending.has(groupJid)) return state.pending.get(groupJid);
+
+    const pending = Promise.resolve()
+        .then(() => sock.groupMetadata(groupJid))
+        .then(meta => {
+            if (meta) {
+                state.cache.set(groupJid, { meta, ts: Date.now() });
+                if (state.cache.size > GROUP_META_MAX_ENTRIES) {
+                    const oldestKey = state.cache.keys().next().value;
+                    if (oldestKey) state.cache.delete(oldestKey);
+                }
+            }
+            return meta || null;
+        })
+        .finally(() => state.pending.delete(groupJid));
+
+    state.pending.set(groupJid, pending);
+    return pending;
+}
+
 // Comandos que pertenecen al módulo de personajes/gacha — deben pasar por
 // manejarMensajePersonajes() en lugar de manejarMensaje().
 const comandosPersonajes = [
@@ -74,7 +179,7 @@ function extraerComando(msg) {
  * Procesa un único mensaje entrante para el socket dado (principal o sub-bot).
  * Contiene exactamente el mismo gate que index.js usaba inline.
  */
-async function procesarMensajeEntrante(sock, msg) {
+async function procesarMensajeEntranteInterno(sock, msg) {
     try {
         // Ignorar mensajes de estado
         if (msg.key.remoteJid === 'status@broadcast') return;
@@ -96,7 +201,7 @@ async function procesarMensajeEntrante(sock, msg) {
         let groupMetadata = null;
         if (msg.key.remoteJid?.endsWith('@g.us')) {
             try {
-                groupMetadata = await sock.groupMetadata(msg.key.remoteJid);
+                groupMetadata = await obtenerGroupMetadata(sock, msg.key.remoteJid);
                 if (groupMetadata?.participants?.length) {
                     const nuevos = registrarParticipantes(groupMetadata.participants);
                     if (nuevos > 0) {
@@ -169,6 +274,14 @@ async function procesarMensajeEntrante(sock, msg) {
     } catch (err) {
         console.error('Error procesando mensaje:', err.message);
     }
+}
+
+// Solo los comandos pasan por la cola: los mensajes normales (conversación,
+// AFK, respuestas de juegos, etc.) siguen procesándose sin esperar comandos.
+async function procesarMensajeEntrante(sock, msg) {
+    const { comando } = extraerComando(msg);
+    if (!comando) return procesarMensajeEntranteInterno(sock, msg);
+    return encolarComando(sock, msg, () => procesarMensajeEntranteInterno(sock, msg));
 }
 
 module.exports = { procesarMensajeEntrante, extraerComando };

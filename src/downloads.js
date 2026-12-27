@@ -7,7 +7,7 @@ const { promisify } = require('util');
 const followRedirects = require('follow-redirects');
 
 const execFileAsync = promisify(execFile);
-const YTDLP = path.join(__dirname, '..', 'yt-dlp');
+const YTDLP = require('./plataforma').ytdlpPath();
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36';
 const HUMAN_HEADERS = {
@@ -18,6 +18,29 @@ const HUMAN_HEADERS = {
 };
 const axiosOpts = { timeout: 25000, headers: HUMAN_HEADERS };
 axios.defaults.headers.common = { ...axios.defaults.headers.common, ...HUMAN_HEADERS };
+
+// Limita procesos yt-dlp simultáneos para evitar saturar CPU/RAM en Termux/VPS.
+// La cola es FIFO y comparte cupos entre descargas, búsquedas y extracción de metadatos.
+const YTDLP_MAX_CONCURRENT = Math.max(1, Math.min(4, Number(process.env.YTDLP_MAX_CONCURRENT) || 2));
+let ytdlpActivos = 0;
+const ytdlpCola = [];
+async function adquirirCupoYtdlp() {
+    if (ytdlpActivos < YTDLP_MAX_CONCURRENT) {
+        ytdlpActivos++;
+        return;
+    }
+    await new Promise(resolve => ytdlpCola.push(resolve));
+}
+function liberarCupoYtdlp() {
+    const siguiente = ytdlpCola.shift();
+    if (siguiente) siguiente();
+    else ytdlpActivos = Math.max(0, ytdlpActivos - 1);
+}
+async function conCupoYtdlp(fn) {
+    await adquirirCupoYtdlp();
+    try { return await fn(); }
+    finally { liberarCupoYtdlp(); }
+}
 
 function logRequestError(contexto, err) {
     const txt = String(err?.message || err?.response?.data || '').toLowerCase();
@@ -78,7 +101,7 @@ async function descargarBuffer(url, headers = {}) {
 const YT_EJS_FLAGS = [];
 
 async function ytdlpEjecutar(args, timeout = 60000) {
-    return execFileAsync(YTDLP, [...YT_EJS_FLAGS, ...args], { timeout, maxBuffer: 400 * 1024 * 1024 });
+    return conCupoYtdlp(() => execFileAsync(YTDLP, [...YT_EJS_FLAGS, ...args], { timeout, maxBuffer: 400 * 1024 * 1024 }));
 }
 
 // Barra de progreso visual sin emojis
@@ -90,7 +113,7 @@ function _barraProgreso(pct, total = 10) {
 
 // Version de ytdlpEjecutar con soporte de progreso en tiempo real via spawn
 async function ytdlpEjecutarConProgreso(args, { timeout = 150000, onProgress } = {}) {
-    return new Promise((resolve, reject) => {
+    return conCupoYtdlp(() => new Promise((resolve, reject) => {
         const proc = spawn(YTDLP, [...YT_EJS_FLAGS, '--progress', '--newline', ...args]);
         let stderr = '', stdout = '', lastUpdate = 0;
 
@@ -119,7 +142,7 @@ async function ytdlpEjecutarConProgreso(args, { timeout = 150000, onProgress } =
             else { const e = new Error(`yt-dlp exit ${code}`); e.stderr = stderr; e.stdout = stdout; reject(e); }
         });
         proc.on('error', e => { if (timer) clearTimeout(timer); reject(e); });
-    });
+    }));
 }
 
 function ytdlpHeadersArgs(referer = 'https://www.google.com/') {
@@ -291,7 +314,7 @@ function construirCaption(plataforma, titulo, duracion, tamano, extras = {}) {
 }
 
 // ── Obtener info completa del video ───────────────────────────────────────
-async function ytdlpInfo(url) {
+async function _ytdlpInfoSinCache(url) {
     const isYT = esUrlYoutube(url);
     const parseSalida = (stdout) => {
         const [titulo, durStr, sizeStr, autor, viewsStr, thumbnail] = stdout.trim().split('\t');
@@ -327,6 +350,39 @@ async function ytdlpInfo(url) {
         logRequestError('ytdlpInfo', err);
         return { titulo: null, duracion: 0, tamano: null, autor: null, vistas: null, thumbnail: null };
     }
+}
+
+// Caché breve de metadatos: evita lanzar varios procesos idénticos cuando
+// diferentes usuarios solicitan el mismo enlace casi al mismo tiempo.
+const YTDLP_INFO_TTL_MS = 45 * 1000;
+const YTDLP_INFO_CACHE_MAX = 250;
+const ytdlpInfoCache = new Map();
+const ytdlpInfoPendientes = new Map();
+async function ytdlpInfo(url) {
+    const key = String(url || '').trim();
+    if (!key) return { titulo: null, duracion: 0, tamano: null, autor: null, vistas: null, thumbnail: null };
+
+    const now = Date.now();
+    const cached = ytdlpInfoCache.get(key);
+    if (cached && cached.expira > now) return { ...cached.info };
+    if (cached) ytdlpInfoCache.delete(key);
+
+    const pendiente = ytdlpInfoPendientes.get(key);
+    if (pendiente) return pendiente;
+
+    const promesa = _ytdlpInfoSinCache(key).then(info => {
+        // No cachear fallos vacíos: un fallo temporal no debe ocultar una recuperación.
+        if (info && (info.titulo || info.autor || info.thumbnail || info.duracion)) {
+            ytdlpInfoCache.set(key, { info: { ...info }, expira: Date.now() + YTDLP_INFO_TTL_MS });
+            while (ytdlpInfoCache.size > YTDLP_INFO_CACHE_MAX) {
+                ytdlpInfoCache.delete(ytdlpInfoCache.keys().next().value);
+            }
+        }
+        return info;
+    }).finally(() => ytdlpInfoPendientes.delete(key));
+
+    ytdlpInfoPendientes.set(key, promesa);
+    return promesa;
 }
 
 // ── Enviar tarjeta de info del video como mensaje NUEVO (msg 2 del flujo 3-mensajes) ──

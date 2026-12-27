@@ -49,7 +49,7 @@ const { promisify } = require('util');
 
 const execFileAsync = promisify(execFile);
 
-const YTDLP             = path.join(__dirname, '..', 'yt-dlp');
+const YTDLP             = require('./plataforma').ytdlpPath();
 const PINTEREST_COOKIES = path.join(__dirname, '..', 'cookies', 'pinterest.txt');
 const TOKEN_FILE        = path.join(__dirname, '..', 'data', 'pinterest_token.json');
 const CACHE_FILE        = path.join(__dirname, '..', 'data', 'pinterest_cache.json');

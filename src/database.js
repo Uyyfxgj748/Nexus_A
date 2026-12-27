@@ -26,6 +26,10 @@ let _usersCache  = null;
 let _gruposCache = null;
 let _usersDirty  = false;
 let _gruposDirty = false;
+let _usersVersion = 0;
+let _gruposVersion = 0;
+let _usersFlushPromise = null;
+let _gruposFlushPromise = null;
 
 const FLUSH_INTERVAL = 2000;
 
@@ -86,22 +90,90 @@ function cargarJsonSeguro(rutaPrincipal, fallbackVacio = {}) {
     }
 }
 
-function flushToDisk() {
-    if (_usersDirty && _usersCache) {
-        try { fs.writeJsonSync(USERS_PATH, _usersCache, { spaces: 2 }); } catch (_) {}
-        _usersDirty = false;
-    }
-    if (_gruposDirty && _gruposCache) {
-        try { fs.writeJsonSync(GRUPOS_PATH, _gruposCache, { spaces: 2 }); } catch (_) {}
-        _gruposDirty = false;
-    }
+function marcarUsuariosDirty() {
+    _usersDirty = true;
+    _usersVersion++;
 }
 
-setInterval(flushToDisk, FLUSH_INTERVAL).unref();
+function marcarGruposDirty() {
+    _gruposDirty = true;
+    _gruposVersion++;
+}
 
-process.on('exit',    flushToDisk);
-process.on('SIGINT',  () => { flushToDisk(); process.exit(0); });
-process.on('SIGTERM', () => { flushToDisk(); process.exit(0); });
+// Escritura normal no bloqueante y atómica: primero escribe un temporal y
+// después reemplaza el JSON. Si falla, el dirty se conserva para reintentar.
+async function flushArchivoAsync(ruta, cache, versionActual) {
+    const contenido = JSON.stringify(cache, null, 2);
+    const temporal = `${ruta}.${process.pid}.tmp`;
+    await fs.writeFile(temporal, contenido, 'utf8');
+    await fs.rename(temporal, ruta);
+    return versionActual;
+}
+
+function flushUsuariosAsync() {
+    if (!_usersDirty || !_usersCache) return Promise.resolve();
+    if (_usersFlushPromise) return _usersFlushPromise;
+
+    const version = _usersVersion;
+    _usersFlushPromise = flushArchivoAsync(USERS_PATH, _usersCache, version)
+        .then(versionEscrita => {
+            if (_usersVersion === versionEscrita) _usersDirty = false;
+        })
+        .catch(err => {
+            console.error(`[DB] No se pudo guardar users.json; se reintentará: ${err.message}`);
+        })
+        .finally(() => { _usersFlushPromise = null; });
+    return _usersFlushPromise;
+}
+
+function flushGruposAsync() {
+    if (!_gruposDirty || !_gruposCache) return Promise.resolve();
+    if (_gruposFlushPromise) return _gruposFlushPromise;
+
+    const version = _gruposVersion;
+    _gruposFlushPromise = flushArchivoAsync(GRUPOS_PATH, _gruposCache, version)
+        .then(versionEscrita => {
+            if (_gruposVersion === versionEscrita) _gruposDirty = false;
+        })
+        .catch(err => {
+            console.error(`[DB] No se pudo guardar grupos.json; se reintentará: ${err.message}`);
+        })
+        .finally(() => { _gruposFlushPromise = null; });
+    return _gruposFlushPromise;
+}
+
+async function flushToDisk() {
+    await Promise.all([flushUsuariosAsync(), flushGruposAsync()]);
+}
+
+// Último recurso síncrono al cerrar el proceso. Los temporales evitan dejar
+// un JSON parcialmente escrito si el proceso termina durante el reemplazo.
+function flushToDiskSync() {
+    const escribir = (ruta, cache, dirty, tipo) => {
+        if (!dirty || !cache) return;
+        const temporal = `${ruta}.${process.pid}.shutdown.tmp`;
+        try {
+            fs.writeFileSync(temporal, JSON.stringify(cache, null, 2), 'utf8');
+            fs.renameSync(temporal, ruta);
+            if (tipo === 'usuarios') _usersDirty = false;
+            else _gruposDirty = false;
+        } catch (err) {
+            console.error(`[DB] Error en guardado final de ${tipo}: ${err.message}`);
+        }
+    };
+    escribir(USERS_PATH, _usersCache, _usersDirty, 'usuarios');
+    escribir(GRUPOS_PATH, _gruposCache, _gruposDirty, 'grupos');
+}
+
+setInterval(() => {
+    flushToDisk().catch(err => console.error('[DB] Error inesperado al guardar:', err.message));
+}, FLUSH_INTERVAL).unref();
+
+// El evento exit no admite operaciones async. Por eso se conserva un flush
+// síncrono de emergencia para SIGTERM/SIGINT de PM2 y cierres inesperados.
+process.on('exit', flushToDiskSync);
+process.on('SIGINT',  () => { flushToDiskSync(); process.exit(0); });
+process.on('SIGTERM', () => { flushToDiskSync(); process.exit(0); });
 
 // ── Usuarios ───────────────────────────────────────────────────────────────
 function aplicarOwnerInfinito(jid, u) {
@@ -120,7 +192,7 @@ function cargarUsuarios() {
 
 function guardarUsuarios(data) {
     _usersCache = data;
-    _usersDirty = true;
+    marcarUsuariosDirty();
     // La escritura a disco la maneja el intervalo de FLUSH_INTERVAL ms
 }
 
@@ -156,7 +228,7 @@ function getUsuario(jid) {
             descripcion:  null,
             advertencias: 0
         };
-        _usersDirty = true;
+        marcarUsuariosDirty();
     }
     const u = db[jid];
     if (u.banco         === undefined) u.banco         = 0;
@@ -182,7 +254,7 @@ function guardarPushName(jid, pushName) {
     if (!db[jid]) getUsuario(jid);
     if (db[jid] && db[jid].pushName !== pushName) {
         db[jid].pushName = pushName;
-        _usersDirty = true;
+        marcarUsuariosDirty();
     }
 }
 
@@ -193,7 +265,7 @@ function guardarUsuario(jid, datos) {
     aplicarOwnerInfinito(jid, datos);
     const db = cargarUsuarios();
     db[jid]     = datos;
-    _usersDirty = true;
+    marcarUsuariosDirty();
     // El intervalo de 2s persiste el cambio; SIGTERM/exit hacen flush inmediato
 }
 
@@ -256,7 +328,7 @@ function cargarGrupos() {
 
 function guardarGrupos(data) {
     _gruposCache = data;
-    _gruposDirty = true;
+    marcarGruposDirty();
     // La escritura a disco la maneja el intervalo de FLUSH_INTERVAL ms
 }
 
@@ -273,7 +345,7 @@ function getGrupo(jid) {
             eventosHabilitados: true,
             anunciosNivel:    true
         };
-        _gruposDirty = true;
+        marcarGruposDirty();
     }
     return db[jid];
 }
@@ -281,7 +353,7 @@ function getGrupo(jid) {
 function guardarGrupo(jid, datos) {
     const db     = cargarGrupos();
     db[jid]      = datos;
-    _gruposDirty = true;
+    marcarGruposDirty();
     // El intervalo de 2s persiste el cambio; SIGTERM/exit hacen flush inmediato
 }
 

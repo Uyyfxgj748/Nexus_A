@@ -8,7 +8,9 @@ const { verificarGacha } = require('./permisos');
 const { resolverJid } = require('./lidResolver');
 const { H, SH, F, FS, FI, FE, FC, FA, OK, ERR, WARN, INFO, DIV, barra } = require('./style');
 const { buscarPinsDirecto } = require('./pinterest');
-const { obtenerCliente: _pixivCliente, descargarImagenPixiv: _pixivDescargar } = require('./pixiv');
+const { descargarImagenSegura, descargarPrimeraValida } = require('./descargaSegura');
+const { obtenerCliente: _pixivCliente, descargarImagenPixiv: _pixivDescargar, _internos: _pixivInt } = require('./pixiv');
+const { nombreCorto, serieCorta, cortarEnPalabra, generoTexto, nombreLimpio, serieBase } = require('./gachaTexto');
 
 const personajesPath = path.join(__dirname, '../src/personajes.json');
 
@@ -597,19 +599,64 @@ async function _poolDanbooruSFW(queries) {
     return [];
 }
 
+// Si los pines traen título, se prefieren los que mencionan el nombre del personaje
+function filtrarPinsPorNombre(pines, nombre) {
+    const tokens = _palabrasTag(nombreLimpio(nombre)).filter(w => w.length >= 3);
+    if (!tokens.length) return pines;
+    const coinciden = pines.filter(p => {
+        const t = _palabrasTag(p.titulo || '');
+        return tokens.every(tok => t.includes(tok));
+    });
+    return coinciden.length >= 3 ? coinciden : pines;
+}
+
 async function _poolPinterestGacha(nombre, serie) {
     try {
-        const qs = [
-            nombre && serie ? `${nombre} ${serie} anime` : null,
-            nombre          ? `${nombre} anime`          : null,
-        ].filter(Boolean);
-        const all = new Set();
-        for (const q of qs) {
-            const pines = await buscarPinsDirecto(q);
-            pines.filter(p => p.url).forEach(p => all.add(p.url));
+        // Siempre nombre + serie (sirve para anime, juegos, películas...): "Ayane" a secas devuelve a
+        // cualquier Ayane. Un nombre de una sola palabra sin serie no se busca.
+        const limpio = nombreLimpio(nombre);
+        const serieTxt = serieBase(serie);
+        const qs = [];
+        if (limpio && serieTxt) { qs.push(`${limpio} ${serieTxt}`); qs.push(`${limpio} ${serieTxt} fanart`); }
+        else if (limpio.split(' ').length >= 2) qs.push(`${limpio} anime`);
+
+        const respuestas = await Promise.allSettled(qs.map(q => buscarPinsDirecto(q)));
+        const pines = [];
+        const vistos = new Set();
+        for (const r of respuestas) {
+            if (r.status !== 'fulfilled') continue;
+            for (const pin of r.value) {
+                if (pin.url && !vistos.has(pin.url)) { vistos.add(pin.url); pines.push(pin); }
+            }
         }
-        return [...all];
+        return filtrarPinsPorNombre(pines, nombre).map(p => p.url);
     } catch { return []; }
+}
+
+// ── Descarga segura de imágenes: ver descargaSegura.js ─────────────────────
+const _descargarImagenSegura = descargarImagenSegura;
+const _descargarPrimeraValida = descargarPrimeraValida;
+
+// Fuentes en orden de prioridad; devuelve la primera imagen que SÍ se pueda descargar y abrir
+async function _descargarDePools(pools) {
+    for (const pool of pools) {
+        const mezcladas = [...pool.urls].sort(() => Math.random() - 0.5);
+        const buffer = await _descargarPrimeraValida(mezcladas);
+        if (buffer) return { buffer, fuente: pool.nombre, total: pool.urls.length };
+        console.warn(`[Personaje] ⚠️ ${pool.nombre}: ninguna de sus imágenes se pudo descargar`);
+    }
+    return null;
+}
+
+// Manda la carta con imagen; si WhatsApp rechaza la imagen, manda el texto para poder reclamar igual
+async function _enviarCartaConImagen(sock, jid, imgResult, caption, Q, extra = {}) {
+    try {
+        if (imgResult?.buffer) return await sock.sendMessage(jid, { image: imgResult.buffer, caption, ...extra }, Q);
+        if (imgResult?.url)    return await sock.sendMessage(jid, { image: { url: imgResult.url }, caption, ...extra }, Q);
+    } catch (e) {
+        console.error('[Personaje] No se pudo enviar la imagen, se manda solo el texto:', e.message);
+    }
+    return sock.sendMessage(jid, { text: caption, ...extra }, Q);
 }
 
 async function _poolGelbooru(queries) {
@@ -751,47 +798,57 @@ async function _tryPixiv(queries, nsfw) {
         const cliente = await _pixivCliente();
         if (!cliente) return null;
 
-        for (const q of queries.slice(0, 2)) {
+        // Una consulta: página aleatoria (0-4 → hasta 150 obras distintas por tag); si esa página
+        // viene vacía se reintenta con la primera. Solo se descartan las obras grotescas (R-18G / gore);
+        // en modo NSFW se piden obras R-18 y en modo normal cualquiera.
+        const intentarQuery = async q => {
             const searchQ = nsfw ? `${q} R-18` : q;
-            try {
-                // Página aleatoria (0-4) → cada llamada accede a una galería diferente.
-                // La API devuelve 30 resultados por página; con offset 0,30,60,90,120
-                // cubrimos hasta 150 ilustraciones distintas del mismo tag.
-                // Si la página aleatoria viene vacía (tag nicho con pocos resultados),
-                // se reintenta con offset 0 antes de descartar el query.
-                const offsetAleatorio = Math.floor(Math.random() * 5) * 30;
-                const offsetsAIntentar = offsetAleatorio === 0
-                    ? [0]
-                    : [offsetAleatorio, 0];   // fallback a primera página si la aleatoria está vacía
-
-                let ilusts = [];
-                let offsetUsado = 0;
-                for (const offset of offsetsAIntentar) {
-                    const res = await cliente.searchIllust(searchQ, {
-                        search_target: 'partial_match_for_tags',
-                        sort: 'popular_desc',
-                        offset,
-                    });
-                    ilusts = (res?.illusts || []).filter(i => i.type === 'illust' || i.type === 'manga');
-                    if (ilusts.length) { offsetUsado = offset; break; }
-                }
+            const offsetAleatorio = Math.floor(Math.random() * 5) * 30;
+            const offsetsAIntentar = offsetAleatorio === 0 ? [0] : [offsetAleatorio, 0];
+            for (const offset of offsetsAIntentar) {
+                const res = await cliente.searchIllust(searchQ, {
+                    search_target: 'partial_match_for_tags',
+                    sort: 'popular_desc',
+                    include_translated_tag_results: true,   // tags en inglés encuentran obras con tag japonés
+                    search_ai_type: 1,                      // incluir obras generadas con IA
+                    offset,
+                });
+                const ilusts = (res?.illusts || []).filter(i =>
+                    (i.type === 'illust' || i.type === 'manga') &&
+                    !_pixivInt.esPixivGrafico(i) &&
+                    !(Number(i.x_restrict) >= 1 && _pixivInt.esPixivMenor(i)) &&
+                    (!nsfw || Number(i.x_restrict) === 1)
+                );
                 if (!ilusts.length) continue;
 
-                // Elegir al azar de TODOS los resultados de la página (no solo los primeros 15)
-                const il = ilusts[Math.floor(Math.random() * ilusts.length)];
+                // Entre las obras más parecidas al personaje pedido (no cualquiera de la página) y solo si
+                // cubren casi todo lo pedido (nombre + serie): mejor otra fuente que un personaje equivocado.
+                const pool = _pixivInt.poolRelevantePixiv(ilusts, q).filter(c => c._cob >= 0.7);
+                if (!pool.length) continue;
+                const il = pool[Math.floor(Math.random() * pool.length)];
                 const url = il.image_urls?.large || il.image_urls?.medium;
                 if (!url) continue;
 
                 const buf = await _pixivDescargar(url);
                 if (buf?.length > 2000) {
-                    console.log(`[Pixiv] ✅ "${q}"${nsfw ? ' [NSFW]' : ''} → ${il.title} (❤️${il.total_bookmarks}) [offset:${offsetUsado}]`);
+                    console.log(`[Pixiv] ✅ "${q}"${nsfw ? ' [NSFW]' : ''} → ${il.title} (❤️${il.total_bookmarks}) [offset:${offset}]`);
                     return buf;
                 }
-            } catch (e) {
-                console.warn(`[Pixiv] ⚠️ "${q}" → ${e.message}`);
             }
-        }
-        return null;
+            return null;
+        };
+        const seguro = q => intentarQuery(q).catch(e => {
+            console.warn(`[Pixiv] ⚠️ "${q}" → ${e.message}`);
+            return null;
+        });
+
+        // Las dos consultas más precisas arrancan a la vez; se usa la primera si dio imagen
+        // (es la más específica) y si no, la segunda, que ya viene en camino.
+        const [q1, q2] = queries;
+        if (!q1) return null;
+        const p1 = seguro(q1);
+        const p2 = q2 ? seguro(q2) : Promise.resolve(null);
+        return (await p1) || (await p2);
     } catch { return null; }
 }
 
@@ -806,101 +863,200 @@ async function _tryPixiv(queries, nsfw) {
 //
 //  RETORNO: { buffer: Buffer } | { url: string } | null
 // ──────────────────────────────────────────────────────────────────────────────
-async function buscarImagenPersonajeConFallback(personaje, nsfw = false) {
-    const tag     = (personaje.tag    || '').trim();
-    const nombre  = (personaje.nombre || '').trim();
-    const serie   = (personaje.serie  || '').trim();
-    const aliases = personaje.alias || personaje.aliases || [];
+// ── Resolución del tag REAL del personaje en Danbooru ───────────────────────
+// Los tags de personajes.json son aproximados (ej: "ayane_okusora" no existe; el real es
+// "ayane_(blue_archive)"). Se busca el tag verdadero en Danbooru y se VERIFICA contra el nombre y la
+// serie del personaje, así "Ayane" de Blue Archive nunca se confunde con la de Dead or Alive.
+// El resultado se guarda en data/personaje_tags.json (una sola consulta por personaje).
+const TAGS_PERSONAJES_PATH = path.join(__dirname, '../data/personaje_tags.json');
+const TAGS_NEGATIVOS_TTL = 14 * 24 * 60 * 60 * 1000;
+const _PALABRAS_SERIE_VACIAS = new Set(['the', 'animation', 'anime', 'season', 'movie', 'part', 'final', 'ova', 'tv', 'specials', 'special']);
+let _tagsResueltos = null;
+let _tagsGuardadoPendiente = null;
 
-    // ── Construir variantes de búsqueda ────────────────────────────────────
-    //  Orden: de más específico a más genérico.
-    //  1. nombre+serie como AND-tag (más preciso, funciona en todos los boorus)
-    //  2. tag exacto del DB (ej: ram_(re_zero)) — funciona en boorus que usan guión bajo
-    //  3. nombre solo
-    //  4. aliases
-    //  5. tag sin sufijo de serie
-    //  6. primer nombre (solo SFW — más genérico, último recurso)
+function _cargarTagsResueltos() {
+    if (_tagsResueltos) return _tagsResueltos;
+    try { _tagsResueltos = JSON.parse(fs.readFileSync(TAGS_PERSONAJES_PATH, 'utf8')) || {}; } catch { _tagsResueltos = {}; }
+    return _tagsResueltos;
+}
+
+function _guardarTagsResueltos() {
+    if (_tagsGuardadoPendiente) return;
+    _tagsGuardadoPendiente = setTimeout(() => {
+        _tagsGuardadoPendiente = null;
+        try {
+            fs.mkdirSync(path.dirname(TAGS_PERSONAJES_PATH), { recursive: true });
+            fs.writeFile(TAGS_PERSONAJES_PATH, JSON.stringify(_tagsResueltos), () => {});
+        } catch { /* no bloquear el comando */ }
+    }, 1500);
+    if (_tagsGuardadoPendiente.unref) _tagsGuardadoPendiente.unref();
+}
+
+function _palabrasTag(texto) {
+    return String(texto || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+        .split(/[^a-z0-9]+/).filter(Boolean);
+}
+
+// Puntaje de un tag candidato de Danbooru para este personaje (null = no sirve)
+function _evaluarTagDanbooru(nombreTokens, serieTokens, tagNombre, postCount) {
+    const m = String(tagNombre).match(/^(.*?)_\((.+)\)$/);
+    const baseW = _palabrasTag(m ? m[1] : tagNombre);
+    const sufW  = m ? _palabrasTag(m[2]) : [];
+    if (!baseW.length || !nombreTokens.length) return null;
+
+    const hit = nombreTokens.filter(t => baseW.includes(t)).length;
+    const cobertura = hit / nombreTokens.length;
+    const extra = baseW.filter(w => !nombreTokens.includes(w)).length;
+    const serieHits = serieTokens.filter(t => sufW.includes(t) || baseW.includes(t)).length;
+    const lc = Math.log10((postCount || 0) + 1);
+
+    if (!m) {
+        // Sin sufijo de serie no se puede verificar la serie: solo nombres completos (2+ palabras)
+        if (nombreTokens.length < 2 || cobertura < 1 || extra > 1) return null;
+        return 10 - 2 * extra + lc;
+    }
+    // Con sufijo "(serie)": la serie del tag tiene que coincidir con la del personaje
+    if (serieHits < 1 || cobertura < 0.5 || extra > 1) return null;
+    return cobertura * 10 + serieHits * 6 - 2 * extra + lc;
+}
+
+async function resolverTagPersonaje(personaje) {
+    const id = String(personaje.id || personaje.nombre || '');
+    if (!id) return null;
+    const cache = _cargarTagsResueltos();
+    const previo = cache[id];
+    if (previo && (previo.tag || Date.now() - previo.t < TAGS_NEGATIVOS_TTL)) return previo.tag || null;
+
+    const nombreTokens = [...new Set(_palabrasTag(nombreLimpio(personaje.nombre)).filter(w => w.length >= 2 || /^\d$/.test(w)))];
+    const serieTokens  = [...new Set(_palabrasTag(serieBase(personaje.serie)).filter(w => w.length >= 3 && !_PALABRAS_SERIE_VACIAS.has(w)))];
+    if (!nombreTokens.length) return null;
+
+    const porLargo = [...nombreTokens].sort((a, b) => b.length - a.length);
+    const patrones = [];
+    if (serieTokens.length) patrones.push(`*${porLargo[0]}*${[...serieTokens].sort((a, b) => b.length - a.length)[0]}*`);
+    patrones.push(`*${porLargo[0]}*`);
+    if (porLargo[1]) patrones.push(`*${porLargo[1]}*`);
+
+    const respuestas = await Promise.allSettled(patrones.map(pat => axios.get('https://danbooru.donmai.us/tags.json', {
+        params: { 'search[name_matches]': pat, 'search[category]': 4, 'search[order]': 'count', limit: 60 },
+        timeout: 7000,
+        headers: _HDR,
+    })));
+
+    const candidatos = new Map();
+    let huboRespuesta = false;
+    for (const r of respuestas) {
+        if (r.status !== 'fulfilled') continue;
+        huboRespuesta = true;
+        for (const t of (Array.isArray(r.value.data) ? r.value.data : [])) {
+            if (t?.name) candidatos.set(t.name, t.post_count || 0);
+        }
+    }
+    if (!huboRespuesta) return null;   // sin red: no se guarda, se reintenta después
+
+    let mejor = null, mejorPuntaje = -Infinity;
+    for (const [nombreTag, posts] of candidatos) {
+        const puntaje = _evaluarTagDanbooru(nombreTokens, serieTokens, nombreTag, posts);
+        if (puntaje !== null && puntaje > mejorPuntaje) { mejor = nombreTag; mejorPuntaje = puntaje; }
+    }
+    // Nombre de una sola palabra con tag simple ("megumin"): Danbooru solo deja el tag sin sufijo cuando
+    // el nombre NO es ambiguo. Se acepta si es un personaje muy conocido (2000+ imágenes) o si sus
+    // imágenes pertenecen a la serie del personaje (la base a veces abrevia: "Konosuba").
+    if (!mejor && nombreTokens.length === 1 && candidatos.has(nombreTokens[0]) && candidatos.get(nombreTokens[0]) >= 2000) {
+        mejor = nombreTokens[0];
+    } else if (!mejor && nombreTokens.length === 1 && candidatos.has(nombreTokens[0]) && serieTokens.length) {
+        try {
+            const r = await axios.get('https://danbooru.donmai.us/posts.json', {
+                params: { tags: nombreTokens[0], limit: 20 }, timeout: 7000, headers: _HDR,
+            });
+            const coincideSerie = (Array.isArray(r.data) ? r.data : []).some(post =>
+                _palabrasTag(String(post.tag_string_copyright || '').replace(/_/g, ' ')).some(w => serieTokens.includes(w)));
+            if (coincideSerie) mejor = nombreTokens[0];
+        } catch { /* sin verificar → no se usa */ }
+    }
+    cache[id] = { tag: mejor, t: Date.now() };
+    _guardarTagsResueltos();
+    if (mejor) console.log(`[Personaje] 🏷️  "${personaje.nombre}" → tag verificado: ${mejor}`);
+    return mejor;
+}
+
+// Búsquedas de imagen, de más a menos precisa. NUNCA el primer nombre suelto ("ayane"): trae
+// a cualquier personaje con ese nombre.
+function construirQueriesPersonaje(personaje, tagReal) {
+    const tag = (personaje.tag || '').trim();
+    const nombre = nombreLimpio(personaje.nombre);
+    const serie = (personaje.serie || '').trim();
+    const aliases = personaje.alias || personaje.aliases || [];
+    const nombreTag = _normTag(nombre);
+    const palabras = nombreTag.split('_').filter(Boolean);
+    const nombreCompleto = palabras.length >= 2;
+    const serieTag = serieATagBooru(serieBase(serie));
+
     const vistos = new Set();
     const queries = [];
-    const addQ = v => {
-        const t = _normTag(v);
+    const add = v => {
+        const t = _normMultiTag(v);
         if (t.length > 1 && !vistos.has(t)) { vistos.add(t); queries.push(t); }
     };
-    // 1° — nombre+serie como AND-tag (mayor precisión)
-    if (nombre && serie) {
-        const mt = `${_normTag(nombre)} ${serieATagBooru(serie)}`;
-        if (mt.length > 1 && !vistos.has(mt)) { vistos.add(mt); queries.push(mt); }
-    }
-    addQ(tag);                                      // 2° — tag exacto del DB
-    addQ(nombre);                                   // 3° — nombre solo
-    for (const a of (Array.isArray(aliases) ? aliases : [])) addQ(String(a));  // 4°
-    addQ(tag.replace(/_?\([^)]*\)$/, '').trim());   // 5° — tag sin sufijo de serie
-    addQ(nombre.split(/[\s_]+/)[0]);                // 6° — primer nombre (último recurso)
+    if (tagReal) { add(`${tagReal} solo`); add(tagReal); }        // tag verificado (y sin grupos)
+    if (nombreTag && serieTag) add(`${nombreTag} ${serieTag}`);     // nombre + serie como AND
+    if (/[_\s]/.test(tag.replace(/_?\([^)]*\)$/, '')) || /\(/.test(tag)) add(tag);   // tag de la base de datos (no un nombre suelto)
+    if (nombreCompleto) add([...palabras].reverse().join('_'));     // orden japonés: okusora_ayane
+    if (nombreCompleto) add(nombreTag);
+    for (const a of (Array.isArray(aliases) ? aliases : [])) { if (/[_\s]/.test(String(a).trim())) add(String(a)); }
+    const sinSufijo = tag.replace(/_?\([^)]*\)$/, '').trim();
+    if (sinSufijo.includes('_')) add(sinSufijo);                    // solo si tiene 2+ palabras
+
+    const pixivQueries = [];
+    const pv = new Set();
+    const addPQ = v => {
+        const t = _normMultiTag(v);
+        if (t.length > 1 && !pv.has(t)) { pv.add(t); pixivQueries.push(t); }
+    };
+    if (nombreTag && serieTag) addPQ(`${nombreTag} ${serieTag}`);   // nombre + serie: máxima precisión
+    if (nombreCompleto) addPQ(nombreTag);                           // nombre completo (2+ palabras)
+
+    return { queries, pixivQueries };
+}
+
+async function buscarImagenPersonajeConFallback(personaje, nsfw = false) {
+    const nombre = (personaje.nombre || '').trim();
+    const serie  = (personaje.serie  || '').trim();
+
+    // Tag verificado del personaje (null si no se pudo confirmar)
+    let tagReal = null;
+    try { tagReal = await resolverTagPersonaje(personaje); } catch { /* se usa el respaldo */ }
+
+    const { queries, pixivQueries } = construirQueriesPersonaje(personaje, tagReal);
 
     // ── PASO 0: Pixiv — solo en modo NSFW ─────────────────────────────────
-    //  En modo SFW se omite Pixiv completamente y se va directo a los scrapers.
-    //  En modo NSFW se reordena el array de queries poniendo "nombre + serie"
-    //  primero para evitar confusiones entre personajes con el mismo nombre.
-    if (nsfw) {
-        const pixivQueries = [];
-        const pqVisto = new Set();
-        // _normMultiTag preserva el espacio → Pixiv lo interpreta como AND entre tags:
-        //   "yor_forger spy_x_family" → ilustraciones con ambos tags al mismo tiempo.
-        // _normTag colapsaba a "yor_forger_spy_x_family" (un solo tag malformado
-        // que hace partial_match con contenido irrelevante).
-        const addPQ = v => {
-            const t = _normMultiTag(v);
-            if (t.length > 1 && !pqVisto.has(t)) { pqVisto.add(t); pixivQueries.push(t); }
-        };
-        // 1° — nombre + serie como dos tags AND (máxima precisión en Pixiv)
-        if (nombre && serie) addPQ(`${_normTag(nombre)} ${serieATagBooru(serie)}`);
-        // 2° — nombre solo (siempre funciona aunque la serie no esté tagueada)
-        addPQ(_normTag(nombre) || _normTag(tag));
-        // 3° — resto de queries ya construidas
-        for (const q of queries) addPQ(q);
-
+    if (nsfw && pixivQueries.length) {
         const pixivBuf = await _tryPixiv(pixivQueries, true);
         if (pixivBuf) return { buffer: pixivBuf };
     }
 
-    // ── Seleccionar fuentes según modo ─────────────────────────────────────
+    // ── Fuentes ────────────────────────────────────────────────────────────
     const sfwSources  = [
         { name: 'safebooru',    fn: () => _poolSafebooru(queries)       },
         { name: 'konachan.com', fn: () => _poolKonachanCom(queries)     },
         { name: 'danbooru-sfw', fn: () => _poolDanbooruSFW(queries)     },
         { name: 'pinterest',    fn: () => _poolPinterestGacha(nombre, serie) },
     ];
-    // ── Queries NSFW: específicas, sin primer nombre suelto ───────────────────
-    //  El nombre suelto (ej: "yor") es demasiado genérico en fuentes NSFW y
-    //  provoca que el pool gane con contenido de personajes incorrectos.
-    //  Se mantiene nombre+serie (AND-tag) como query más precisa al frente.
-    const queriesNsfw = [];
-    const nsfwVisto   = new Set();
-    const addQN = t => { if (t.length > 1 && !nsfwVisto.has(t)) { nsfwVisto.add(t); queriesNsfw.push(t); } };
-    if (nombre && serie) addQN(`${_normTag(nombre)} ${serieATagBooru(serie)}`); // AND-tag preciso
-    addQN(_normTag(tag));
-    addQN(_normTag(nombre));
-    for (const a of (Array.isArray(aliases) ? aliases : [])) addQN(_normTag(String(a)));
-    addQN(_normTag(tag.replace(/_?\([^)]*\)$/, '').trim()));
-    // ⚠️ NO se incluye nombre suelto (primer nombre) — demasiado genérico en NSFW
-
     const nsfwSources = [
-        { name: 'gelbooru',     fn: () => _poolGelbooru(queriesNsfw)        },
-        { name: 'rule34',       fn: () => _poolRule34(queriesNsfw)          },
-        { name: 'danbooru',     fn: () => _poolDanbooruNSFW(queriesNsfw)    },
-        { name: 'yande.re',     fn: () => _poolYandere(queriesNsfw)         },
-        { name: 'konachan.net', fn: () => _poolKonachanNet(queriesNsfw)     },
-        { name: 'tbib',         fn: () => _poolTBIB(queriesNsfw)            },
-        { name: 'xbooru',       fn: () => _poolXbooru(queriesNsfw)          },
-        { name: 'hypnohub',     fn: () => _poolHypnoHub(queriesNsfw)        },
-        { name: 'e621',         fn: () => _poolE621(queriesNsfw)            },
+        { name: 'gelbooru',     fn: () => _poolGelbooru(queries)        },
+        { name: 'rule34',       fn: () => _poolRule34(queries)          },
+        { name: 'danbooru',     fn: () => _poolDanbooruNSFW(queries)    },
+        { name: 'yande.re',     fn: () => _poolYandere(queries)         },
+        { name: 'konachan.net', fn: () => _poolKonachanNet(queries)     },
+        { name: 'tbib',         fn: () => _poolTBIB(queries)            },
+        { name: 'xbooru',       fn: () => _poolXbooru(queries)          },
+        { name: 'hypnohub',     fn: () => _poolHypnoHub(queries)        },
+        { name: 'e621',         fn: () => _poolE621(queries)            },
     ];
-
     const fuentes = nsfw ? [...nsfwSources, ...sfwSources] : sfwSources;
 
     // ── Ejecutar todas las fuentes en PARALELO ─────────────────────────────
     const resultados = await Promise.allSettled(fuentes.map(s => s.fn()));
-
     const pools = resultados
         .map((r, i) => ({
             nombre: fuentes[i].name,
@@ -909,22 +1065,19 @@ async function buscarImagenPersonajeConFallback(personaje, nsfw = false) {
         .filter(p => p.urls.length > 0);
 
     if (!pools.length) {
-        console.log(`[Personaje]${nsfw ? '[NSFW]' : ''} ❌ "${nombre}" (${serie}) → sin imagen (${fuentes.length} fuentes sin resultados)`);
+        console.log(`[Personaje]${nsfw ? '[NSFW]' : ''} ❌ "${nombre}" (${serie}) → sin imagen segura (${fuentes.length} fuentes, tag: ${tagReal || 'sin verificar'})`);
         return null;
     }
 
-    // ── Elegir la fuente de mayor prioridad que devolvió resultados ────────
-    //  pools preserva el orden de fuentes[] (Promise.allSettled + filter no reordena),
-    //  por lo que pools[0] es siempre la fuente con mayor prioridad que tuvo resultados.
-    //  Antes se usaba "más imágenes gana", lo que permitía que una fuente grande con
-    //  resultados genéricos ganara sobre una fuente pequeña con resultados precisos.
-    const mejor = pools[0];
-    const url   = mejor.urls[Math.floor(Math.random() * mejor.urls.length)];
-
+    // La fuente de mayor prioridad cuya imagen SÍ se pueda descargar y abrir (el orden se conserva)
     const resumen = pools.map(p => `${p.nombre}:${p.urls.length}`).join(' | ');
-    console.log(`[Personaje]${nsfw ? '[NSFW]' : ''} ✅ "${nombre}" (${serie}) → ${mejor.nombre} (${mejor.urls.length} imgs, 1° de ${pools.length} fuentes) [${resumen}]`);
-
-    return url ? { url } : null;
+    const descargada = await _descargarDePools(pools);
+    if (!descargada) {
+        console.log(`[Personaje]${nsfw ? '[NSFW]' : ''} ❌ "${nombre}" (${serie}) → había ${pools.length} fuentes pero ninguna imagen se pudo descargar [${resumen}]`);
+        return null;
+    }
+    console.log(`[Personaje]${nsfw ? '[NSFW]' : ''} ✅ "${nombre}" (${serie}) → ${descargada.fuente} (${descargada.total} imgs, 1° de ${pools.length} fuentes) [${resumen}] tag: ${tagReal || '—'}`);
+    return { buffer: descargada.buffer };
 }
 
 // ── Búsqueda de imagen/portada de una serie/anime/juego/película ────────────
@@ -1208,6 +1361,30 @@ function extraerNombreCitado(msg) {
     return texto.match(/\*Nombre »\*\s*([^\n]+)/)?.[1]?.trim() || null;
 }
 
+function extraerSerieCitada(msg) {
+    const ctx = msg.message?.extendedTextMessage?.contextInfo;
+    const quoted = ctx?.quotedMessage;
+    const texto = quoted?.conversation
+        || quoted?.extendedTextMessage?.text
+        || quoted?.imageMessage?.caption
+        || quoted?.videoMessage?.caption
+        || '';
+    return texto.match(/\*Serie »\*\s*([^\n]+)/)?.[1]?.trim() || null;
+}
+
+// ¿La carta citada es la del roll activo del grupo? La tarjeta muestra el nombre/serie ACORTADOS,
+// así que se compara contra la versión corta; las tarjetas anteriores al cambio traen el nombre completo.
+function cartaCitadaEsRollActivo(pendingNombre, lista, nombreCitado, serieCitada) {
+    const citado = String(nombreCitado || '').toLowerCase();
+    const activo = String(pendingNombre || '').toLowerCase();
+    const coincideNombre = citado === activo || citado === nombreCorto(pendingNombre).toLowerCase();
+    if (!coincideNombre) return false;
+    if (!serieCitada) return true;   // tarjeta vieja (decía "Fuente »") o sin serie
+    const rollPersonaje = lista.find(p => p.nombre.toLowerCase() === activo);
+    if (!rollPersonaje) return true;
+    return serieCitada.toLowerCase() === serieCorta(rollPersonaje.serie).toLowerCase();
+}
+
 function cargarUsuarioActualizado(senderJid) {
     const usuarios = cargarUsuarios();
     const u = asegurarUsuario(usuarios, senderJid);
@@ -1241,29 +1418,20 @@ function rollPonderado(lista) {
     return pool[Math.floor(Math.random() * pool.length)];
 }
 
-// ── Formato de caption como en la referencia ───────────────────────────────
+// ── Tarjeta de #rw: solo una vista previa ──────────────────────────────────
+// Nombre y serie acortados (ver gachaTexto.js) + lo necesario para reclamar.
+// Puesto, último voto y la fuente completa están en #winfo.
+// IMPORTANTE: #claim lee de esta tarjeta las líneas "*Nombre »*" y "*Serie »*" (ver extraerNombreCitado).
 function formatCaption(p, groupId) {
-    const generoIcon = '⚥';
     const estado = obtenerEstadoGrupo(p, groupId || 'dm');
-
-    // Calcular puesto global del personaje por valor descendente (cacheado)
-    const lista = getPersonajes();
-    const sorted = [...lista].sort((a, b) => (b.valor || 0) - (a.valor || 0));
-    const puesto = sorted.findIndex(x => x.nombre === p.nombre) + 1;
-    const puestoStr = puesto > 0 ? `#${puesto}` : '—';
-
-    // Último voto global (campo persistido en personajes.json)
-    const ultimoVotoStr = _tiempoRelativo(p.ultimoVotoTs || 0);
-
+    const valor = p.valor || 0;
     return [
-        `❋ *Nombre »* ${p.nombre}`,
-        `${generoIcon} *Género »* ${p.genero || '—'}`,
-        `☆ *Valor »* ${(p.valor || 0).toLocaleString()}`,
-        `⛁ *Precio »* ¥${((p.valor || 0) * CLAIM_COST_MULTIPLIER).toLocaleString()} Nexcoins`,
+        `❋ *Nombre »* ${nombreCorto(p.nombre)}`,
+        `◆ *Serie »* ${serieCorta(p.serie)}`,
+        `⚥ *Género »* ${generoTexto(p.genero)}`,
+        `☆ *Valor »* ${valor.toLocaleString()}`,
+        `⛁ *Precio »* ¥${(valor * CLAIM_COST_MULTIPLIER).toLocaleString()} Nexcoins`,
         `♡ *Estado »* ${estado}`,
-        `◆ *Fuente »* ${p.serie || '—'}`,
-        `❖ *Puesto »* ${puestoStr}`,
-        `✗ *Último voto »* ${ultimoVotoStr}`,
         ``,
         `> _Cita y usa_ *#claim* _o_ *#c* _para reclamarlo_`,
     ].join('\n');
@@ -1375,13 +1543,7 @@ async function manejarMensajePersonajes(sock, msg) {
 
             fijarRollActivo();
 
-            if (imgResult?.buffer) {
-                return sock.sendMessage(jid, { image: imgResult.buffer, caption }, Q);
-            } else if (imgResult?.url) {
-                return sock.sendMessage(jid, { image: { url: imgResult.url }, caption }, Q);
-            }
-
-            return sock.sendMessage(jid, { text: caption }, Q);
+            return _enviarCartaConImagen(sock, jid, imgResult, caption, Q);
         }
 
         // 🎯 CLAIM
@@ -1415,9 +1577,9 @@ async function manejarMensajePersonajes(sock, msg) {
                     text: `${ERR} No hay ningún roll activo ahora mismo.\nUsa *#rw* para rollear un personaje.`
                 }, Q);
             }
-            if (pendingRoll.nombre.toLowerCase() !== nombreCitado.toLowerCase()) {
+            if (!cartaCitadaEsRollActivo(pendingRoll.nombre, lista, nombreCitado, extraerSerieCitada(msg))) {
                 return sock.sendMessage(jid, {
-                    text: `${ERR} El roll activo es *${pendingRoll.nombre}*, no *${nombreCitado}*.\nCita la carta correcta o espera el próximo *#rw*.`
+                    text: `${ERR} El roll activo es *${nombreCorto(pendingRoll.nombre)}*, no *${nombreCitado}*.\nCita la carta correcta o espera el próximo *#rw*.`
                 }, Q);
             }
             if (ahora - pendingRoll.rollTime > ROLL_EXPIRACION) {
@@ -1438,7 +1600,7 @@ async function manejarMensajePersonajes(sock, msg) {
             }
 
             // ── Buscar personaje en la lista (coincidencia exacta) ───────────
-            const nombre = nombreCitado;
+            const nombre = pendingRoll.nombre;   // nombre COMPLETO (la tarjeta muestra uno acortado)
             const personaje = lista.find(p =>
                 p.nombre.toLowerCase() === nombre.toLowerCase()
             );
@@ -1955,7 +2117,7 @@ async function manejarMensajePersonajes(sock, msg) {
             const puestoInfo = sortedInfo.findIndex(x => x.nombre === personaje.nombre) + 1;
             const puestoInfoStr = puestoInfo > 0 ? `#${puestoInfo}` : '—';
             const ultimoVotoInfoStr = _tiempoRelativo(personaje.ultimoVotoTs || 0);
-            const captionInfo = `${F} *Nombre »* ${personaje.nombre}\n⚥ *Género »* ${personaje.genero}\n☆ *Valor »* ${(personaje.valor || 0).toLocaleString()}\n⛁ *Precio »* ¥${precioInfo} Nexcoins\n${OK} *Estado »* ${duenoJid ? 'Reclamado' : 'Libre'}\n${F} *Fuente »* ${personaje.serie}${duenoTxt ? `\n${FC} *Dueño »* ${duenoTxt}` : ''}\n❖ *Puesto »* ${puestoInfoStr}\n✗ *Último voto »* ${ultimoVotoInfoStr}`;
+            const captionInfo = `${F} *Nombre »* ${nombreCorto(personaje.nombre, 42)}\n⚥ *Género »* ${generoTexto(personaje.genero)}\n☆ *Valor »* ${(personaje.valor || 0).toLocaleString()}\n⛁ *Precio »* ¥${precioInfo} Nexcoins\n${OK} *Estado »* ${duenoJid ? 'Reclamado' : 'Libre'}\n${F} *Fuente »* ${cortarEnPalabra(String(personaje.serie || '—'), 110)}${duenoTxt ? `\n${FC} *Dueño »* ${duenoTxt}` : ''}\n❖ *Puesto »* ${puestoInfoStr}\n✗ *Último voto »* ${ultimoVotoInfoStr}`;
             const mentions = [];
 
             // Intentar imagen local primero
@@ -1965,12 +2127,7 @@ async function manejarMensajePersonajes(sock, msg) {
             }
             // Buscar imagen via API (fallback escalonado)
             const imgResult3 = await buscarImagenPersonajeConFallback(personaje, modoNSFW);
-            if (imgResult3?.buffer) {
-                return sock.sendMessage(jid, { image: imgResult3.buffer, caption: captionInfo, mentions }, Q);
-            } else if (imgResult3?.url) {
-                return sock.sendMessage(jid, { image: { url: imgResult3.url }, caption: captionInfo, mentions }, Q);
-            }
-            await sock.sendMessage(jid, { text: captionInfo, mentions }, Q);
+            await _enviarCartaConImagen(sock, jid, imgResult3, captionInfo, Q, { mentions });
             break;
         }
 
@@ -2624,4 +2781,11 @@ async function manejarMensajePersonajes(sock, msg) {
     }
 }
 
-module.exports = { manejarMensajePersonajes, migracionDuplicados, validarIntegridadPersonajes };
+module.exports = {
+    manejarMensajePersonajes, migracionDuplicados, validarIntegridadPersonajes,
+    _internos: {
+        formatCaption, extraerNombreCitado, extraerSerieCitada, cartaCitadaEsRollActivo,
+        resolverTagPersonaje, construirQueriesPersonaje, _evaluarTagDanbooru, _tryPixiv,
+        _descargarDePools, _descargarImagenSegura, filtrarPinsPorNombre, _enviarCartaConImagen,
+    },
+};

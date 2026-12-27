@@ -1,68 +1,84 @@
-const fs   = require('fs');
+const fs = require('fs');
+const fsp = fs.promises;
 const path = require('path');
 
-const EXTS_IMAGE = ['.jpg', '.jpeg', '.png', '.webp'];
-const EXTS_GIF   = ['.gif'];
-const EXTS_VIDEO = ['.mp4', '.mov', '.mkv', '.avi', '.webm'];
+const EXTS_IMAGE = new Set(['.jpg', '.jpeg', '.png', '.webp']);
+const EXTS_GIF = new Set(['.gif']);
+const EXTS_VIDEO = new Set(['.mp4', '.mov', '.mkv', '.avi', '.webm']);
+const ALL_EXTS = new Set([...EXTS_IMAGE, ...EXTS_GIF, ...EXTS_VIDEO]);
 
-// Cache anti-repetición: recuerda los últimos N archivos por carpeta para
-// evitar que el bot envíe el mismo video varias veces seguidas.
+// Cache corto: evita consultar el sistema de archivos en cada comando.
+const CACHE_TTL_MS = 30_000;
+const _directoryCache = new Map();
 const _recentCache = new Map();
 
-function obtenerArchivoAleatorio(carpeta) {
+async function listarArchivos(carpeta) {
     const rutaAbs = path.isAbsolute(carpeta)
         ? carpeta
         : path.join(__dirname, '..', carpeta);
+    const now = Date.now();
+    const cached = _directoryCache.get(rutaAbs);
 
-    if (!fs.existsSync(rutaAbs)) return null;
+    if (cached && now - cached.timestamp < CACHE_TTL_MS) {
+        return { rutaAbs, archivos: cached.archivos };
+    }
 
-    const archivos = fs.readdirSync(rutaAbs).filter(f => {
-        const ext = path.extname(f).toLowerCase();
-        return (
-            !f.startsWith('.') &&
-            [...EXTS_IMAGE, ...EXTS_GIF, ...EXTS_VIDEO].includes(ext)
-        );
+    let nombres;
+    try {
+        nombres = await fsp.readdir(rutaAbs);
+    } catch (err) {
+        if (err.code === 'ENOENT' || err.code === 'ENOTDIR') {
+            _directoryCache.set(rutaAbs, { timestamp: now, archivos: [] });
+            return { rutaAbs, archivos: [] };
+        }
+        throw err;
+    }
+
+    const archivos = nombres.filter(nombre => {
+        if (!nombre || nombre.startsWith('.')) return false;
+        return ALL_EXTS.has(path.extname(nombre).toLowerCase());
     });
 
+    _directoryCache.set(rutaAbs, { timestamp: now, archivos });
+    return { rutaAbs, archivos };
+}
+
+async function obtenerArchivoAleatorio(carpeta) {
+    const { rutaAbs, archivos } = await listarArchivos(carpeta);
     if (!archivos.length) return null;
 
-    // Cuántos archivos recientes bloquear: la mitad del total, mínimo 1, máximo 5
     const maxRecent = Math.min(5, Math.max(1, Math.floor(archivos.length / 2)));
-    const recent    = _recentCache.get(rutaAbs) || [];
+    const recent = _recentCache.get(rutaAbs) || [];
+    let candidatos = archivos.filter(nombre => !recent.includes(nombre));
 
-    // Candidatos = todos menos los recientes; si no queda nada, limpiar y usar todos
-    let candidatos = archivos.filter(f => !recent.includes(f));
     if (!candidatos.length) {
         _recentCache.set(rutaAbs, []);
         candidatos = archivos;
     }
 
     const nombre = candidatos[Math.floor(Math.random() * candidatos.length)];
-
-    // Actualizar historial
     recent.push(nombre);
     if (recent.length > maxRecent) recent.shift();
     _recentCache.set(rutaAbs, recent);
 
-    const ext  = path.extname(nombre).toLowerCase();
-    const ruta = path.join(rutaAbs, nombre);
+    const ext = path.extname(nombre).toLowerCase();
+    let tipo = 'video';
+    if (EXTS_IMAGE.has(ext)) tipo = 'image';
+    else if (EXTS_GIF.has(ext)) tipo = 'gif';
 
-    let tipo;
-    if (EXTS_IMAGE.includes(ext))     tipo = 'image';
-    else if (EXTS_GIF.includes(ext))  tipo = 'gif';
-    else                               tipo = 'video';
-
-    return { ruta, tipo };
+    return { ruta: path.join(rutaAbs, nombre), tipo };
 }
 
 async function enviarMediaLocal(sock, jid, carpeta, caption, mentions = [], gifPlayback = false) {
-    const archivo = obtenerArchivoAleatorio(carpeta);
-    if (!archivo) return false;
-
-    const buffer = fs.readFileSync(archivo.ruta);
-    const base   = { caption, mentions };
-
+    let archivo;
     try {
+        archivo = await obtenerArchivoAleatorio(carpeta);
+        if (!archivo) return false;
+
+        // readFile asíncrono: no bloquea el event loop mientras lee medios grandes.
+        const buffer = await fsp.readFile(archivo.ruta);
+        const base = { caption, mentions };
+
         if (archivo.tipo === 'image') {
             await sock.sendMessage(jid, { image: buffer, ...base });
         } else if (archivo.tipo === 'gif' || gifPlayback) {
@@ -71,7 +87,8 @@ async function enviarMediaLocal(sock, jid, carpeta, caption, mentions = [], gifP
             await sock.sendMessage(jid, { video: buffer, ...base });
         }
         return true;
-    } catch {
+    } catch (err) {
+        console.error('[MediaLocal] No se pudo enviar el medio:', err?.message || err);
         return false;
     }
 }

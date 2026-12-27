@@ -7,7 +7,7 @@ const path       = require('path');
 const os         = require('os');
 const fs         = require('fs-extra');
 const ffmpeg     = require('fluent-ffmpeg');
-const ffmpegPath = require('@ffmpeg-installer/ffmpeg').path;
+const ffmpegPath = require('./plataforma').ffmpegPath();
 ffmpeg.setFfmpegPath(ffmpegPath);
 const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 const { ERR, WARN, INFO } = require('./style');

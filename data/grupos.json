@@ -31,7 +31,8 @@
     "tagMode": "admins",
     "anunciosNivel": false,
     "warns": {
-      "573216924284@s.whatsapp.net": 1
+      "573216924284@s.whatsapp.net": 1,
+      "5219611163599@s.whatsapp.net": 1
     }
   },
   "120363411494621773@g.us": {
@@ -63,7 +64,8 @@
     "soloAdmin": false,
     "limiteAdvertencias": 3,
     "eventosHabilitados": true,
-    "chatHabilitado": true
+    "chatHabilitado": true,
+    "anunciosNivel": false
   },
   "120363427003478207@g.us": {
     "bienvenida": false,
@@ -1273,6 +1275,66 @@
     "anunciosNivel": true
   },
   "161095700459600@lid": {
+    "bienvenida": false,
+    "mensajeBienvenida": "╭─ 💬 Bienvenido/a ─╮\n👋 ¡Hey! @usuario, qué bueno verte por aquí\n\nSoy Nexus ⚡ tu bot compañero\npara ayudarte, entretenerte\ny sacarte de cualquier apuro 😄\n\n💡 Escribe #menu y explora todo lo que tengo para ti\n\n╰─ Hecho para pasarla bien ─╯",
+    "despedida": false,
+    "mensajeDespedida": "╭─ 💭 Despedida ─╮\n👋 @usuario, fue un gusto tenerte por aquí\n\n✨ Cuídate y nos vemos pronto\n\n╰─ Nexus siempre estará aquí ─╯",
+    "soloAdmin": false,
+    "limiteAdvertencias": 3,
+    "eventosHabilitados": true,
+    "anunciosNivel": true
+  },
+  "213013214834763@lid": {
+    "bienvenida": false,
+    "mensajeBienvenida": "╭─ 💬 Bienvenido/a ─╮\n👋 ¡Hey! @usuario, qué bueno verte por aquí\n\nSoy Nexus ⚡ tu bot compañero\npara ayudarte, entretenerte\ny sacarte de cualquier apuro 😄\n\n💡 Escribe #menu y explora todo lo que tengo para ti\n\n╰─ Hecho para pasarla bien ─╯",
+    "despedida": false,
+    "mensajeDespedida": "╭─ 💭 Despedida ─╮\n👋 @usuario, fue un gusto tenerte por aquí\n\n✨ Cuídate y nos vemos pronto\n\n╰─ Nexus siempre estará aquí ─╯",
+    "soloAdmin": false,
+    "limiteAdvertencias": 3,
+    "eventosHabilitados": true,
+    "anunciosNivel": true
+  },
+  "120363429012154512@g.us": {
+    "bienvenida": false,
+    "mensajeBienvenida": "╭─ 💬 Bienvenido/a ─╮\n👋 ¡Hey! @usuario, qué bueno verte por aquí\n\nSoy Nexus ⚡ tu bot compañero\npara ayudarte, entretenerte\ny sacarte de cualquier apuro 😄\n\n💡 Escribe #menu y explora todo lo que tengo para ti\n\n╰─ Hecho para pasarla bien ─╯",
+    "despedida": false,
+    "mensajeDespedida": "╭─ 💭 Despedida ─╮\n👋 @usuario, fue un gusto tenerte por aquí\n\n✨ Cuídate y nos vemos pronto\n\n╰─ Nexus siempre estará aquí ─╯",
+    "soloAdmin": false,
+    "limiteAdvertencias": 3,
+    "eventosHabilitados": true,
+    "anunciosNivel": true
+  },
+  "573213484414-1619696436@g.us": {
+    "bienvenida": false,
+    "mensajeBienvenida": "╭─ 💬 Bienvenido/a ─╮\n👋 ¡Hey! @usuario, qué bueno verte por aquí\n\nSoy Nexus ⚡ tu bot compañero\npara ayudarte, entretenerte\ny sacarte de cualquier apuro 😄\n\n💡 Escribe #menu y explora todo lo que tengo para ti\n\n╰─ Hecho para pasarla bien ─╯",
+    "despedida": false,
+    "mensajeDespedida": "╭─ 💭 Despedida ─╮\n👋 @usuario, fue un gusto tenerte por aquí\n\n✨ Cuídate y nos vemos pronto\n\n╰─ Nexus siempre estará aquí ─╯",
+    "soloAdmin": false,
+    "limiteAdvertencias": 3,
+    "eventosHabilitados": true,
+    "anunciosNivel": true
+  },
+  "120363432455984751@g.us": {
+    "bienvenida": false,
+    "mensajeBienvenida": "╭─ 💬 Bienvenido/a ─╮\n👋 ¡Hey! @usuario, qué bueno verte por aquí\n\nSoy Nexus ⚡ tu bot compañero\npara ayudarte, entretenerte\ny sacarte de cualquier apuro 😄\n\n💡 Escribe #menu y explora todo lo que tengo para ti\n\n╰─ Hecho para pasarla bien ─╯",
+    "despedida": false,
+    "mensajeDespedida": "╭─ 💭 Despedida ─╮\n👋 @usuario, fue un gusto tenerte por aquí\n\n✨ Cuídate y nos vemos pronto\n\n╰─ Nexus siempre estará aquí ─╯",
+    "soloAdmin": false,
+    "limiteAdvertencias": 3,
+    "eventosHabilitados": true,
+    "anunciosNivel": true
+  },
+  "120363429717037478@g.us": {
+    "bienvenida": false,
+    "mensajeBienvenida": "╭─ 💬 Bienvenido/a ─╮\n👋 ¡Hey! @usuario, qué bueno verte por aquí\n\nSoy Nexus ⚡ tu bot compañero\npara ayudarte, entretenerte\ny sacarte de cualquier apuro 😄\n\n💡 Escribe #menu y explora todo lo que tengo para ti\n\n╰─ Hecho para pasarla bien ─╯",
+    "despedida": false,
+    "mensajeDespedida": "╭─ 💭 Despedida ─╮\n👋 @usuario, fue un gusto tenerte por aquí\n\n✨ Cuídate y nos vemos pronto\n\n╰─ Nexus siempre estará aquí ─╯",
+    "soloAdmin": false,
+    "limiteAdvertencias": 3,
+    "eventosHabilitados": true,
+    "anunciosNivel": true
+  },
+  "75020294459630@lid": {
     "bienvenida": false,
     "mensajeBienvenida": "╭─ 💬 Bienvenido/a ─╮\n👋 ¡Hey! @usuario, qué bueno verte por aquí\n\nSoy Nexus ⚡ tu bot compañero\npara ayudarte, entretenerte\ny sacarte de cualquier apuro 😄\n\n💡 Escribe #menu y explora todo lo que tengo para ti\n\n╰─ Hecho para pasarla bien ─╯",
     "despedida": false,

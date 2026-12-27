@@ -1,6 +1,8 @@
 const axios = require('axios');
 const fs   = require('fs');
 const path = require('path');
+const { descargarImagenSegura } = require('./descargaSegura');
+const { tipoVideo } = require('./imagenValida');
 const os   = require('os');
 const { execSync } = require('child_process');
 const ffmpeg = require('fluent-ffmpeg');
@@ -12,8 +14,8 @@ function resolverFfmpegPath() {
     try {
         return execSync('which ffmpeg', { encoding: 'utf8' }).trim();
     } catch {
-        // Fallback al bundled si el sistema no tiene ffmpeg
-        return require('@ffmpeg-installer/ffmpeg').path;
+        // Fallback (bundled o PATH) si `which` no encuentra ffmpeg
+        return require('./plataforma').ffmpegPath();
     }
 }
 ffmpeg.setFfmpegPath(resolverFfmpegPath());
@@ -248,9 +250,45 @@ function parsearInputR34(queryRaw) {
     }
     const restoPalabras = palabras.slice(restoIdx);
     const tagsExtra = restoPalabras.map(p => R34_TAG_DICT[p] || p.replace(/\s+/g, '_')).filter(Boolean);
-    const todosTags = waifuTag ? [waifuTag, ...tagsExtra] : (tagsExtra.length ? tagsExtra : [palabras.join('_')]);
+
+    let todosTags;
+    if (waifuTag) {
+        todosTags = [waifuTag, ...tagsExtra];
+    } else if (palabras.length >= 2 && palabras.length <= 4 && !palabras.some(p => R34_TAG_DICT[p])) {
+        // Nombres largos sin _ (ej: miku nakano, ellen joe, nakano miku) → buscar juntos
+        todosTags = [palabras.join('_')];
+    } else if (tagsExtra.length) {
+        todosTags = tagsExtra;
+    } else {
+        todosTags = [palabras.join('_')];
+    }
+
     const hayTraduccion = restoPalabras.some((p, i) => (R34_TAG_DICT[p] || p) !== restoPalabras[i]);
     return { tags: todosTags.join('+'), waifuTag, tagsExtra, labelOriginal: raw, hayTraduccion };
+}
+
+// Resuelve con el primer valor "truthy" de una lista de promesas; null si todas fallan o vienen vacías.
+function primeraUrl(promesas) {
+    return new Promise(resolve => {
+        let pendientes = promesas.length;
+        if (!pendientes) return resolve(null);
+        for (const p of promesas) {
+            p.then(
+                v => { if (v) resolve(v); else if (--pendientes === 0) resolve(null); },
+                () => { if (--pendientes === 0) resolve(null); }
+            );
+        }
+    });
+}
+
+// Consulta para Pixiv a partir del input de #r34 ya traducido (español → inglés).
+// Pixiv usa el nombre del personaje sin sufijo de serie: rem_(re:zero) → "rem".
+function consultaPixivDesdeR34(queryRaw) {
+    const p = parsearInputR34(queryRaw);
+    const personaje = p.waifuTag ? p.waifuTag.replace(/_\([^)]*\)$/, '').replace(/_/g, ' ') : '';
+    const extras = (p.tagsExtra || []).map(t => String(t).replace(/_/g, ' '));
+    const consulta = [personaje, ...extras].join(' ').replace(/\s+/g, ' ').trim();
+    return consulta || String(queryRaw || '').trim();
 }
 
 function sugerenciasR34() {
@@ -1158,12 +1196,14 @@ function getFfmpegBin() {
         const { execSync } = require('child_process');
         _ffmpegBin = execSync('which ffmpeg', { encoding: 'utf8' }).trim();
     } catch {
-        _ffmpegBin = require('@ffmpeg-installer/ffmpeg').path;
+        _ffmpegBin = require('./plataforma').ffmpegPath();
     }
     return _ffmpegBin;
 }
 
-async function convertirParaGifPlayback(inputBuffer, ext = 'gif') {
+// opts.audio: conservar el sonido (videos); los GIF no llevan audio
+async function convertirParaGifPlayback(inputBuffer, ext = 'gif', opts = {}) {
+    const conAudio = opts.audio === true;
     const ts     = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     const tmpIn  = path.join(os.tmpdir(), `gif_in_${ts}.${ext}`);
     const tmpOut = path.join(os.tmpdir(), `gif_out_${ts}.mp4`);
@@ -1178,8 +1218,8 @@ async function convertirParaGifPlayback(inputBuffer, ext = 'gif') {
             '-level', '3.0',
             '-pix_fmt', 'yuv420p',
             '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2',
-            '-r', '15',
-            '-an',
+            '-preset', 'veryfast',
+            ...(conAudio ? ['-c:a', 'aac', '-b:a', '96k'] : ['-r', '15', '-an']),
             '-movflags', '+faststart',
             '-crf', '28',
             tmpOut,
@@ -1575,10 +1615,33 @@ async function buscarEnBooruFileUrl(baseUrl, tag, nombre) {
             { timeout: 15000, headers: HUMAN_HEADERS }
         );
         const posts = Array.isArray(res.data) ? res.data : [];
-        const imgs = posts.filter(p => p.file_url && IMG_EXT.test(p.file_url));
-        if (imgs.length) return imgs[rnd(imgs.length)].file_url;
+        const post = elegirPostNsfw(posts, p => p.file_url);
+        if (post) return post.file_url;
     } catch (err) { logRequestError(nombre, err); }
     return null;
+}
+
+// ── Calidad y variedad de lo que se manda ──────────────────────────────────
+// De los posts de un booru: fuera las miniaturas (menos de 600 px por el lado corto, si el sitio lo
+// informa) y se elige al azar entre la mitad mejor puntuada (score).
+function elegirPostNsfw(posts, urlDe) {
+    const validos = posts.filter(p => { const u = urlDe(p); return u && IMG_EXT.test(u); });
+    if (!validos.length) return null;
+    const grandes = validos.filter(p => { const w = Number(p.width), h = Number(p.height); return !w || !h || Math.min(w, h) >= 600; });
+    const base = grandes.length >= 5 ? grandes : validos;
+    const porScore = [...base].sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
+    const mejores = porScore.slice(0, Math.max(5, Math.ceil(porScore.length / 2)));
+    return mejores[rnd(mejores.length)];
+}
+
+// Para no repetir lo mismo: las últimas 60 URLs enviadas por comando
+const _nsfwRecientes = new Map();
+function _nsfwEsReciente(tipo, url) { return (_nsfwRecientes.get(tipo) || []).includes(url); }
+function _nsfwMarcar(tipo, url) {
+    const lista = _nsfwRecientes.get(tipo) || [];
+    lista.push(url);
+    if (lista.length > 60) lista.shift();
+    _nsfwRecientes.set(tipo, lista);
 }
 
 // Helper: tbib (usa directory + image)
@@ -1590,11 +1653,9 @@ async function buscarEnTbib(tag) {
             { timeout: 15000, headers: HUMAN_HEADERS }
         );
         const posts = Array.isArray(res.data) ? res.data : [];
-        const imgs = posts.filter(p => p.directory != null && p.image && IMG_EXT.test(p.image));
-        if (imgs.length) {
-            const p = imgs[rnd(imgs.length)];
-            return `https://tbib.org/images/${p.directory}/${p.image}`;
-        }
+        const urlDe = p => (p.directory != null && p.image) ? `https://tbib.org/images/${p.directory}/${p.image}` : null;
+        const post = elegirPostNsfw(posts, urlDe);
+        if (post) return urlDe(post);
     } catch (err) { logRequestError('tbib', err); }
     return null;
 }
@@ -1608,29 +1669,73 @@ async function buscarEnYandere(tag) {
             { timeout: 15000, headers: HUMAN_HEADERS }
         );
         const posts = Array.isArray(res.data) ? res.data : [];
-        const imgs = posts.filter(p => p.file_url && IMG_EXT.test(p.file_url));
-        if (imgs.length) return imgs[rnd(imgs.length)].file_url;
+        const post = elegirPostNsfw(posts, p => p.file_url);
+        if (post) return post.file_url;
     } catch (err) { logRequestError('yande.re', err); }
     return null;
 }
 
-async function buscarImagenNsfw(tipo, prefGif = false) {
-    // Construir lista de fuentes con sus tags específicos
-    const fuentes = [
+// Fuentes (cada una devuelve UNA url o null) con los tags específicos del comando
+function _fuentesNsfw(tipo) {
+    return [
         { fn: () => buscarEnBooruFileUrl('https://xbooru.com/index.php?page=dapi&s=post&q=index&json=1&limit=100', XBOORU_TAGS[tipo] || tipo, 'xbooru') },
         { fn: () => buscarEnYandere(YANDERE_TAGS[tipo] || 'nude') },
         { fn: () => buscarEnBooruFileUrl('https://hypnohub.net/index.php?page=dapi&s=post&q=index&json=1&limit=100', HYPNOHUB_TAGS[tipo] || 'nude', 'hypnohub') },
         { fn: () => buscarEnBooruFileUrl('https://konachan.com/post.json?limit=100', KONACHAN_TAGS[tipo] || 'nude', 'konachan') },
         { fn: () => buscarEnTbib(XBOORU_TAGS[tipo] || tipo) },
     ];
+}
 
-    // Aleatorizar orden para repartir carga entre APIs y dar más variedad
-    const shuffled = fuentes.sort(() => Math.random() - 0.5);
+// Varias URLs (una por fuente) en vez de solo la primera que conteste: si una no se puede descargar
+// hay respaldo. Tras la primera respuesta se espera un momento (graciaMs) a las demás.
+function buscarUrlsNsfw(tipo, graciaMs = 800) {
+    const promesas = _fuentesNsfw(tipo).map(({ fn }) => Promise.resolve().then(fn).catch(() => null));
+    return new Promise(resolve => {
+        const urls = [];
+        let pendientes = promesas.length;
+        let timer = null;
+        const cerrar = () => { clearTimeout(timer); resolve([...new Set(urls)]); };
+        if (!pendientes) return resolve([]);
+        for (const p of promesas) {
+            p.then(u => {
+                if (u) { urls.push(u); if (!timer) timer = setTimeout(cerrar, graciaMs); }
+                if (--pendientes === 0) cerrar();
+            });
+        }
+    });
+}
 
-    for (const { fn } of shuffled) {
-        const url = await fn();
-        if (url) return url;
+// Descarga y manda: imágenes verificadas (un error 403 ya no llega como imagen en blanco);
+// GIF convertidos a MP4. Si una URL falla se prueba la siguiente.
+async function enviarMediaNsfw(sock, jid, tipo, urls) {
+    const sinRepetir = urls.filter(u => !_nsfwEsReciente(tipo, u));
+    const lista = [...(sinRepetir.length ? sinRepetir : urls)].sort(() => Math.random() - 0.5);
+    const ordenadas = [...lista.filter(u => !/\.gif$/i.test(u)), ...lista.filter(u => /\.gif$/i.test(u))];   // imágenes primero
+    for (const url of ordenadas.slice(0, 6)) {
+        try {
+            if (/\.gif$/i.test(url)) {
+                const mp4 = await descargarYConvertir(url, tipo);
+                await sock.sendMessage(jid, { video: mp4, mimetype: 'video/mp4', gifPlayback: true });
+            } else {
+                const buffer = await descargarImagenSegura(url);
+                await sock.sendMessage(jid, { image: buffer });
+            }
+            _nsfwMarcar(tipo, url);
+            return true;
+        } catch (err) {
+            console.warn(`[NSFW] ⚠️ ${tipo}: descartada ...${url.slice(-50)} → ${err.message}`);
+        }
     }
+    return false;
+}
+
+async function buscarImagenNsfw(tipo, prefGif = false) {
+    const fuentes = _fuentesNsfw(tipo);
+
+    // Todas las fuentes a la vez: se usa la primera que devuelva una URL (antes se probaban una por
+    // una y cada fuente caída costaba su timeout completo).
+    const urlRapida = await primeraUrl(fuentes.map(({ fn }) => Promise.resolve().then(fn).catch(() => null)));
+    if (urlRapida) return urlRapida;
 
     // Fallback final: pic.re aleatorio
     try {
@@ -1672,22 +1777,11 @@ async function cmdNsfw(sock, jid, tipo) {
     }
 
     try {
-        const mediaUrl = await buscarImagenNsfw(endpoint, false);
-        if (!mediaUrl) {
+        // Varias fuentes a la vez; la imagen se descarga y verifica antes de mandarla
+        const urls = await buscarUrlsNsfw(endpoint);
+        const enviado = urls.length ? await enviarMediaNsfw(sock, jid, tipo, urls) : false;
+        if (!enviado) {
             await sock.sendMessage(jid, { text: '❌ No pude cargar la imagen. Intenta de nuevo.' });
-            return;
-        }
-
-        const esVideo = /\.(mp4|webm)$/i.test(mediaUrl);
-        if (esVideo) {
-            await sock.sendMessage(jid, {
-                video: { url: mediaUrl },
-                gifPlayback: true
-            });
-        } else {
-            await sock.sendMessage(jid, {
-                image: { url: mediaUrl }
-            });
         }
     } catch (err) {
         logRequestError('cmdNsfw', err);
@@ -1695,90 +1789,6 @@ async function cmdNsfw(sock, jid, tipo) {
     }
 }
 
-// ══════════════════════════════════════════
-//  NSFW ACCIÓN + GIF
-// ══════════════════════════════════════════
-const NSFW_ACCION_GIF = {
-    anal:      'anal',
-    blowjob:   'blowjob', mamada: 'blowjob', bj: 'blowjob',
-    boobjob:   'paizuri',
-    cum:       'cum',
-    cummouth:  'oral',
-    cumshot:   'cum',
-    fap:       'hentai',  paja: 'hentai',
-    footjob:   'hentai',
-    fuck:      'hentai',  coger: 'hentai',
-    grabboobs: 'paizuri',
-    grope:     'ecchi',
-    handjob:   'hentai',
-    lickass:   'ass',
-    lickdick:  'blowjob',
-    lickpussy: 'hentai',
-    sixnine:   'hentai',  '69': 'hentai',
-    spank:     'ass',     nalgada: 'ass',
-    suckboobs: 'paizuri',
-    undress:   'ecchi',   encuerar: 'ecchi',
-    yuri:      'yuri',    tijeras: 'yuri',
-};
-
-// ── Mapa acción NSFW → endpoints por proveedor de GIFs ──────────────────────
-// purrbot : purrbot.site/api/img/nsfw/<ep>/gif
-// hmtai   : hmtai.hatsunia.dev/v2/nsfw/<ep>
-// waifuPics: api.waifu.pics/many/nsfw/<ep>
-// nekobot : nekobot.xyz/api/image?type=<ep>
-const NSFW_GIF_MAP = {
-    anal:      { purrbot: 'anal',      hmtai: 'anal',       nekobot: 'pgif'    },
-    blowjob:   { purrbot: 'blowjob',   hmtai: 'blowjob',   waifuPics: 'blowjob', nekobot: 'blowjob' },
-    mamada:    { purrbot: 'blowjob',   hmtai: 'blowjob',   waifuPics: 'blowjob', nekobot: 'blowjob' },
-    bj:        { purrbot: 'blowjob',   hmtai: 'blowjob',   waifuPics: 'blowjob', nekobot: 'blowjob' },
-    boobjob:   { hmtai: 'boobjob',     nekobot: 'boobs'   },
-    cum:       { purrbot: 'cum',       hmtai: 'cum',        nekobot: 'cum'     },
-    cummouth:  { purrbot: 'cum',       hmtai: 'cum',        nekobot: 'cum'     },
-    cumshot:   { purrbot: 'cum',       hmtai: 'cumshot',    nekobot: 'cum'     },
-    fap:       { purrbot: 'solo',      hmtai: 'solo',       nekobot: 'pgif'    },
-    paja:      { purrbot: 'solo',      hmtai: 'solo',       nekobot: 'pgif'    },
-    footjob:   { purrbot: 'solo',      nekobot: 'pgif'    },
-    fuck:      { purrbot: 'fuck',      hmtai: 'fuck',       nekobot: 'pgif'    },
-    coger:     { purrbot: 'fuck',      hmtai: 'fuck',       nekobot: 'pgif'    },
-    grabboobs: { hmtai: 'boobjob',     nekobot: 'boobs'   },
-    grope:     { hmtai: 'boobjob',     nekobot: 'pgif'    },
-    handjob:   { purrbot: 'blowjob',   hmtai: 'blowjob',   nekobot: 'pgif'    },
-    lickass:   { purrbot: 'pussylick', hmtai: 'pussy_lick', nekobot: 'pgif'    },
-    lickdick:  { purrbot: 'blowjob',   hmtai: 'blowjob',   waifuPics: 'blowjob', nekobot: 'blowjob' },
-    lickpussy: { purrbot: 'pussylick', hmtai: 'pussy_lick', nekobot: 'pgif'    },
-    sixnine:   { purrbot: 'fuck',      hmtai: 'fuck',       nekobot: 'pgif'    },
-    '69':      { purrbot: 'fuck',      hmtai: 'fuck',       nekobot: 'pgif'    },
-    spank:     { hmtai: 'spank',       nekobot: 'pgif'    },
-    nalgada:   { hmtai: 'spank',       nekobot: 'pgif'    },
-    suckboobs: { hmtai: 'boobjob',     nekobot: 'boobs'   },
-    undress:   { purrbot: 'solo',      hmtai: 'solo',       nekobot: 'pgif'    },
-    encuerar:  { purrbot: 'solo',      hmtai: 'solo',       nekobot: 'pgif'    },
-    yuri:      { purrbot: 'yuri',      hmtai: 'yuri',       nekobot: 'pgif'    },
-    tijeras:    { purrbot: 'yuri',      hmtai: 'yuri',       nekobot: 'pgif'    },
-    fingering:  { purrbot: 'fuck',      hmtai: 'fuck',       nekobot: 'pgif'    },
-    creampie:   { purrbot: 'cum',       hmtai: 'cum',        nekobot: 'cum'     },
-    facesitting:{ purrbot: 'pussylick', hmtai: 'pussy_lick', nekobot: 'pgif'    },
-    deepthroat: { purrbot: 'blowjob',   hmtai: 'blowjob',   waifuPics: 'blowjob', nekobot: 'blowjob' },
-    thighjob:   { purrbot: 'blowjob',   nekobot: 'pgif'    },
-    bondage:    { purrbot: 'fuck',      nekobot: 'pgif'    },
-    pegging:    { purrbot: 'anal',      hmtai: 'anal',       nekobot: 'pgif'    },
-    futanari:   { purrbot: 'fuck',      hmtai: 'fuck',       nekobot: 'pgif'    },
-    futa:       { purrbot: 'fuck',      hmtai: 'fuck',       nekobot: 'pgif'    },
-    yaoi:       { purrbot: 'anal',      hmtai: 'anal',       nekobot: 'pgif'    },
-    bukkake:    { purrbot: 'cum',       hmtai: 'cumshot',    nekobot: 'cum'     },
-    orgy:       { purrbot: 'fuck',      hmtai: 'fuck',       nekobot: 'pgif'    },
-    orgia:      { purrbot: 'fuck',      hmtai: 'fuck',       nekobot: 'pgif'    },
-    squirting:  { purrbot: 'cum',       hmtai: 'cum',        nekobot: 'pgif'    },
-    squirt:     { purrbot: 'cum',       hmtai: 'cum',        nekobot: 'pgif'    },
-};
-
-/**
- * Busca un GIF/video NSFW en todas las APIs externas en paralelo.
- * Fuentes: waifu.pics, hmtai, purrbot, NekoBot, nekos.moe — todas simultáneas.
- * Se deduplican las URLs, se priorizan las animadas (.gif/.mp4/.webm) y se
- * elige aleatoriamente entre los candidatos. Devuelve { buffer } (MP4 listo
- * para gifPlayback) o lanza error si ninguna descarga prospera.
- */
 async function obtenerGifNsfwBuffer(accion) {
     const map = NSFW_GIF_MAP[accion];
     if (!map) throw new Error(`Sin mapa NSFW para "${accion}"`);
@@ -2264,17 +2274,29 @@ async function _xbooruFetch(tagsLimpios, pid) {
 
 async function _r34Fetch(tagsConcat, pid) {
     try {
+        // Official rule34.xxx API (requires key)
         const res = await axios.get(
-            `https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&json=1&limit=100&tags=${encodeBooruTags(tagsConcat)}&pid=${pid}`,
-            { timeout: 10000, headers: NEXUS_R34_HEADERS }
+            `https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&json=1&limit=100&tags=${encodeBooruTags(tagsConcat)}&pid=${pid}&api_key=f5759660097677d2e94f8ecec983f68b396baec032ca8ac6b7421ebed9746c65dfbcc9c8e764c91923ec9a8474a54caf51bebd0af1f5ac488696777a0cb384a7&user_id=7221858`,
+            { timeout: 15000, headers: { ...HUMAN_HEADERS, 'Referer': 'https://rule34.xxx/' } }
         );
         const arr = Array.isArray(res.data) ? res.data : (Array.isArray(res.data?.post) ? res.data.post : []);
         return arr;
-    } catch (err) { logRequestError('rule34 api', err); return []; }
+    } catch (err) { 
+        logRequestError('rule34.xxx api', err); 
+        // Fallback to rule34.lol if official fails
+        try {
+            const res2 = await axios.get(
+                `https://www.rule34.lol/index.php?page=dapi&s=post&q=index&json=1&limit=100&tags=${encodeBooruTags(tagsConcat)}&pid=${pid}`,
+                { timeout: 12000, headers: { ...HUMAN_HEADERS, 'Referer': 'https://www.rule34.lol/' } }
+            );
+            const arr2 = Array.isArray(res2.data) ? res2.data : (Array.isArray(res2.data?.post) ? res2.data.post : []);
+            return arr2;
+        } catch { return []; }
+    }
 }
 
 // Verifica el tamaño de un archivo antes de descargarlo (HEAD request)
-async function checkFileSize(url, maxMB = 14) {
+async function checkFileSize(url, maxMB = 40) {
     try {
         const dominio = new URL(url).hostname;
         const res = await axios.head(url, {
@@ -2335,7 +2357,7 @@ async function buscarKonachanVideo(tags) {
 }
 
 // rule34video.com — scraping de videos completos (360p con acctoken, máx 14MB)
-async function buscarRule34VideoSite(tags, maxMB = 14) {
+async function buscarRule34VideoSite(tags, maxMB = 40) {
     const termino = tags.replace(/\+/g, ' ').replace(/_/g, ' ').trim();
     const R34V_HEADERS = { ...HUMAN_HEADERS, 'Referer': 'https://rule34video.com/' };
     // 1. Buscar en la web
@@ -2376,12 +2398,13 @@ async function buscarRule34(tags, soloVideo = false, _meta = null) {
     if (soloVideo) {
         // Incluir GIFs animados + mp4/webm — los GIFs son mucho más comunes y livianos
         const EXT_ANIM = /\.(mp4|webm|gif)$/i;
-        const pidsAnim = [0, 1, 2, 3, pidRandomR34(), pidRandomR34()];
-        const pidsRaw  = [0, 1, pidRandomR34(), pidRandomR34()];
+        const pidsAnim = [0, 1, pidRandomR34()];
+        const pidsRaw  = [0, pidRandomR34()];
+        // Priorizar búsqueda estricta con el personaje
         const peticiones = [
-            ...pidsAnim.map(p => _r34Fetch(`${tagsLimpios}+animated`, p)),
-            ...pidsRaw.map(p => _r34Fetch(`${tagsLimpios}+video`, p)),
-            ...pidsRaw.map(p => _r34Fetch(tagsLimpios, p)),
+            ...pidsAnim.map(p => _r34Fetch(`${tagsLimpios}+animated+score:>30`, p)),
+            ...pidsRaw.map(p => _r34Fetch(`${tagsLimpios}+video+score:>30`, p)),
+            ...pidsRaw.map(p => _r34Fetch(`${tagsLimpios}+score:>30`, p)),
         ];
         const resultados = await Promise.allSettled(peticiones);
         for (const r of resultados) if (r.status === 'fulfilled' && r.value?.length) posts.push(...r.value);
@@ -2396,13 +2419,16 @@ async function buscarRule34(tags, soloVideo = false, _meta = null) {
             vistos.add(key); return true;
         });
 
-        // GIFs primero (más livianos y compatibles con WhatsApp), luego por score
+        // Preferir alta calidad: score alto primero, evitar GIFs muy cortos si hay mp4 decente
         videos.sort((a, b) => {
+            const scoreA = Number(a.score) || 0;
+            const scoreB = Number(b.score) || 0;
+            if (scoreB !== scoreA) return scoreB - scoreA;
             const aGif = /\.gif$/i.test(a.file_url || '');
             const bGif = /\.gif$/i.test(b.file_url || '');
-            if (aGif && !bGif) return -1;
-            if (!aGif && bGif) return 1;
-            return (Number(b.score) || 0) - (Number(a.score) || 0);
+            if (aGif && !bGif) return 1; // GIFs después de videos reales
+            if (!aGif && bGif) return -1;
+            return 0;
         });
 
         videos = _lruFiltrar(tagsLimpios, 'video', videos);
@@ -2416,7 +2442,7 @@ async function buscarRule34(tags, soloVideo = false, _meta = null) {
             return url;
         }
 
-        // Fallbacks en PARALELO: rule34video.com + xbooru + yande.re + konachan + hypnohub
+        // Fallbacks más controlados (solo si no hay resultados estrictos)
         const fallbacksVideo = await Promise.allSettled([
             buscarRule34VideoSite(tagsLimpios).then(u => ({ url: u, fuente: 'rule34video.com' })),
             _xbooruFetch(tagsLimpios, Math.floor(Math.random() * 5))
@@ -2558,45 +2584,47 @@ async function cmdImageboard(sock, jid, tipo, args, soloVideo = false) {
         } catch {}
     }
 
-    // R34 usa exclusivamente Pixiv y solo acepta contenido adulto de Pixiv
-    // (x_restrict >= 1). No se hace fallback a otros boorus.
+    // R34 / R34VIDEO: rule34.lol (compatible, sin key) + fallbacks de calidad
+    let url = null;
+    const meta = { fuente: null, score: null, total: null, esGif: false };
     if (esR34) {
         try {
-            if (soloVideo || /\bvideo\b/i.test(queryRaw)) {
-                const pixivVideo = await buscarVideoPixiv(queryRaw);
-                if (pixivVideo?.buffer) {
-                    await sock.sendMessage(jid, {
-                        video: pixivVideo.buffer,
-                        mimetype: 'video/mp4',
-                    });
-                    return;
-                }
-            } else {
-                const pixivImage = await buscarImagenPixiv(queryRaw);
-                if (pixivImage) {
-                    await sock.sendMessage(jid, { image: pixivImage });
-                    return;
-                }
+            const tagsWithQuality = tags + '+score:>50+-guro+-scat+-loli+-shota+-ai_generated+-3d+-lowres+-bad_anatomy+-deformed+-ugly+-old_man+-grotesque+-comic+-manga_panel+-sketch';
+            url = await buscarRule34(tagsWithQuality, soloVideo || /\bvideo\b/i.test(queryRaw), meta);
+
+            // Fallback a tags sin score si no hay resultados
+            if (!url) {
+                url = await buscarRule34(tags, soloVideo || /\bvideo\b/i.test(queryRaw), meta);
             }
 
-            await sock.sendMessage(jid, {
-                text: `❌ No encontré contenido +18${soloVideo ? ' en video' : ''} para: *${labelOriginal}*`,
-            });
-            return;
+            if (!url) {
+                // Último recurso: Pixiv
+                if (soloVideo || /\bvideo\b/i.test(queryRaw)) {
+                    const pixivVideo = await buscarVideoPixiv(consultaPixivDesdeR34(queryRaw), { adulto: true });
+                    if (pixivVideo?.buffer) {
+                        await sock.sendMessage(jid, { video: pixivVideo.buffer, mimetype: 'video/mp4' });
+                        return;
+                    }
+                } else {
+                    const pixivImage = await buscarImagenPixiv(consultaPixivDesdeR34(queryRaw));
+                    if (pixivImage) {
+                        await sock.sendMessage(jid, { image: pixivImage });
+                        return;
+                    }
+                }
+                await sock.sendMessage(jid, {
+                    text: `❌ No encontré contenido de calidad para: *${labelOriginal}*`,
+                });
+                return;
+            }
         } catch (err) {
-            logRequestError('r34 pixiv exclusivo', err);
-            await sock.sendMessage(jid, {
-                text: '❌ Pixiv no pudo entregar contenido +18 en este momento. Intenta de nuevo más tarde.',
-            });
-            return;
+            logRequestError('r34 rule34.lol', err);
         }
     }
 
-    let url = null;
-    const meta = { fuente: null, score: null, total: null };
-
     // Timeout global de 25s para que nunca se quede colgado
     const _timeout = ms => new Promise((_, rej) => setTimeout(() => rej(new Error('timeout_global')), ms));
+    // Video searches use shorter internal timeouts to avoid hanging the bot
 
     try {
         if (tipo === 'danbooru' || tipo === 'dbooru') {
@@ -2632,7 +2660,7 @@ async function cmdImageboard(sock, jid, tipo, args, soloVideo = false) {
                 if (!url) try { url = await buscarRule34Paheal(tags, false); meta.fuente = 'rule34.paheal.net'; } catch {}
                 if (!url) try { url = await buscarRule34(tags, false, meta); } catch {}
             }
-        } else if (esR34) {
+        } else if (esR34 && !url) {
             const primero        = tags.split('+')[0];
             const sinSufijo      = primero.replace(/_\([^)]+\)$/, '');
             const crudo          = queryRaw.toLowerCase().trim().replace(/\s+/g, '_');
@@ -2706,33 +2734,47 @@ async function cmdImageboard(sock, jid, tipo, args, soloVideo = false) {
             const referer  = `https://${dominio}/`;
 
             // Verificar tamaño antes de descargar
-            const tamanoOk = await checkFileSize(url, 14);
+            const tamanoOk = await checkFileSize(url, 40);
             if (!tamanoOk) throw new Error('archivo_grande');
 
             const mediaRes = await axios.get(url, {
                 responseType: 'arraybuffer',
                 timeout: 40000,
-                maxContentLength: 14 * 1024 * 1024,
+                maxContentLength: 40 * 1024 * 1024,
                 headers: { ...HUMAN_HEADERS, 'Referer': referer }
             });
             const buf = Buffer.from(mediaRes.data);
 
+            // Comprobar que es un video/GIF de verdad (no una página de error) y que WhatsApp lo puede
+            // reproducir: solo MP4 (H.264); GIF y WebM se convierten.
+            const real = tipoVideo(buf);
+            if (!real) throw new Error('no_es_video');
+            const mp4 = real === 'mp4' ? buf : await convertirParaGifPlayback(buf, real, { audio: real === 'webm' });
+
             if (esGif) {
-                await sock.sendMessage(jid, { video: buf, mimetype: 'video/mp4', gifPlayback: true });
+                await sock.sendMessage(jid, { video: mp4, mimetype: 'video/mp4', gifPlayback: true });
             } else {
-                await sock.sendMessage(jid, { video: buf, mimetype: 'video/mp4' });
+                await sock.sendMessage(jid, { video: mp4, mimetype: 'video/mp4' });
             }
         } catch (errMedia) {
             const esPeso = errMedia.message === 'archivo_grande' || errMedia.message?.includes('maxContentLength');
             await sock.sendMessage(jid, {
                 text: `🎬 ${label}\n\n🔗 *Enlace directo:*\n${url}\n\n` +
                     (esPeso
-                        ? `_El archivo pesa más de 14MB — ábrelo en el navegador._`
+                        ? `_El archivo pesa más de 40MB — ábrelo en el navegador._`
                         : `_No se pudo descargar automáticamente — ábrelo en el navegador._`)
             });
         }
     } else {
-        await sock.sendMessage(jid, { image: { url } });
+        try {
+            const buffer = await descargarImagenSegura(url);
+            await sock.sendMessage(jid, { image: buffer });
+        } catch (errImg) {
+            logRequestError('cmdImageboard imagen', errImg);
+            await sock.sendMessage(jid, {
+                text: `🖼️ ${label}\n\n🔗 *Enlace directo:*\n${url}\n\n_No se pudo descargar automáticamente — ábrelo en el navegador._`
+            });
+        }
     }
 }
 
