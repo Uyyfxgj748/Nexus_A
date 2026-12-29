@@ -18,7 +18,7 @@ const {
 
 ffmpeg.setFfmpegPath(ffmpegPath);
 
-const MAX_INPUT_BYTES = 25 * 1024 * 1024;
+const MAX_INPUT_BYTES = 64 * 1024 * 1024;
 const MAX_AUDIO_BYTES = 950 * 1024;
 const MAX_STATIC_AUDIO_SECONDS = 10;
 const MAX_VIDEO_AUDIO_SECONDS = 40; // Duración experimental; WhatsApp documenta un máximo de 10 s para animaciones.
@@ -66,9 +66,10 @@ function encodeSoundStickerMessage(message, audioMessage, writer) {
 
 proto.Message.encode = function encodeWithSoundSticker(message, writer) {
     const audioMessage = message && typeof message === 'object'
-        ? soundStickerAudioByMessage.get(message)
+        ? soundStickerAudioByMessage.get(message.stickerMessage)
         : null;
     if (audioMessage && message.stickerMessage) {
+console.log('[SoundSticker] audio incluido');
         return encodeSoundStickerMessage(message, audioMessage, writer);
     }
     return originalMessageEncode.call(this, message, writer);
@@ -89,7 +90,7 @@ function obtenerContextInfo(message) {
 
 async function transcodificarAudioOpus(inputBuffer, maxSeconds, prefix) {
     if (!inputBuffer?.length) throw new Error('El audio está vacío.');
-    if (inputBuffer.length > MAX_INPUT_BYTES) throw new Error('El archivo supera el límite de 25 MB.');
+    if (inputBuffer.length > MAX_INPUT_BYTES) throw new Error('El archivo supera el límite de 64 MB.');
 
     const dir = await fs.mkdtemp(path.join(os.tmpdir(), prefix));
     const inputPath = path.join(dir, 'input.bin');
@@ -100,7 +101,7 @@ async function transcodificarAudioOpus(inputBuffer, maxSeconds, prefix) {
             ffmpeg(inputPath)
                 .outputOptions([
                     '-map 0:a:0',
-                    '-vn',
+                    '-vn', '-map_metadata -1', '-af aresample=48000,asetpts=N/SR/TB',
                     '-t', String(maxSeconds),
                     '-acodec libopus',
                     '-application voip',
@@ -130,6 +131,7 @@ async function crearAudioSticker(sock, buffer) {
     const preparado = await prepareWAMessageMedia({
         audio: buffer,
         mimetype: 'audio/ogg; codecs=opus',
+        ptt: false,
     }, {
         upload: sock.waUploadToServer,
     });
@@ -147,7 +149,7 @@ async function enviarStickerConAudio(sock, jid, stickerBuffer, audioBuffer, push
         userJid,
         upload: sock.waUploadToServer,
     });
-    soundStickerAudioByMessage.set(generado.message, audioMessage);
+    soundStickerAudioByMessage.set(generado.message.stickerMessage, audioMessage);
 
     // Use Baileys' relay path so the modified protobuf is encrypted and sent
     // with its normal sticker media type instead of an audio message.
@@ -190,7 +192,7 @@ async function cmdStickerAudio(sock, jid, msg, pushName) {
         if (videoSource) {
             sourceVideoBuffer = await getBuffer(videoSource, 'video');
             if (sourceVideoBuffer.length > MAX_INPUT_BYTES) {
-                throw new Error('El video supera el límite de 25 MB.');
+                throw new Error('El video supera el límite de 64 MB.');
             }
             stickerBuffer = await videoAWebpAnimado(
                 sourceVideoBuffer,
@@ -202,7 +204,7 @@ async function cmdStickerAudio(sock, jid, msg, pushName) {
         } else {
             const imageBuffer = await getBuffer(imageSource, 'image');
             if (imageBuffer.length > MAX_INPUT_BYTES) {
-                throw new Error('La imagen supera el límite de 25 MB.');
+                throw new Error('La imagen supera el límite de 64 MB.');
             }
             stickerBuffer = await imagenAWebpFull(imageBuffer);
         }
