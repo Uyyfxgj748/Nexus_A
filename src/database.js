@@ -342,7 +342,7 @@ function getGrupo(jid) {
             mensajeDespedida: '╭─ 💭 Despedida ─╮\n👋 @usuario, fue un gusto tenerte por aquí\n\n✨ Cuídate y nos vemos pronto\n\n╰─ Nexus siempre estará aquí ─╯',
             soloAdmin:        false,
             limiteAdvertencias: 3,
-            eventosHabilitados: true,
+            eventosHabilitados: false,
             anunciosNivel:    true
         };
         marcarGruposDirty();
@@ -436,6 +436,15 @@ function migrarCuentasLid(lidMap) {
             if (!phoneData.cumpleanos && lidData.cumpleanos) phoneData.cumpleanos = lidData.cumpleanos;
             if (!phoneData.genero     && lidData.genero)     phoneData.genero     = lidData.genero;
             if (!phoneData.descripcion && lidData.descripcion) phoneData.descripcion = lidData.descripcion;
+
+            for (const [k, v] of Object.entries(lidData)) {
+                if (phoneData[k] === undefined || phoneData[k] === null) phoneData[k] = v;
+            }
+            for (const [g, lista] of Object.entries(lidData.haremGrupo || {})) {
+                const actual = phoneData.haremGrupo[g] || [];
+                const ya = new Set(actual.map(p => JSON.stringify(p)));
+                phoneData.haremGrupo[g] = actual.concat(lista.filter(p => ya.has(JSON.stringify(p)) === false));
+            }
 
             phoneData.advertencias = Math.max(lidData.advertencias || 0, phoneData.advertencias || 0);
             db[phoneJid] = phoneData;

@@ -11,7 +11,7 @@ const ffmpeg = require('fluent-ffmpeg');
 const { createCanvas, GlobalFonts, loadImage } = require('@napi-rs/canvas');
 const { Sticker, StickerTypes } = require('wa-sticker-formatter');
 
-const sharp = require('sharp');
+let sharp = null; try { sharp = require('sharp'); } catch {}
 const { imagenAWebpFull, inyectarExif, getBuffer } = require('./sticker');
 const { getUsuario } = require('./database');
 

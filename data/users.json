@@ -2,32 +2,32 @@
   "573157682235@s.whatsapp.net": {
     "nombre": "573157682235",
     "pushName": "عزّام",
-    "monedas": 545159,
+    "monedas": 1021131,
     "banco": 0,
-    "ultimoDiario": 1783646254105,
+    "ultimoDiario": 1798600220820,
     "ultimoTrabajo": 1798063797787,
     "inventario": {
       "granada_aturd": 0,
       "pocion_exp": 0,
       "lobo_guardian": 0
     },
-    "nivel": 27,
-    "experiencia": 880,
-    "mensajes": 7196,
-    "pareja": null,
+    "nivel": 28,
+    "experiencia": 1500,
+    "mensajes": 7860,
+    "pareja": "573042894652@s.whatsapp.net",
     "parejaNombre": ".?",
     "cumpleanos": null,
     "genero": "hombre",
     "descripcion": null,
     "advertencias": 0,
-    "mensajesSemana": 1067,
+    "mensajesSemana": 1731,
     "harem": [],
     "cooldowns": {
-      "rw": 1798339409063,
-      "claim": 1798315656755,
+      "rw": 1798640679629,
+      "claim": 1798597071081,
       "steal": 1798247661569,
-      "fight": 1798339425360,
-      "train": 1798339421849
+      "fight": 1798633181386,
+      "train": 1798633169023
     },
     "claimMsg": "_`{nombre}` aceptó estar en la colección de `{usuario}`... probablemente por las coins._",
     "ventas": [],
@@ -141,13 +141,9 @@
           "tag": "premiere_(sao)"
         },
         {
-          "nombre": "Lucy (Cyberpunk)",
-          "serie": "Cyberpunk: Edgerunners",
-          "genero": "Femenino",
-          "valor": 1200,
-          "favorito": false,
-          "id": "lucy_cyberpunk",
-          "tag": "lucy_(cyberpunk)"
+          "id": "lucy_cyberpunk_edgerunners",
+          "nombre": "Lucy (Cyberpunk: Edgerunners)",
+          "valor": 2930
         },
         {
           "nombre": "Yoruichi Shihouin",
@@ -1905,13 +1901,9 @@
           "tag": "christina_beltrum"
         },
         {
-          "nombre": "Koneko Toujou (High School DxD Specials)",
-          "serie": "High School DxD Specials",
-          "genero": "Mujer",
-          "valor": 901,
-          "favorito": false,
-          "id": "koneko_toujou_high_school_dxd_specials",
-          "tag": "koneko_toujou_(high_school_dxd_specials)"
+          "id": "koneko_toujou",
+          "nombre": "Koneko Toujou",
+          "valor": 9514
         },
         {
           "nombre": "Mimika Washizaki",
@@ -1923,22 +1915,14 @@
           "tag": "mimika_washizaki"
         },
         {
-          "nombre": "Kiyoko Shimizu (Haikyuu!!: VS Akaten)",
-          "serie": "Haikyuu!!: VS Akaten",
-          "genero": "Mujer",
-          "valor": 1016,
-          "favorito": false,
-          "id": "kiyoko_shimizu_haikyuu_vs_akaten",
-          "tag": "kiyoko_shimizu_(haikyuu:_vs_akaten)"
+          "id": "kiyoko_shimizu",
+          "nombre": "Kiyoko Shimizu",
+          "valor": 8951
         },
         {
-          "nombre": "Momo Yaoyorozu (Boku no Hero Academia THE MOVIE: World Heroes' Mission)",
-          "serie": "Boku no Hero Academia THE MOVIE: World Heroes' Mission",
-          "genero": "Mujer",
-          "valor": 1386,
-          "favorito": false,
-          "id": "momo_yaoyorozu_boku_no_hero_academia_the_movie_world_heroes_mission",
-          "tag": "momo_yaoyorozu_(boku_no_hero_academia_the_movie:_world_heroes_mission)"
+          "id": "momo_yaoyorozu_boku_no_hero_academia",
+          "nombre": "Momo Yaoyorozu",
+          "valor": 1386
         },
         {
           "nombre": "Chizuru Takano",
@@ -1977,31 +1961,19 @@
           "tag": "nanami_aoyama"
         },
         {
-          "nombre": "Kiyoko Shimizu (Haikyuu!! TO THE TOP)",
-          "serie": "Haikyuu!! TO THE TOP",
-          "genero": "Mujer",
-          "valor": 1016,
-          "favorito": false,
-          "id": "kiyoko_shimizu_haikyuu_to_the_top",
-          "tag": "kiyoko_shimizu_(haikyuu_to_the_top)"
+          "id": "kiyoko_shimizu_haikyuu_to_the_top_2",
+          "nombre": "Kiyoko Shimizu (Haikyuu!! TO THE TOP 2)",
+          "valor": 1016
         },
         {
-          "nombre": "Krista Lenz (Shingeki no Kyojin: The Final Season - Kanketsu-hen Kouhen)",
-          "serie": "Shingeki no Kyojin: The Final Season - Kanketsu-hen Kouhen",
-          "genero": "Mujer",
-          "valor": 1460,
-          "favorito": false,
-          "id": "krista_lenz_shingeki_no_kyojin_the_final_season_kanketsu_hen_kouhen",
-          "tag": "krista_lenz_(shingeki_no_kyojin:_the_final_season__kanketsuhen_kouhen)"
+          "id": "krista_lenz_shingeki_no_kyojin",
+          "nombre": "Krista Lenz",
+          "valor": 1460
         },
         {
-          "nombre": "Illyasviel von Einzbern (Fate/stay night: Unlimited Blade Works 2nd Season)",
-          "serie": "Fate/stay night: Unlimited Blade Works 2nd Season",
-          "genero": "Mujer",
-          "valor": 1157,
-          "favorito": false,
-          "id": "illyasviel_von_einzbern_fate_stay_night_unlimited_blade_works_2nd_season",
-          "tag": "illyasviel_von_einzbern_(fatestay_night:_unlimited_blade_works_2nd_season)"
+          "id": "illyasviel_von_einzbern_fate_stay_night_movie_unlimited_blade_works",
+          "nombre": "Illyasviel von Einzbern (Fate/stay night Movie: UNLIMITED BLADE WORKS)",
+          "valor": 1157
         },
         {
           "nombre": "Saeko Busujima (Gakuen Mokushiroku: HIGHSCHOOL OF THE DEAD - Drifters of the Dead)",
@@ -2011,15 +1983,6 @@
           "favorito": false,
           "id": "saeko_busujima_gakuen_mokushiroku_highschool_of_the_dead_drifters_of_the_dead",
           "tag": "saeko_busujima_(gakuen_mokushiroku:_highschool_of_the_dead__drifters_of_the_dead)"
-        },
-        {
-          "nombre": "Kiyoko Shimizu (Haikyuu!!: Gomi Suteba no Kessen)",
-          "serie": "Haikyuu!!: Gomi Suteba no Kessen",
-          "genero": "Mujer",
-          "valor": 1016,
-          "favorito": false,
-          "id": "kiyoko_shimizu_haikyuu_gomi_suteba_no_kessen",
-          "tag": "kiyoko_shimizu_(haikyuu:_gomi_suteba_no_kessen)"
         },
         {
           "nombre": "Todo",
@@ -2058,13 +2021,9 @@
           "tag": "shidou"
         },
         {
-          "nombre": "Artoria Pendragon (Fate/Grand Order: Shinsei Entaku Ryouiki Camelot - Wandering; Agateram)",
-          "serie": "Fate/Grand Order: Shinsei Entaku Ryouiki Camelot - Wandering; Agateram",
-          "genero": "Mujer",
-          "valor": 4163,
-          "favorito": false,
-          "id": "artoria_pendragon_fate_grand_order_shinsei_entaku_ryouiki_camelot_wandering_agateram",
-          "tag": "artoria_pendragon_(fategrand_order:_shinsei_entaku_ryouiki_camelot__wandering_agateram)"
+          "id": "artoria_pendragon_fate_grand_order_zettai_majuu_sensen_babylonia_initium_iter",
+          "nombre": "Artoria Pendragon (Fate/Grand Order: Zettai Majuu Sensen Babylonia - Initium Iter)",
+          "valor": 4163
         },
         {
           "nombre": "Pico",
@@ -2112,13 +2071,9 @@
           "tag": "anna_doll"
         },
         {
-          "nombre": "Lilia (Mushoku Tensei: Isekai Ittara Honki Dasu Part 2)",
-          "serie": "Mushoku Tensei: Isekai Ittara Honki Dasu Part 2",
-          "genero": "Mujer",
-          "valor": 262,
-          "favorito": false,
-          "id": "lilia_mushoku_tensei_isekai_ittara_honki_dasu_part_2",
-          "tag": "lilia_(mushoku_tensei:_isekai_ittara_honki_dasu_part_2)"
+          "id": "lilia_mushoku_tensei_isekai_ittara_honki_dasu",
+          "nombre": "Lilia",
+          "valor": 262
         },
         {
           "nombre": "Kaede (Hanyou no Yashahime)",
@@ -2173,6 +2128,180 @@
           "favorito": false,
           "id": "aligura_kekkai_sensen_beyond",
           "tag": "aligura_(kekkai_sensen__beyond)"
+        },
+        {
+          "nombre": "Suzune Horikita",
+          "serie": "Classroom of the Elite",
+          "genero": "Mujer",
+          "valor": 1000,
+          "favorito": false,
+          "id": "horikita_suzune",
+          "tag": "horikita_suzune"
+        },
+        {
+          "nombre": "Serena",
+          "serie": "Pokemon",
+          "genero": "Mujer",
+          "valor": 900,
+          "favorito": false,
+          "id": "serena_pokemon",
+          "tag": "serena_(pokemon)"
+        },
+        {
+          "nombre": "Temari (BORUTO: NARUTO NEXT GENERATIONS)",
+          "serie": "BORUTO: NARUTO NEXT GENERATIONS",
+          "genero": "Mujer",
+          "valor": 737,
+          "favorito": false,
+          "id": "temari_boruto_naruto_next_generations",
+          "tag": "temari_(boruto:_naruto_next_generations)"
+        },
+        {
+          "nombre": "Yunyun (Kono Subarashii Sekai ni Shukufuku wo! 3: BONUS STAGE)",
+          "serie": "Kono Subarashii Sekai ni Shukufuku wo! 3: BONUS STAGE",
+          "genero": "Mujer",
+          "valor": 909,
+          "favorito": false,
+          "id": "yunyun_kono_subarashii_sekai_ni_shukufuku_wo_3_bonus_stage",
+          "tag": "yunyun_(kono_subarashii_sekai_ni_shukufuku_wo_3:_bonus_stage)"
+        },
+        {
+          "id": "renge_miyauchi_non_non_biyori",
+          "nombre": "Renge Miyauchi",
+          "valor": 922
+        },
+        {
+          "nombre": "Zenos",
+          "serie": "Isshun de Chiryou Shiteita no ni Yakutatazu to Tsuihou Sareta Tensai Chiyushi, Yami Healer Toshite Tanoshiku Ikiru",
+          "genero": "Hombre",
+          "valor": 131,
+          "favorito": false,
+          "id": "zenos_isshun_de_chiryou_shiteita_no_ni_yakutatazu_to_tsuihou_sareta_tensai_chiyushi_yami_healer_toshite_tanoshiku_ikiru",
+          "tag": "zenos"
+        },
+        {
+          "nombre": "Yunyun",
+          "id": "yunyun_konosuba",
+          "serie": "Konosuba",
+          "tag": "yunyun_(konosuba)",
+          "valor": 750
+        },
+        {
+          "nombre": "Samantha Tempest",
+          "serie": "Saikyou no Ousama, Nidome no Jinsei wa Nani wo Suru? 2nd Season",
+          "genero": "Mujer",
+          "valor": 100,
+          "favorito": false,
+          "id": "samantha_tempest_saikyou_no_ousama_nidome_no_jinsei_wa_nani_wo_suru_2nd_season",
+          "tag": "samantha_tempest"
+        },
+        {
+          "nombre": "Yunyun (Kono Subarashii Sekai ni Shukufuku wo!: Kono Subarashii Choker ni Shukufuku wo!)",
+          "serie": "Kono Subarashii Sekai ni Shukufuku wo!: Kono Subarashii Choker ni Shukufuku wo!",
+          "genero": "Mujer",
+          "valor": 909,
+          "favorito": false,
+          "id": "yunyun_kono_subarashii_sekai_ni_shukufuku_wo_kono_subarashii_choker_ni_shukufuku_wo",
+          "tag": "yunyun_(kono_subarashii_sekai_ni_shukufuku_wo:_kono_subarashii_choker_ni_shukufuku_wo)"
+        },
+        {
+          "nombre": "Kyouka Izumi (Bungou Stray Dogs 3rd Season)",
+          "serie": "Bungou Stray Dogs 3rd Season",
+          "genero": "Mujer",
+          "valor": 783,
+          "favorito": false,
+          "id": "kyouka_izumi_bungou_stray_dogs_3rd_season",
+          "tag": "kyouka_izumi_(bungou_stray_dogs_3rd_season)"
+        },
+        {
+          "nombre": "Hanyuu Furude (Higurashi no Naku Koro ni Rei)",
+          "serie": "Higurashi no Naku Koro ni Rei",
+          "genero": "Mujer",
+          "valor": 278,
+          "favorito": false,
+          "id": "hanyuu_furude_higurashi_no_naku_koro_ni_rei",
+          "tag": "hanyuu_furude_(higurashi_no_naku_koro_ni_rei)"
+        },
+        {
+          "nombre": "Nori Sakurada",
+          "serie": "Rozen Maiden",
+          "genero": "Mujer",
+          "valor": 104,
+          "favorito": false,
+          "id": "nori_sakurada_rozen_maiden",
+          "tag": "nori_sakurada"
+        },
+        {
+          "nombre": "Naru Oosaka (Bishoujo Senshi Sailor Moon S)",
+          "serie": "Bishoujo Senshi Sailor Moon S",
+          "genero": "Mujer",
+          "valor": 110,
+          "favorito": false,
+          "id": "naru_oosaka_bishoujo_senshi_sailor_moon_s",
+          "tag": "naru_oosaka_(bishoujo_senshi_sailor_moon_s)"
+        },
+        {
+          "nombre": "Andromeda Al Asufi",
+          "serie": "Dungeon Ni Deai Wo Motomeru No Wa Machigatteiru Darou Ka",
+          "genero": "Mujer",
+          "valor": 1497,
+          "favorito": false,
+          "id": "andromeda_al_asufi_dungeon_ni_deai_wo_motomeru_no_wa_machiga",
+          "tag": "asufi_al_andromeda"
+        },
+        {
+          "nombre": "Rika Harada",
+          "serie": "Hachimitsu to Clover",
+          "genero": "Mujer",
+          "valor": 105,
+          "favorito": false,
+          "id": "rika_harada_hachimitsu_to_clover",
+          "tag": "rika_harada"
+        },
+        {
+          "nombre": "Linia Dedoldia",
+          "serie": "Mushoku Tensei",
+          "genero": "Mujer",
+          "valor": 850,
+          "favorito": false,
+          "id": "linia_dedoldia",
+          "tag": "linia_dedoldia"
+        },
+        {
+          "nombre": "Moonlight",
+          "serie": "Takt OP.Destiny",
+          "genero": "Mujer",
+          "valor": 940,
+          "favorito": false,
+          "id": "moonlight_takt_op_destiny",
+          "tag": "moonlight_(takt_op.)"
+        },
+        {
+          "nombre": "Himka Houra",
+          "serie": "Maou Gakuin no Futekigousha: Shijou Saikyou no Maou no Shiso, Tensei shite Shison-tachi no Gakkou e Kayou",
+          "genero": "Mujer",
+          "valor": 106,
+          "favorito": false,
+          "id": "himka_houra_maou_gakuin_no_futekigousha_shijou_saikyou_no_maou_no_shiso_tensei_shite_shison_tachi_no_gakkou_e_kayou",
+          "tag": "himka_houra"
+        },
+        {
+          "nombre": "Nadeko Sengoku (Owarimonogatari (Ge))",
+          "serie": "Owarimonogatari (Ge)",
+          "genero": "Mujer",
+          "valor": 1703,
+          "favorito": false,
+          "id": "nadeko_sengoku_owarimonogatari_ge",
+          "tag": "nadeko_sengoku_(owarimonogatari_(ge))"
+        },
+        {
+          "nombre": "Atago (Kantai Collection: KanColle)",
+          "serie": "Kantai Collection: KanColle",
+          "genero": "Mujer",
+          "valor": 116,
+          "favorito": false,
+          "id": "atago_kantai_collection_kancolle",
+          "tag": "atago"
         }
       ],
       "120363411494621773@g.us": [],
@@ -2548,12 +2677,12 @@
     "lastRollGroupId": null,
     "contadores": {
       "robosExitosos": 7,
-      "combates": 148,
-      "derrotas": 90,
-      "victorias": 58,
+      "combates": 208,
+      "derrotas": 118,
+      "victorias": 90,
       "crimenesOK": 4,
       "trabajos": 7,
-      "diarios": 4,
+      "diarios": 5,
       "misionesOK": 1,
       "victoriasBJ": 18,
       "inversiones": 4,
@@ -2562,7 +2691,7 @@
       "ganadosTrivia": 10,
       "clanFundado": true,
       "prestamosOK": 4,
-      "entrenamientos": 32,
+      "entrenamientos": 50,
       "slotsJugados": 21,
       "guerrasJugadas": 3,
       "apuestasGanadas": 1,
@@ -2600,16 +2729,16 @@
       "gladiador"
     ],
     "stats": {
-      "fuerza": 28,
-      "defensa": 28,
-      "suerte": 19,
-      "xp": 384,
-      "nivel": 11
+      "fuerza": 34,
+      "defensa": 34,
+      "suerte": 22,
+      "xp": 8,
+      "nivel": 22
     },
     "itemsActivos": {
       "lobo_guardian": 1781664269043
     },
-    "_combateLvlUp": 9,
+    "_combateLvlUp": 22,
     "racha": 0,
     "afk": {
       "activo": false,
@@ -2709,7 +2838,27 @@
     "claimMsgGrupo": {},
     "ultimoSlut": 1783646274137,
     "ultimoAdventure": 1783646312982,
-    "ultimoMensaje": 1798341308807
+    "ultimoMensaje": 1798637760289,
+    "luchadores": {
+      "120363426185401970@g.us": {
+        "activo": "roxy_migurdia",
+        "personajes": {
+          "roxy_migurdia": {
+            "nombre": "Roxy",
+            "ataque": 2,
+            "defensa": 1,
+            "vida": 0,
+            "progreso": {
+              "ataque": 1
+            }
+          }
+        },
+        "ultimoEntreno": 1798636957165,
+        "dia": "2026-12-30",
+        "pagadas": 3,
+        "ultimoGolpe": 1798637762056
+      }
+    }
   },
   "573237069673@s.whatsapp.net": {
     "nombre": "573237069673",
@@ -2813,14 +2962,14 @@
     "claimMsgGrupo": {}
   },
   "573042894652@s.whatsapp.net": {
-    "monedas": 180682,
+    "monedas": 5824793,
     "harem": [],
     "cooldowns": {
-      "rw": 1798333936933,
-      "steal": 1798337514577,
-      "train": 1798333949987,
-      "fight": 1798337500348,
-      "claim": 1798332615312
+      "rw": 1798640685620,
+      "steal": 1798580129014,
+      "train": 1798605246001,
+      "fight": 1798605242000,
+      "claim": 1798639606369
     },
     "claimMsg": "{nombre} acepto ir con {usuario}",
     "ventas": [],
@@ -4410,13 +4559,9 @@
           "tag": "kirche_augusta_frederica_von_anhalt_zerbst"
         },
         {
-          "nombre": "Takao (Azur Lane)",
-          "serie": "Azur Lane",
-          "genero": "Mujer",
-          "valor": 100,
-          "favorito": false,
-          "id": "takao_azur_lane_azur_lane",
-          "tag": "takao_(azur_lane)_azur_lane"
+          "id": "takao_azur_lane",
+          "nombre": "Takao",
+          "valor": 1000
         },
         {
           "nombre": "Gamma",
@@ -5085,40 +5230,24 @@
           "tag": "naoyuki_saruta"
         },
         {
-          "nombre": "Filo (Isekai Quartet 2)",
-          "serie": "Isekai Quartet 2",
-          "genero": "Mujer",
-          "valor": 814,
-          "favorito": false,
-          "id": "filo_isekai_quartet_2",
-          "tag": "filo_(isekai_quartet_2)"
+          "id": "filo_isekai_quartet_another_world",
+          "nombre": "Filo (Isekai Quartet: Another World)",
+          "valor": 814
         },
         {
-          "nombre": "Atsuko Kagari (Little Witch Academia)",
-          "serie": "Little Witch Academia",
-          "genero": "Mujer",
-          "valor": 1000,
-          "favorito": false,
-          "id": "atsuko_kagari_little_witch_academia",
-          "tag": "atsuko_kagari_(little_witch_academia)"
+          "id": "atsuko_kagari_little_witch_academia_mahou_jikake_no_parade",
+          "nombre": "Atsuko Kagari (Little Witch Academia: Mahou-jikake no Parade)",
+          "valor": 1000
         },
         {
-          "nombre": "Mina Ashido (Boku no Hero Academia THE MOVIE: Heroes:Rising)",
-          "serie": "Boku no Hero Academia THE MOVIE: Heroes:Rising",
-          "genero": "Mujer",
-          "valor": 1023,
-          "favorito": false,
-          "id": "mina_ashido_boku_no_hero_academia_the_movie_heroes_rising",
-          "tag": "mina_ashido_(boku_no_hero_academia_the_movie:_heroes:rising)"
+          "id": "mina_ashido_boku_no_hero_academia",
+          "nombre": "Mina Ashido",
+          "valor": 1023
         },
         {
-          "nombre": "Rice Shower (Uma Musume: Pretty Derby - Shin Jidai no Tobira)",
-          "serie": "Uma Musume: Pretty Derby - Shin Jidai no Tobira",
-          "genero": "Mujer",
-          "valor": 432,
-          "favorito": false,
-          "id": "rice_shower_uma_musume_pretty_derby_shin_jidai_no_tobira",
-          "tag": "rice_shower_(uma_musume:_pretty_derby__shin_jidai_no_tobira)"
+          "id": "rice_shower",
+          "nombre": "Rice Shower",
+          "valor": 1400
         },
         {
           "nombre": "Xue Lan Liu",
@@ -5175,31 +5304,19 @@
           "tag": "theodora_dephilo"
         },
         {
-          "nombre": "Miki Hiiragi (Lucky☆Star OVA)",
-          "serie": "Lucky☆Star OVA",
-          "genero": "Mujer",
-          "valor": 102,
-          "favorito": false,
-          "id": "miki_hiiragi_lucky_star_ova",
-          "tag": "miki_hiiragi_(luckystar_ova)"
+          "id": "miki_hiiragi_lucky_star",
+          "nombre": "Miki Hiiragi",
+          "valor": 102
         },
         {
-          "nombre": "Hiyori Iki (Noragami ARAGOTO)",
-          "serie": "Noragami ARAGOTO",
-          "genero": "Mujer",
-          "valor": 1285,
-          "favorito": false,
-          "id": "hiyori_iki_noragami_aragoto",
-          "tag": "hiyori_iki_(noragami_aragoto)"
+          "id": "hiyori_iki_noragami_aragoto_ova",
+          "nombre": "Hiyori Iki (Noragami ARAGOTO OVA)",
+          "valor": 1285
         },
         {
-          "nombre": "Georgie Saikawa (Kobayashi-san Chi no Maidragon S)",
-          "serie": "Kobayashi-san Chi no Maidragon S",
-          "genero": "Mujer",
-          "valor": 140,
-          "favorito": false,
-          "id": "georgie_saikawa_kobayashi_san_chi_no_maidragon_s",
-          "tag": "georgie_saikawa_(kobayashisan_chi_no_maidragon_s)"
+          "id": "georgie_saikawa_kobayashi_san_chi_no_maidragon_s_mini_dra",
+          "nombre": "Georgie Saikawa (Kobayashi-san Chi no Maidragon S: Mini Dra)",
+          "valor": 140
         },
         {
           "nombre": "Yuuko Ichihara (Tsubasa Chronicle)",
@@ -5220,22 +5337,14 @@
           "tag": "ayane_okusora"
         },
         {
-          "nombre": "Yuuna Shigemura (Sword Art Online: Ordinal Scale - Sword Art Offline)",
-          "serie": "Sword Art Online: Ordinal Scale - Sword Art Offline",
-          "genero": "Mujer",
-          "valor": 224,
-          "favorito": false,
-          "id": "yuuna_shigemura_sword_art_online_ordinal_scale_sword_art_offline",
-          "tag": "yuuna_shigemura_(sword_art_online:_ordinal_scale__sword_art_offline)"
+          "id": "yuuna_shigemura_sword_art_online",
+          "nombre": "Yuuna Shigemura",
+          "valor": 575
         },
         {
-          "nombre": "Musashi (Pocket Monsters Advanced Generation: Nanayo no Negaiboshi Jirachi)",
-          "serie": "Pocket Monsters Advanced Generation: Nanayo no Negaiboshi Jirachi",
-          "genero": "Mujer",
-          "valor": 319,
-          "favorito": false,
-          "id": "musashi_pocket_monsters_advanced_generation_nanayo_no_negaiboshi_jirachi",
-          "tag": "musashi_(pocket_monsters_advanced_generation:_nanayo_no_negaiboshi_jirachi)"
+          "id": "musashi_pocket_monsters_advanced_generation_pokemon_ranger_to_umi_no_ouji_manaphy",
+          "nombre": "Musashi (Pocket Monsters Advanced Generation: Pokémon Ranger to Umi no Ouji Manaphy)",
+          "valor": 319
         },
         {
           "nombre": "Winning Ticket",
@@ -5364,13 +5473,613 @@
           "tag": "adele_balfetto"
         },
         {
-          "nombre": "Elaine (Nanatsu no Taizai OVA)",
-          "serie": "Nanatsu no Taizai OVA",
-          "genero": "Mujer",
-          "valor": 306,
+          "id": "elaine",
+          "nombre": "Elaine",
+          "valor": 8873
+        },
+        {
+          "id": "shizuku_murasaki_hunter_hunter_greed_island_final",
+          "nombre": "Shizuku Murasaki (HUNTER×HUNTER: Greed Island Final)",
+          "valor": 1029
+        },
+        {
+          "id": "subaru_natsuki_isekai_quartet_another_world",
+          "nombre": "Subaru Natsuki (Isekai Quartet: Another World)",
+          "valor": 5089
+        },
+        {
+          "nombre": "Tico (Female)",
+          "serie": "Devil Survivor 2: THE ANIMATION",
+          "genero": "Desconocido",
+          "valor": 103,
           "favorito": false,
-          "id": "elaine_nanatsu_no_taizai_ova",
-          "tag": "elaine_(nanatsu_no_taizai_ova)"
+          "id": "tico_female_devil_survivor_2_the_animation",
+          "tag": "tico_female"
+        },
+        {
+          "nombre": "Reika Shimohira",
+          "serie": "GANTZ:O",
+          "genero": "Mujer",
+          "valor": 193,
+          "favorito": false,
+          "id": "reika_shimohira_gantz_o",
+          "tag": "reika_shimohira"
+        },
+        {
+          "nombre": "Cheelai",
+          "serie": "Dragon Ball",
+          "genero": "Mujer",
+          "valor": 700,
+          "favorito": false,
+          "id": "cheelai",
+          "tag": "cheelai"
+        },
+        {
+          "id": "becky_blackbell_spy_family_season_3",
+          "nombre": "Becky Blackbell (SPY×FAMILY Season 3)",
+          "valor": 305
+        },
+        {
+          "nombre": "Housenka",
+          "serie": "Kunoichi Tsubaki no Mune no Uchi",
+          "genero": "Mujer",
+          "valor": 103,
+          "favorito": false,
+          "id": "housenka_kunoichi_tsubaki_no_mune_no_uchi",
+          "tag": "housenka"
+        },
+        {
+          "id": "narumi_momose_wotaku_ni_koi_wa_muzukashii",
+          "nombre": "Narumi Momose",
+          "valor": 1079
+        },
+        {
+          "nombre": "Chibi Mita",
+          "serie": "MiSide",
+          "genero": "Femenino",
+          "valor": 900,
+          "favorito": false,
+          "id": "chibi_mita_miside",
+          "tag": "chibi_mita_(miside)"
+        },
+        {
+          "nombre": "Mika (Kamisama no Memochou)",
+          "serie": "Kamisama no Memochou",
+          "genero": "Desconocido",
+          "valor": 100,
+          "favorito": false,
+          "id": "mika_kamisama_no_memochou",
+          "tag": "mika_(kamisama_no_memochou)"
+        },
+        {
+          "nombre": "Albert Ende",
+          "serie": "Hataraku Maou-sama!",
+          "genero": "Desconocido",
+          "valor": 104,
+          "favorito": false,
+          "id": "albert_ende_hataraku_maou_sama",
+          "tag": "albert_ende"
+        },
+        {
+          "nombre": "Akane Hououji",
+          "serie": "Megami no Café Terrace",
+          "genero": "Mujer",
+          "valor": 299,
+          "favorito": false,
+          "id": "akane_hououji_megami_no_cafe_terrace",
+          "tag": "akane_hououji"
+        },
+        {
+          "nombre": "Ruby Hoshino ([Oshi no Ko])",
+          "serie": "[Oshi no Ko]",
+          "genero": "Mujer",
+          "valor": 1368,
+          "favorito": false,
+          "id": "ruby_hoshino_oshi_no_ko",
+          "tag": "ruby_hoshino"
+        },
+        {
+          "nombre": "Kuro (Kurokami The Animation)",
+          "serie": "Kurokami The Animation",
+          "genero": "Mujer",
+          "valor": 777,
+          "favorito": false,
+          "id": "kuro_kurokami_the_animation",
+          "tag": "kuro_(kurokami_the_animation)"
+        },
+        {
+          "nombre": "Delta (Kage no Jitsuryokusha ni Naritakute!)",
+          "serie": "Kage no Jitsuryokusha ni Naritakute!",
+          "genero": "Mujer",
+          "valor": 976,
+          "favorito": false,
+          "id": "delta_kage_no_jitsuryokusha_ni_naritakute",
+          "tag": "delta"
+        },
+        {
+          "nombre": "Hana Sunomiya",
+          "serie": "Ijiranaide, Nagatoro-san",
+          "genero": "Mujer",
+          "valor": 1500,
+          "favorito": false,
+          "id": "hana_sunomiya",
+          "tag": "sunomiya_hana"
+        },
+        {
+          "nombre": "Ruri Gokou (Ore no Imouto ga Konna ni Kawaii Wake ga Nai TRUE ROUTE)",
+          "serie": "Ore no Imouto ga Konna ni Kawaii Wake ga Nai TRUE ROUTE",
+          "genero": "Mujer",
+          "valor": 686,
+          "favorito": false,
+          "id": "ruri_gokou_ore_no_imouto_ga_konna_ni_kawaii_wake_ga_nai_true_route",
+          "tag": "ruri_gokou_(ore_no_imouto_ga_konna_ni_kawaii_wake_ga_nai_true_route)"
+        },
+        {
+          "nombre": "Nozomi Fujisaki",
+          "serie": "30-sai made Doutei da to Mahou Tsukai ni Nareru Rashii",
+          "genero": "Mujer",
+          "valor": 111,
+          "favorito": false,
+          "id": "nozomi_fujisaki_30_sai_made_doutei_da_to_mahou_tsukai_ni_nareru_rashii",
+          "tag": "nozomi_fujisaki"
+        },
+        {
+          "nombre": "Pururut",
+          "serie": "Choujigen Game Neptune THE ANIMATION",
+          "genero": "Desconocido",
+          "valor": 173,
+          "favorito": false,
+          "id": "pururut_choujigen_game_neptune_the_animation",
+          "tag": "pururut"
+        },
+        {
+          "nombre": "Illyasviel von Einzbern (Fate/kaleid liner Prisma☆Illya 2wei Herz!)",
+          "serie": "Fate/kaleid liner Prisma☆Illya 2wei Herz!",
+          "genero": "Mujer",
+          "valor": 1157,
+          "favorito": false,
+          "id": "illyasviel_von_einzbern_fate_kaleid_liner_prisma_illya_2wei_herz",
+          "tag": "illyasviel_von_einzbern_(fatekaleid_liner_prismaillya_2wei_herz)"
+        },
+        {
+          "nombre": "Mirai Kuriyama (Kyoukai no Kanata #0 Shinonome)",
+          "serie": "Kyoukai no Kanata #0 Shinonome",
+          "genero": "Mujer",
+          "valor": 1221,
+          "favorito": false,
+          "id": "mirai_kuriyama_kyoukai_no_kanata_0_shinonome",
+          "tag": "mirai_kuriyama_(kyoukai_no_kanata_0_shinonome)"
+        },
+        {
+          "nombre": "Hime (Tondemo Skill de Isekai Hourou Meshi)",
+          "serie": "Tondemo Skill de Isekai Hourou Meshi",
+          "genero": "Mujer",
+          "valor": 101,
+          "favorito": false,
+          "id": "hime_tondemo_skill_de_isekai_hourou_meshi",
+          "tag": "hime_(tondemo_skill_de_isekai_hourou_meshi)"
+        },
+        {
+          "nombre": "Chika Takami (Love Live! Sunshine!! 2nd Season)",
+          "serie": "Love Live! Sunshine!! 2nd Season",
+          "genero": "Mujer",
+          "valor": 344,
+          "favorito": false,
+          "id": "chika_takami_love_live_sunshine_2nd_season",
+          "tag": "chika_takami_(love_live_sunshine_2nd_season)"
+        },
+        {
+          "nombre": "Ruri Tsukishiro",
+          "serie": "Irozuku Sekai no Ashita kara",
+          "genero": "Desconocido",
+          "valor": 102,
+          "favorito": false,
+          "id": "ruri_tsukishiro_irozuku_sekai_no_ashita_kara",
+          "tag": "ruri_tsukishiro"
+        },
+        {
+          "nombre": "Paul Greyrat",
+          "serie": "Mushoku Tensei",
+          "genero": "Hombre",
+          "valor": 700,
+          "favorito": false,
+          "id": "paul_greyrat",
+          "tag": "paul_greyrat"
+        },
+        {
+          "nombre": "Ryuu  Lion",
+          "serie": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka",
+          "genero": "Mujer",
+          "valor": 1081,
+          "favorito": false,
+          "id": "ryuu_lion_dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka",
+          "tag": "ryuu_lion_(dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka)"
+        },
+        {
+          "nombre": "Tan Otori",
+          "serie": "Seitokai ni mo Ana wa Aru!",
+          "genero": "Hombre",
+          "valor": 720,
+          "favorito": false,
+          "id": "tan_otori_seitokai_ni_mo_ana_wa_aru",
+          "tag": "otori_tan"
+        },
+        {
+          "nombre": "Minori Sakuma",
+          "serie": "Grisaia no Kajitsu",
+          "genero": "Mujer",
+          "valor": 101,
+          "favorito": false,
+          "id": "minori_sakuma_grisaia_no_kajitsu",
+          "tag": "minori_sakuma"
+        },
+        {
+          "nombre": "Rishia",
+          "serie": "Shield Hero",
+          "genero": "Mujer",
+          "valor": 700,
+          "favorito": false,
+          "id": "rishia_ivyred",
+          "tag": "rishia_ivyred"
+        },
+        {
+          "nombre": "Christina (Hyakuren no Haou to Seiyaku no Valkyria)",
+          "serie": "Hyakuren no Haou to Seiyaku no Valkyria",
+          "genero": "Mujer",
+          "valor": 108,
+          "favorito": false,
+          "id": "christina_hyakuren_no_haou_to_seiyaku_no_valkyria",
+          "tag": "christina_(hyakuren_no_haou_to_seiyaku_no_valkyria)"
+        },
+        {
+          "nombre": "Rena Ryuuguu (Higurashi no Naku Koro ni Sotsu)",
+          "serie": "Higurashi no Naku Koro ni Sotsu",
+          "genero": "Mujer",
+          "valor": 1061,
+          "favorito": false,
+          "id": "rena_ryuuguu_higurashi_no_naku_koro_ni_sotsu",
+          "tag": "rena_ryuuguu_(higurashi_no_naku_koro_ni_sotsu)"
+        },
+        {
+          "nombre": "Hisako Fuchita",
+          "serie": "Angel Beats!",
+          "genero": "Mujer",
+          "valor": 116,
+          "favorito": false,
+          "id": "hisako_fuchita_angel_beats",
+          "tag": "hisako_fuchita"
+        },
+        {
+          "nombre": "Mitsuki Mashiba",
+          "serie": "WORKING'!!",
+          "genero": "Mujer",
+          "valor": 102,
+          "favorito": false,
+          "id": "mitsuki_mashiba_working",
+          "tag": "mitsuki_mashiba"
+        },
+        {
+          "nombre": "Ribrianne",
+          "serie": "Dragon Ball",
+          "genero": "Mujer",
+          "valor": 700,
+          "favorito": false,
+          "id": "ribrianne_dragon_ball",
+          "tag": "ribrianne_(dragon_ball)"
+        },
+        {
+          "nombre": "Nejire",
+          "serie": "My Hero Academia",
+          "genero": "Mujer",
+          "valor": 850,
+          "favorito": false,
+          "id": "hado_nejire",
+          "tag": "hado_nejire"
+        },
+        {
+          "nombre": "Fiona",
+          "serie": "Spy x Family",
+          "genero": "Mujer",
+          "valor": 850,
+          "favorito": false,
+          "id": "fiona_frost",
+          "tag": "fiona_frost"
+        },
+        {
+          "nombre": "Yotsuba Sugimoto",
+          "serie": "Kami nomi zo Shiru Sekai II",
+          "genero": "Mujer",
+          "valor": 103,
+          "favorito": false,
+          "id": "yotsuba_sugimoto_kami_nomi_zo_shiru_sekai_ii",
+          "tag": "yotsuba_sugimoto"
+        },
+        {
+          "nombre": "Meme Kakure (Kimi no Koto ga Dai Dai Dai Dai Daisuki na 100-nin no Kanojo 3rd Season)",
+          "serie": "Kimi no Koto ga Dai Dai Dai Dai Daisuki na 100-nin no Kanojo 3rd Season",
+          "genero": "Mujer",
+          "valor": 209,
+          "favorito": false,
+          "id": "meme_kakure_kimi_no_koto_ga_dai_dai_dai_dai_daisuki_na_100_nin_no_kanojo_3rd_season",
+          "tag": "meme_kakure_(kimi_no_koto_ga_dai_dai_dai_dai_daisuki_na_100nin_no_kanojo_3rd_season)"
+        },
+        {
+          "nombre": "Yunyun (Kono Subarashii Sekai ni Bakuen wo!)",
+          "serie": "Kono Subarashii Sekai ni Bakuen wo!",
+          "genero": "Mujer",
+          "valor": 909,
+          "favorito": false,
+          "id": "yunyun_kono_subarashii_sekai_ni_bakuen_wo",
+          "tag": "yunyun_(kono_subarashii_sekai_ni_bakuen_wo)"
+        },
+        {
+          "nombre": "Stelle",
+          "serie": "Honkai: Star Rail",
+          "genero": "Mujer",
+          "valor": 900,
+          "favorito": false,
+          "id": "stelle_star_rail",
+          "tag": "stelle_(star_rail)"
+        },
+        {
+          "nombre": "Tsugu Hatoba",
+          "serie": "VTuber nanda ga Haishin Kiri Wasuretara Densetsu ni Natteta",
+          "genero": "Mujer",
+          "valor": 101,
+          "favorito": false,
+          "id": "tsugu_hatoba_vtuber_nanda_ga_haishin_kiri_wasuretara_densetsu_ni_natteta",
+          "tag": "tsugu_hatoba"
+        },
+        {
+          "nombre": "Riri Houjou",
+          "serie": "Hand Shakers",
+          "genero": "Mujer",
+          "valor": 104,
+          "favorito": false,
+          "id": "riri_houjou_hand_shakers",
+          "tag": "riri_houjou"
+        },
+        {
+          "nombre": "Reze",
+          "serie": "Chainsaw Man",
+          "genero": "Mujer",
+          "valor": 1000,
+          "favorito": false,
+          "id": "reze_chainsaw_man",
+          "tag": "reze_(chainsaw_man)"
+        },
+        {
+          "nombre": "Mad Wolf",
+          "serie": "Hime-sama, \"Goumon\" no Jikan desu",
+          "genero": "Desconocido",
+          "valor": 100,
+          "favorito": false,
+          "id": "mad_wolf_hime_sama_goumon_no_jikan_desu",
+          "tag": "mad_wolf"
+        },
+        {
+          "nombre": "Hestia",
+          "serie": "DanMachi",
+          "genero": "Mujer",
+          "valor": 1120,
+          "favorito": false,
+          "id": "hestia_danmachi",
+          "tag": "hestia_(danmachi)"
+        },
+        {
+          "nombre": "Vichyssoise Alek Hydra",
+          "serie": "Kimi to Boku no Saigo no Senjou, Arui wa Sekai ga Hajimaru Seisen Season II",
+          "genero": "Mujer",
+          "valor": 101,
+          "favorito": false,
+          "id": "vichyssoise_alek_hydra_kimi_to_boku_no_saigo_no_senjou_arui_wa_sekai_ga_hajimaru_seisen_season_ii",
+          "tag": "vichyssoise_alek_hydra"
+        },
+        {
+          "nombre": "Ticy Phenyl",
+          "serie": "Freezing",
+          "genero": "Mujer",
+          "valor": 105,
+          "favorito": false,
+          "id": "ticy_phenyl_freezing",
+          "tag": "ticy_phenyl"
+        },
+        {
+          "nombre": "Arika Yamamoto",
+          "serie": "Rikei ga Koi ni Ochita no de Shoumei shitemita.",
+          "genero": "Mujer",
+          "valor": 105,
+          "favorito": false,
+          "id": "arika_yamamoto_rikei_ga_koi_ni_ochita_no_de_shoumei_shitemita",
+          "tag": "arika_yamamoto"
+        },
+        {
+          "nombre": "Mimimi Utsukushisugi (Kimi no Koto ga Dai Dai Dai Dai Daisuki na 100-nin no Kanojo 2nd Season)",
+          "serie": "Kimi no Koto ga Dai Dai Dai Dai Daisuki na 100-nin no Kanojo 2nd Season",
+          "genero": "Mujer",
+          "valor": 210,
+          "favorito": false,
+          "id": "mimimi_utsukushisugi_kimi_no_koto_ga_dai_dai_dai_dai_daisuki_na_100_nin_no_kanojo_2nd_season",
+          "tag": "mimimi_utsukushisugi_(kimi_no_koto_ga_dai_dai_dai_dai_daisuki_na_100nin_no_kanojo_2nd_season)"
+        },
+        {
+          "nombre": "Kimi Aoi",
+          "serie": "Kyoukaisenjou no Horizon",
+          "genero": "Mujer",
+          "valor": 130,
+          "favorito": false,
+          "id": "kimi_aoi_kyoukaisenjou_no_horizon",
+          "tag": "kimi_aoi"
+        },
+        {
+          "nombre": "Mimosa",
+          "serie": "Black Clover",
+          "genero": "Femenino",
+          "valor": 800,
+          "favorito": false,
+          "id": "mimosa_vermillion",
+          "tag": "mimosa_vermillion"
+        },
+        {
+          "nombre": "Kotori Itsuka (Date A Live III)",
+          "serie": "Date A Live III",
+          "genero": "Mujer",
+          "valor": 681,
+          "favorito": false,
+          "id": "kotori_itsuka_date_a_live_iii",
+          "tag": "kotori_itsuka_(date_a_live_iii)"
+        },
+        {
+          "nombre": "Freya (Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka IV: Shin Shou Yakusai-hen)",
+          "serie": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka IV: Shin Shou Yakusai-hen",
+          "genero": "Mujer",
+          "valor": 347,
+          "favorito": false,
+          "id": "freya_dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka_iv_shin_shou_yakusai_hen",
+          "tag": "freya_(dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka_iv:_shin_shou_yakusaihen)"
+        },
+        {
+          "nombre": "Tomari Tougou (Kengan Ashura Part 2)",
+          "serie": "Kengan Ashura Part 2",
+          "genero": "Desconocido",
+          "valor": 107,
+          "favorito": false,
+          "id": "tomari_tougou_kengan_ashura_part_2",
+          "tag": "tomari_tougou_(kengan_ashura_part_2)"
+        },
+        {
+          "nombre": "Yotsuba Nakano",
+          "id": "yotsuba_nakano",
+          "serie": "Gotoubun no Hanayome",
+          "tag": "nakano_yotsuba_gotoubun_no_",
+          "valor": 10468
+        },
+        {
+          "nombre": "Nino Nakano",
+          "id": "nino_nakano",
+          "serie": "Gotoubun no Hanayome",
+          "tag": "nakano_nino_gotoubun_no_",
+          "valor": 10872
+        },
+        {
+          "nombre": "Ichika Nakano",
+          "id": "ichika_nakano",
+          "serie": "Gotoubun no Hanayome",
+          "tag": "nakano_ichika_gotoubun_no_",
+          "valor": 10000
+        },
+        {
+          "nombre": "Miku Nakano",
+          "id": "nakano_miku",
+          "serie": "The Quintessential Quintuplets",
+          "tag": "nakano_miku",
+          "valor": 1920
+        },
+        {
+          "nombre": "Itsuki Nakano",
+          "id": "nakano_itsuki",
+          "serie": "The Quintessential Quintuplets",
+          "tag": "nakano_itsuki",
+          "valor": 800
+        },
+        {
+          "nombre": "Lunch (Dragon Ball Kai (2014))",
+          "serie": "Dragon Ball Kai (2014)",
+          "genero": "Mujer",
+          "valor": 215,
+          "favorito": false,
+          "id": "lunch_dragon_ball_kai_2014",
+          "tag": "lunch_(dragon_ball_kai_(2014))"
+        },
+        {
+          "nombre": "Hindenburg",
+          "serie": "Azur Lane",
+          "genero": "Mujer",
+          "valor": 100,
+          "favorito": false,
+          "id": "hindenburg",
+          "tag": "hindenburg_(azur_lane)"
+        },
+        {
+          "nombre": "Sanya (Kuma Kuma Kuma Bear Punch!)",
+          "serie": "Kuma Kuma Kuma Bear Punch!",
+          "genero": "Desconocido",
+          "valor": 105,
+          "favorito": false,
+          "id": "sanya_kuma_kuma_kuma_bear_punch",
+          "tag": "sanya_(kuma_kuma_kuma_bear_punch)"
+        },
+        {
+          "nombre": "Casuta",
+          "serie": "Towa no Yuugure",
+          "genero": "Mujer",
+          "valor": 101,
+          "favorito": false,
+          "id": "casuta_towa_no_yuugure",
+          "tag": "casuta"
+        },
+        {
+          "nombre": "Inako Momokawa",
+          "serie": "Nijusseiki Denki Mokuroku: Eureka Evrika",
+          "genero": "Mujer",
+          "valor": 116,
+          "favorito": false,
+          "id": "inako_momokawa_nijusseiki_denki_mokuroku_eureka_evrika",
+          "tag": "inako_momokawa"
+        },
+        {
+          "nombre": "Cynthia Goodsky (Saikyou no Ousama, Nidome no Jinsei wa Nani wo Suru? 2nd Season)",
+          "serie": "Saikyou no Ousama, Nidome no Jinsei wa Nani wo Suru? 2nd Season",
+          "genero": "Mujer",
+          "valor": 101,
+          "favorito": false,
+          "id": "cynthia_goodsky_saikyou_no_ousama_nidome_no_jinsei_wa_nani_wo_suru_2nd_season",
+          "tag": "cynthia_goodsky_(saikyou_no_ousama_nidome_no_jinsei_wa_nani_wo_suru_2nd_season)"
+        },
+        {
+          "nombre": "Myrrh",
+          "serie": "Kaifuku Jutsushi no Yarinaoshi",
+          "genero": "Desconocido",
+          "valor": 105,
+          "favorito": false,
+          "id": "myrrh_kaifuku_jutsushi_no_yarinaoshi",
+          "tag": "myrrh"
+        },
+        {
+          "nombre": "Quon Kisaragi",
+          "serie": "RahXephon",
+          "genero": "Mujer",
+          "valor": 115,
+          "favorito": false,
+          "id": "quon_kisaragi_rahxephon",
+          "tag": "quon_kisaragi"
+        },
+        {
+          "nombre": "Rulutieh",
+          "serie": "Utawarerumono: Itsuwari no Kamen",
+          "genero": "Mujer",
+          "valor": 119,
+          "favorito": false,
+          "id": "rulutieh_utawarerumono_itsuwari_no_kamen",
+          "tag": "rulutieh"
+        },
+        {
+          "nombre": "Ouzen",
+          "serie": "Made in Abyss",
+          "genero": "Mujer",
+          "valor": 888,
+          "favorito": false,
+          "id": "ouzen_made_in_abyss",
+          "tag": "ouzen"
+        },
+        {
+          "nombre": "nephrites",
+          "serie": "Kekkon Yubiwa Monogatari",
+          "genero": "Mujer",
+          "valor": 1400,
+          "favorito": false,
+          "id": "nephrites_lomka",
+          "tag": "nephrites_lomka"
         }
       ],
       "120363411494621773@g.us": [],
@@ -5644,18 +6353,18 @@
       "120363426185401970@g.us": []
     },
     "banco": 0,
-    "ultimoTrabajo": 1798333952608,
-    "mensajes": 16344,
-    "pareja": "573237078730@s.whatsapp.net",
-    "parejaNombre": "Rize",
+    "ultimoTrabajo": 1798599805303,
+    "mensajes": 17816,
+    "pareja": "573157682235@s.whatsapp.net",
+    "parejaNombre": "عزّام",
     "pushName": ".?",
     "cumpleanos": "23/08/2008",
     "genero": "hombre",
     "descripcion": "Soy fiel a nexus 🗣️🔥",
     "advertencias": 0,
-    "experiencia": 1412,
-    "nivel": 65,
-    "mensajesSemana": 1799,
+    "experiencia": 2272,
+    "nivel": 66,
+    "mensajesSemana": 3271,
     "logros": [
       "primer_saldo",
       "rico",
@@ -5703,34 +6412,36 @@
       "minijugador",
       "trivia_master",
       "coinflip_lucky",
-      "super_ladron"
+      "super_ladron",
+      "trabajador_nato",
+      "criminal_pro"
     ],
     "contadores": {
-      "trabajos": 45,
-      "apuestasGanadas": 31,
-      "coinflipGanados": 12,
-      "entrenamientos": 64,
-      "combates": 209,
-      "derrotas": 27,
-      "diarios": 21,
-      "victorias": 182,
-      "robosExitosos": 26,
-      "slotsJugados": 9,
+      "trabajos": 57,
+      "apuestasGanadas": 38,
+      "coinflipGanados": 19,
+      "entrenamientos": 84,
+      "combates": 267,
+      "derrotas": 32,
+      "diarios": 24,
+      "victorias": 235,
+      "robosExitosos": 33,
+      "slotsJugados": 11,
       "ruletasGanadas": 19,
       "misionesSemanalesOK": 9,
-      "misionesOK": 15,
-      "ganadosTrivia": 21,
-      "minados": 20,
-      "aventurasOK": 10,
-      "pescados": 15,
-      "cazados": 15,
+      "misionesOK": 22,
+      "ganadosTrivia": 24,
+      "minados": 22,
+      "aventurasOK": 11,
+      "pescados": 17,
+      "cazados": 16,
       "mazmorrasOK": 11,
       "clanFundado": true,
-      "crimenesOK": 15,
+      "crimenesOK": 25,
       "ganadosMath": 13,
       "victoriasBJ": 3,
-      "guerrasJugadas": 17,
-      "inversiones": 10,
+      "guerrasJugadas": 19,
+      "inversiones": 13,
       "prestamosOK": 2,
       "mensuales": 1,
       "semanales": 1
@@ -5739,49 +6450,49 @@
     "lastRollTime": null,
     "lastRollGroupId": null,
     "misiones": {
-      "dia": 20813,
+      "dia": 20816,
       "lista": [
-        "slots2",
-        "bet3",
-        "train3"
+        "fight2",
+        "crime3",
+        "trivia3"
       ],
       "progreso": {},
       "reclamadas": [
-        "slots2",
-        "bet3",
-        "train3"
+        "fight2",
+        "trivia3",
+        "crime3"
       ],
       "snapshot": {
-        "trabajos": 36,
-        "robosExitosos": 24,
-        "apuestasGanadas": 28,
+        "trabajos": 54,
+        "robosExitosos": 31,
+        "apuestasGanadas": 38,
         "ganadosTrivia": 21,
         "ganadosMath": 13,
-        "victorias": 157,
-        "entrenamientos": 52,
-        "crimenesOK": 14,
-        "diarios": 20,
+        "victorias": 213,
+        "entrenamientos": 75,
+        "crimenesOK": 21,
+        "diarios": 22,
         "victoriasBJ": 3,
-        "slotsJugados": 7
+        "slotsJugados": 11
       }
     },
     "stats": {
-      "fuerza": 44,
-      "defensa": 44,
-      "suerte": 27,
-      "xp": 892,
-      "nivel": 19
+      "fuerza": 48,
+      "defensa": 48,
+      "suerte": 29,
+      "xp": 2040,
+      "nivel": 21
     },
     "itemsActivos": {
-      "lobo_guardian": 1798319357900
+      "lobo_guardian": 1798691258285
     },
     "inventario": {
       "pocion_exp": 0,
       "lobo_guardian": 0
     },
-    "ultimoDiario": 1798337521827,
-    "dailyStreak": 7,
-    "_combateLvlUp": 19,
+    "ultimoDiario": 1798599825954,
+    "dailyStreak": 10,
+    "_combateLvlUp": 21,
     "misionesSemanales": {
       "semana": 2973,
       "lista": [
@@ -5809,15 +6520,15 @@
         "repRecibida": 0
       }
     },
-    "racha": 1,
+    "racha": 0,
     "rachaMax": 8,
-    "ultimoCrimen": 1798333968230,
-    "ultimoSlut": 1798310245410,
-    "ultimoMinar": 1798333963231,
-    "ultimoAdventure": 1798310234427,
-    "ultimoFish": 1798310214672,
-    "ultimoCazar": 1798310219797,
-    "ultimaMazmorra": 1798310240292,
+    "ultimoCrimen": 1798599809783,
+    "ultimoSlut": 1798491611419,
+    "ultimoMinar": 1798491614927,
+    "ultimoAdventure": 1798489145881,
+    "ultimoFish": 1798491619104,
+    "ultimoCazar": 1798489183355,
+    "ultimaMazmorra": 1798489151009,
     "ultimoAdoptar": 1781046296990,
     "mascota": {
       "nombre": "Charmeleon",
@@ -5831,10 +6542,10 @@
       "emoji": "⚡",
       "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/5.png",
       "nivel": 2,
-      "exp": 0,
+      "exp": 10,
       "felicidad": 100,
       "hambre": 100,
-      "ultimoAlimento": 1798317436153,
+      "ultimoAlimento": 1798604152386,
       "ultimoJuego": 1798317459662
     },
     "clanId": "clan_gojo",
@@ -5863,8 +6574,8 @@
       "573242441107@s.whatsapp.net": 1782702906626
     },
     "inversion": {
-      "cantidad": 4900000,
-      "fecha": 1798296969774
+      "cantidad": 5000000,
+      "fecha": 1798594837665
     },
     "prestamo": {
       "cantidad": 0,
@@ -5873,7 +6584,7 @@
     },
     "favorito": "Rem y Ram",
     "claimMsgGrupo": {},
-    "ultimoMensaje": 1798339664039,
+    "ultimoMensaje": 1798640772753,
     "inventarioTienda": [
       {
         "id": 1,
@@ -5887,7 +6598,13 @@
     "ultimoSemanal": 1798238497029,
     "weeklyStreak": 1,
     "ultimoSemanRac": 1798238497029,
-    "encarcelado": 1798334448230
+    "encarcelado": 1798334448230,
+    "luchadores": {
+      "120363426185401970@g.us": {
+        "activo": null,
+        "personajes": {}
+      }
+    }
   },
   "573223638305@s.whatsapp.net": {
     "nombre": "573223638305",
@@ -6015,23 +6732,21 @@
   "573242239047@s.whatsapp.net": {
     "nombre": "27784898465966",
     "pushName": "Jeismy",
-    "monedas": 3459231,
+    "monedas": 0,
     "banco": 0,
     "ultimoDiario": 1781126072509,
     "ultimoTrabajo": null,
-    "inventario": {
-      "lobo_guardian": 0
-    },
+    "inventario": [],
     "nivel": 33,
-    "experiencia": 685,
-    "mensajes": 10697,
+    "experiencia": 715,
+    "mensajes": 10705,
     "pareja": "36271669956849@lid",
     "parejaNombre": "♤☽༺ ꪑﺃ᥅ꪖﺃ ꪖ᥊ ༻☾♡",
     "cumpleanos": "23/08/2008",
     "genero": "hombre",
     "descripcion": "Rem",
     "advertencias": 0,
-    "mensajesSemana": 0,
+    "mensajesSemana": 6,
     "harem": [],
     "cooldowns": {
       "rw": 1786248100727,
@@ -6789,7 +7504,7 @@
     },
     "rachaMax": 2,
     "claimMsgGrupo": {},
-    "ultimoMensaje": null
+    "ultimoMensaje": 1798588401652
   },
   "51931554834@s.whatsapp.net": {
     "nombre": "214125863038996",
@@ -6896,49 +7611,49 @@
   "5219971043023@s.whatsapp.net": {
     "nombre": "107361817653361",
     "pushName": "Chris",
-    "monedas": 2167081,
+    "monedas": 1542792,
     "banco": 0,
-    "ultimoDiario": 1798310710152,
-    "ultimoTrabajo": 1798310755301,
+    "ultimoDiario": 1798507081482,
+    "ultimoTrabajo": 1798514939322,
     "inventario": {
       "caja_misteriosa": 0,
       "escudo": 0
     },
-    "nivel": 22,
-    "experiencia": 490,
-    "mensajes": 4718,
+    "nivel": 23,
+    "experiencia": 820,
+    "mensajes": 5224,
     "pareja": "5219611163599@s.whatsapp.net",
     "parejaNombre": "𝕸𝖗_𝖙𝖔𝖇𝖞",
     "cumpleanos": null,
     "genero": "hombre",
     "descripcion": "\nPuedo hacer cualquier cosa; mientras sea algo divertido... ¿Yo? ¿Te preguntas quién soy yo? ¿No deberías preocuparte por ti primero?",
     "advertencias": 0,
-    "mensajesSemana": 266,
+    "mensajesSemana": 772,
     "contadores": {
-      "trabajos": 89,
-      "minados": 120,
-      "pescados": 121,
-      "cazados": 118,
-      "mazmorrasOK": 40,
-      "aventurasOK": 53,
-      "entrenamientos": 91,
-      "crimenesOK": 56,
-      "combates": 110,
-      "victorias": 79,
-      "derrotas": 31,
-      "diarios": 29,
+      "trabajos": 92,
+      "minados": 127,
+      "pescados": 126,
+      "cazados": 123,
+      "mazmorrasOK": 43,
+      "aventurasOK": 56,
+      "entrenamientos": 97,
+      "crimenesOK": 57,
+      "combates": 116,
+      "victorias": 84,
+      "derrotas": 32,
+      "diarios": 31,
       "slotsJugados": 17,
-      "misionesSemanalesOK": 4,
+      "misionesSemanalesOK": 5,
       "ganadosTrivia": 12,
-      "apuestasGanadas": 23,
-      "coinflipGanados": 23,
-      "misionesOK": 29,
+      "apuestasGanadas": 28,
+      "coinflipGanados": 28,
+      "misionesOK": 30,
       "victoriasBJ": 4,
-      "robosExitosos": 20,
-      "guerrasJugadas": 17,
+      "robosExitosos": 22,
+      "guerrasJugadas": 19,
       "prestamosOK": 1,
       "ganadosMath": 3,
-      "inversiones": 4,
+      "inversiones": 6,
       "semanales": 1,
       "mensuales": 1
     },
@@ -6987,27 +7702,31 @@
       "el_padrino",
       "coinflip_lucky",
       "inversor",
-      "casado"
+      "casado",
+      "inversor_pro",
+      "coinflip_loco"
     ],
     "misiones": {
-      "dia": 20813,
+      "dia": 20815,
       "lista": [
         "train3",
         "work3",
-        "slots2"
+        "fight2"
       ],
       "progreso": {},
-      "reclamadas": [],
+      "reclamadas": [
+        "fight2"
+      ],
       "snapshot": {
-        "trabajos": 88,
-        "robosExitosos": 20,
+        "trabajos": 91,
+        "robosExitosos": 21,
         "apuestasGanadas": 23,
         "ganadosTrivia": 12,
         "ganadosMath": 3,
-        "victorias": 79,
-        "entrenamientos": 90,
-        "crimenesOK": 56,
-        "diarios": 29,
+        "victorias": 81,
+        "entrenamientos": 94,
+        "crimenesOK": 57,
+        "diarios": 30,
         "victoriasBJ": 4,
         "slotsJugados": 17
       }
@@ -7169,15 +7888,6 @@
           "favorito": false,
           "id": "neon_nostrade",
           "tag": "neon_nostrade"
-        },
-        {
-          "nombre": "Chibi Mita",
-          "serie": "MiSide",
-          "genero": "Femenino",
-          "valor": 900,
-          "favorito": false,
-          "id": "chibi_mita_miside",
-          "tag": "chibi_mita_(miside)"
         },
         {
           "nombre": "Kazushi Sudou",
@@ -7486,15 +8196,6 @@
           "tag": "cielo_(konosuba)"
         },
         {
-          "nombre": "Mimosa",
-          "serie": "Black Clover",
-          "genero": "Femenino",
-          "valor": 800,
-          "favorito": false,
-          "id": "mimosa_vermillion",
-          "tag": "mimosa_vermillion"
-        },
-        {
           "nombre": "Tohru Honda",
           "serie": "Fruits Basket",
           "genero": "Femenino",
@@ -7781,15 +8482,6 @@
           "favorito": false,
           "id": "kang_geomma",
           "tag": "geomma_kang"
-        },
-        {
-          "nombre": "Hajime Kashimo",
-          "serie": "Jujutsu Kaisen",
-          "genero": "Hombre",
-          "valor": 730,
-          "favorito": false,
-          "id": "hajime_kashimo_jujutsu_kaisen",
-          "tag": "kashimo_hajime"
         },
         {
           "nombre": "Arche Eeb Rile Furt",
@@ -8222,15 +8914,6 @@
           "tag": "farnese_de_vandimion"
         },
         {
-          "nombre": "Kagami Hiiragi",
-          "serie": "Lucky Star",
-          "genero": "Mujer",
-          "valor": 100,
-          "favorito": false,
-          "id": "kagami_hiiragi",
-          "tag": "hiiragi_kagami"
-        },
-        {
           "nombre": "Yuuki Konno",
           "serie": "Sword Art Online",
           "genero": "Mujer",
@@ -8348,13 +9031,9 @@
           "tag": "yankee_joshi_a"
         },
         {
-          "nombre": "Shuuko Komi (Komi-san wa, Komyushou desu. 2)",
-          "serie": "Komi-san wa, Komyushou desu. 2",
-          "genero": "Mujer",
-          "valor": 229,
-          "favorito": false,
-          "id": "shuuko_komi_komi_san_wa_komyushou_desu_2",
-          "tag": "shuuko_komi_(komisan_wa_komyushou_desu_2)"
+          "id": "shuuko_komi_komi_san_wa_komyushou_desu",
+          "nombre": "Shuuko Komi",
+          "valor": 229
         },
         {
           "nombre": "Coco (Tongari Boushi no Atelier)",
@@ -8400,6 +9079,151 @@
           "favorito": false,
           "id": "fami_chainsaw_man",
           "tag": "fami_(chainsaw_man)"
+        },
+        {
+          "nombre": "Anko Uguisu",
+          "serie": "Yofukashi no Uta",
+          "genero": "Mujer",
+          "valor": 1650,
+          "favorito": false,
+          "id": "anko_uguisu",
+          "tag": "uguisu_anko_(yofukashi_no_uta)"
+        },
+        {
+          "nombre": "Medusa (Fate/Grand Order: Shuukyoku Tokuiten - Kani Jikan Shinden Solomon)",
+          "serie": "Fate/Grand Order: Shuukyoku Tokuiten - Kani Jikan Shinden Solomon",
+          "genero": "Mujer",
+          "valor": 716,
+          "favorito": false,
+          "id": "medusa_fate_grand_order_shuukyoku_tokuiten_kani_jikan_shinden_solomon",
+          "tag": "medusa_(fategrand_order:_shuukyoku_tokuiten__kani_jikan_shinden_solomon)"
+        },
+        {
+          "nombre": "Agnes Tachyon",
+          "id": "agnes_tachyon",
+          "serie": "Uma Musume: Pretty Derby",
+          "tag": "agnes_tachyon_(umamusume)",
+          "valor": 1460
+        },
+        {
+          "id": "tamaki_kotatsu_enen_no_shouboutai",
+          "nombre": "Tamaki Kotatsu",
+          "valor": 1392
+        },
+        {
+          "nombre": "Manhattan Cafe",
+          "id": "manhattan_cafe",
+          "serie": "Uma Musume: Pretty Derby",
+          "tag": "manhattan_cafe_(umamusume)",
+          "valor": 1450
+        },
+        {
+          "nombre": "Jane (Kamitachi ni Hirowareta Otoko 2)",
+          "serie": "Kamitachi ni Hirowareta Otoko 2",
+          "genero": "Desconocido",
+          "valor": 104,
+          "favorito": false,
+          "id": "jane_kamitachi_ni_hirowareta_otoko_2",
+          "tag": "jane_(kamitachi_ni_hirowareta_otoko_2)"
+        },
+        {
+          "nombre": "Chie Hoshinomiya",
+          "serie": "Youkoso Jitsuryoku Shijou Shugi No Kyoushitsu E",
+          "genero": "Mujer",
+          "valor": 768,
+          "favorito": false,
+          "id": "chie_hoshinomiya_youkoso_jitsuryoku_shijou_shugi_no_kyoushit",
+          "tag": "hoshinomiya_chie"
+        },
+        {
+          "nombre": "Koharu Hidaka",
+          "serie": "Hi Score Girl",
+          "genero": "Mujer",
+          "valor": 229,
+          "favorito": false,
+          "id": "koharu_hidaka_hi_score_girl",
+          "tag": "koharu_hidaka"
+        },
+        {
+          "nombre": "Serafina de Lavillant",
+          "serie": "Hime Kishi wa Barbaroi no Yome",
+          "genero": "Mujer",
+          "valor": 142,
+          "favorito": false,
+          "id": "serafina_de_lavillant_hime_kishi_wa_barbaroi_no_yome",
+          "tag": "serafina_de_lavillant"
+        },
+        {
+          "nombre": "Yura Katayose",
+          "serie": "[Oshi no Ko] 2nd Season",
+          "genero": "Mujer",
+          "valor": 105,
+          "favorito": false,
+          "id": "yura_katayose_oshi_no_ko_2nd_season",
+          "tag": "yura_katayose"
+        },
+        {
+          "nombre": "Ayame Momochi",
+          "serie": "NEET Kunoichi to Naze ka Dousei Hajimemashita",
+          "genero": "Mujer",
+          "valor": 107,
+          "favorito": false,
+          "id": "ayame_momochi_neet_kunoichi_to_naze_ka_dousei_hajimemashita",
+          "tag": "ayame_momochi"
+        },
+        {
+          "nombre": "Yunyun (Isekai Quartet 2)",
+          "serie": "Isekai Quartet 2",
+          "genero": "Mujer",
+          "valor": 909,
+          "favorito": false,
+          "id": "yunyun_isekai_quartet_2",
+          "tag": "yunyun_(isekai_quartet_2)"
+        },
+        {
+          "nombre": "Sayuri",
+          "serie": "Flip Flappers",
+          "genero": "Desconocido",
+          "valor": 104,
+          "favorito": false,
+          "id": "sayuri_flip_flappers",
+          "tag": "sayuri"
+        },
+        {
+          "nombre": "Joshi (Kanan-sama wa Akumade Choroi)",
+          "serie": "Kanan-sama wa Akumade Choroi",
+          "genero": "Mujer",
+          "valor": 100,
+          "favorito": false,
+          "id": "joshi_kanan_sama_wa_akumade_choroi",
+          "tag": "joshi_(kanansama_wa_akumade_choroi)"
+        },
+        {
+          "nombre": "Unmei",
+          "serie": "takt op.Destiny",
+          "genero": "Mujer",
+          "valor": 748,
+          "favorito": false,
+          "id": "unmei_takt_op_destiny",
+          "tag": "unmei"
+        },
+        {
+          "nombre": "Anchorage",
+          "serie": "Azur Lane",
+          "genero": "Mujer",
+          "valor": 100,
+          "favorito": false,
+          "id": "anchorage",
+          "tag": "anchorage_(azur_lane)"
+        },
+        {
+          "nombre": "Arlecchino",
+          "serie": "Genshin Impact",
+          "genero": "Mujer",
+          "valor": 1150,
+          "favorito": false,
+          "id": "arlecchino_genshin_impact",
+          "tag": "arlecchino_(genshin_impact)"
         }
       ],
       "120363411494621773@g.us": [],
@@ -8415,23 +9239,23 @@
       "120363428264059922@g.us": [],
       "120363431776129654@g.us": []
     },
-    "ultimoMinar": 1798327884147,
-    "ultimoFish": 1798310771584,
-    "ultimoCazar": 1798310776143,
-    "ultimaMazmorra": 1798310786690,
-    "ultimoAdventure": 1798310780881,
+    "ultimoMinar": 1798514896450,
+    "ultimoFish": 1798514905453,
+    "ultimoCazar": 1798514909610,
+    "ultimaMazmorra": 1798514955134,
+    "ultimoAdventure": 1798514950948,
     "cooldowns": {
-      "train": 1798310764326,
-      "rw": 1798327895074,
-      "claim": 1798232297450,
-      "fight": 1798310818640,
-      "steal": 1783999688529
+      "train": 1798581416468,
+      "rw": 1798583776927,
+      "claim": 1798580595163,
+      "fight": 1798514922828,
+      "steal": 1798580178699
     },
     "stats": {
       "fuerza": 36,
       "defensa": 36,
       "suerte": 23,
-      "xp": 195,
+      "xp": 701,
       "nivel": 14
     },
     "harem": [],
@@ -8442,35 +9266,39 @@
     "lastRoll": null,
     "lastRollTime": null,
     "lastRollGroupId": null,
-    "ultimoSlut": 1798232362111,
-    "ultimoCrimen": 1798232356907,
-    "itemsActivos": {},
+    "ultimoSlut": 1798514943252,
+    "ultimoCrimen": 1798494634132,
+    "itemsActivos": {
+      "escudo": true
+    },
     "_combateLvlUp": 12,
     "misionesSemanales": {
-      "semana": 2949,
+      "semana": 2973,
       "lista": [
-        "sw_trivia10",
-        "sw_bet15",
-        "sw_train10"
+        "sw_coinflip5",
+        "sw_work15",
+        "sw_rob8"
       ],
-      "reclamadas": [],
+      "reclamadas": [
+        "sw_coinflip5"
+      ],
       "snapshot": {
-        "trabajos": 76,
-        "robosExitosos": 20,
-        "apuestasGanadas": 20,
-        "victorias": 71,
-        "crimenesOK": 52,
+        "trabajos": 91,
+        "robosExitosos": 21,
+        "apuestasGanadas": 23,
+        "victorias": 81,
+        "crimenesOK": 57,
         "ganadosTrivia": 12,
-        "diarios": 19,
-        "entrenamientos": 79,
+        "diarios": 30,
+        "entrenamientos": 94,
         "victoriasBJ": 4,
         "slotsJugados": 17,
-        "coinflipGanados": 20,
+        "coinflipGanados": 23,
         "repRecibida": 0
       }
     },
-    "dailyStreak": 5,
-    "racha": 2,
+    "dailyStreak": 7,
+    "racha": 0,
     "rachaMax": 2,
     "ultimoAdoptar": 1781046443165,
     "mascota": {
@@ -8505,7 +9333,7 @@
     "clanId": "clan_gojo",
     "favorito": "Denji",
     "afk": {
-      "activo": true,
+      "activo": false,
       "mensaje": "hay que romper el record",
       "desde": 1798334269105
     },
@@ -8516,10 +9344,10 @@
     },
     "claimMsgGrupo": {},
     "inversion": {
-      "cantidad": 4173616,
-      "fecha": 1784169688559
+      "cantidad": 5000000,
+      "fecha": 1798580353016
     },
-    "ultimoMensaje": 1798334266403,
+    "ultimoMensaje": 1798594226422,
     "ultimoSemanal": 1798232511036,
     "weeklyStreak": 1,
     "ultimoSemanRac": 1798232511036,
@@ -8530,14 +9358,14 @@
   "5214442873429@s.whatsapp.net": {
     "nombre": "33888114102302",
     "pushName": "Zory",
-    "monedas": 16421472,
+    "monedas": 16422172,
     "banco": 0,
     "ultimoDiario": 1783800131724,
     "ultimoTrabajo": 1784172793601,
     "inventario": [],
-    "nivel": 20,
-    "experiencia": 1605,
-    "mensajes": 4121,
+    "nivel": 21,
+    "experiencia": 0,
+    "mensajes": 4200,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
@@ -9296,7 +10124,7 @@
       "120363428264059922@g.us": [],
       "120363431776129654@g.us": []
     },
-    "mensajesSemana": 56,
+    "mensajesSemana": 135,
     "stats": {
       "fuerza": 30,
       "defensa": 30,
@@ -9326,7 +10154,7 @@
       "misionesSemanalesOK": 8,
       "ganadosTrivia": 19,
       "slotsJugados": 6,
-      "guerrasJugadas": 2,
+      "guerrasJugadas": 4,
       "robosExitosos": 1
     },
     "misiones": {
@@ -9463,7 +10291,7 @@
     "racha": 1,
     "rachaMax": 9,
     "claimMsgGrupo": {},
-    "ultimoMensaje": 1798331336801
+    "ultimoMensaje": 1798607154744
   },
   "5219971210742@s.whatsapp.net": {
     "nombre": "139148988047586",
@@ -9800,13 +10628,9 @@
           "tag": "coco_(animal_crossing)"
         },
         {
-          "nombre": "Ayanami (Azur Lane)",
-          "serie": "Azur Lane",
-          "genero": "Mujer",
-          "valor": 100,
-          "favorito": false,
-          "id": "ayanami_azur_lane",
-          "tag": "ayanami_(azur_lane)"
+          "id": "ayanami_azur_lane_2",
+          "nombre": "Ayanami",
+          "valor": 174
         },
         {
           "nombre": "Brennus",
@@ -10005,9 +10829,9 @@
     "ultimoDiario": null,
     "ultimoTrabajo": null,
     "inventario": [],
-    "nivel": 1,
-    "experiencia": 50,
-    "mensajes": 10,
+    "nivel": 3,
+    "experiencia": 130,
+    "mensajes": 86,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
@@ -10029,44 +10853,63 @@
       "120363428264059922@g.us": [],
       "120363431776129654@g.us": []
     },
-    "mensajesSemana": 3,
-    "ultimoMensaje": 1798337196777
+    "mensajesSemana": 79,
+    "ultimoMensaje": 1798599610162,
+    "stats": {
+      "fuerza": 10,
+      "defensa": 10,
+      "suerte": 10,
+      "xp": 0,
+      "nivel": 1
+    },
+    "itemsActivos": {},
+    "contadores": {
+      "combates": 3,
+      "derrotas": 3
+    },
+    "harem": [],
+    "cooldowns": {},
+    "claimMsg": null,
+    "claimMsgGrupo": {},
+    "ventas": [],
+    "votosPersonaje": {},
+    "ventasGrupo": {}
   },
   "573208294851@s.whatsapp.net": {
     "nombre": "40751287291917",
     "pushName": "√Ω",
-    "monedas": 4000,
-    "banco": 16966029,
-    "ultimoDiario": 1786200626996,
-    "ultimoTrabajo": 1788060753799,
+    "monedas": 200000,
+    "banco": 18001410,
+    "ultimoDiario": 1798434250271,
+    "ultimoTrabajo": 1798434289852,
     "inventario": {
       "pocion_exp": 0
     },
-    "nivel": 26,
-    "experiencia": 1980,
-    "mensajes": 6896,
+    "nivel": 27,
+    "experiencia": 275,
+    "mensajes": 7075,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
     "genero": null,
     "descripcion": null,
     "advertencias": 0,
-    "mensajesSemana": 130,
+    "mensajesSemana": 309,
     "contadores": {
-      "trabajos": 54,
-      "pescados": 60,
-      "cazados": 54,
-      "mazmorrasOK": 22,
+      "trabajos": 55,
+      "pescados": 62,
+      "cazados": 55,
+      "mazmorrasOK": 24,
       "robosExitosos": 24,
-      "combates": 166,
-      "victorias": 134,
+      "combates": 170,
+      "victorias": 137,
       "victoriasBJ": 59,
-      "entrenamientos": 34,
-      "minados": 51,
-      "diarios": 9,
-      "derrotas": 32,
-      "inversiones": 26,
-      "aventurasOK": 24,
+      "entrenamientos": 37,
+      "minados": 53,
+      "diarios": 10,
+      "derrotas": 33,
+      "inversiones": 27,
+      "aventurasOK": 25,
       "misionesOK": 19,
       "apuestasGanadas": 39,
       "coinflipGanados": 36,
@@ -10075,7 +10918,7 @@
       "slotsJugados": 66,
       "ruletasGanadas": 3,
       "ganadosMath": 4,
-      "guerrasJugadas": 17,
+      "guerrasJugadas": 19,
       "ganadosTrivia": 11
     },
     "logros": [
@@ -10126,7 +10969,7 @@
       "trabajador_nato",
       "inversor_master"
     ],
-    "ultimoFish": 1788061950783,
+    "ultimoFish": 1798509034409,
     "haremGrupo": {
       "120363426185401970@g.us": [
         {
@@ -10327,15 +11170,6 @@
           "favorito": false,
           "id": "aino_minako_sailor_moon",
           "tag": "minako_aino"
-        },
-        {
-          "nombre": "Takao",
-          "serie": "Azur Lane",
-          "genero": "Mujer",
-          "valor": 1000,
-          "favorito": false,
-          "id": "takao_azur_lane",
-          "tag": "takao_(azur_lane)"
         },
         {
           "nombre": "Amber idanokan",
@@ -10617,15 +11451,6 @@
           "tag": "wraithraiser_rak"
         },
         {
-          "nombre": "Yunyun",
-          "serie": "Konosuba",
-          "genero": "Mujer",
-          "valor": 750,
-          "favorito": false,
-          "id": "yunyun_konosuba",
-          "tag": "yunyun_(konosuba)"
-        },
-        {
           "nombre": "Friedrich der Grosse",
           "serie": "Azur Lane",
           "genero": "Mujer",
@@ -10689,13 +11514,9 @@
           "tag": "shizuku_(nige_jouzu_no_wakagimi_2nd_season)"
         },
         {
-          "nombre": "Suika (Dr. STONE: SCIENCE FUTURE Part 2)",
-          "serie": "Dr. STONE: SCIENCE FUTURE Part 2",
-          "genero": "Mujer",
-          "valor": 872,
-          "favorito": false,
-          "id": "suika_dr_stone_science_future_part_2",
-          "tag": "suika_(dr_stone:_science_future_part_2)"
+          "id": "suika_dr_stone",
+          "nombre": "Suika",
+          "valor": 872
         },
         {
           "nombre": "Karin Miyoshi",
@@ -10707,40 +11528,14 @@
           "tag": "karin_miyoshi"
         },
         {
-          "nombre": "Momo Yaoyorozu (Boku no Hero Academia 6)",
-          "serie": "Boku no Hero Academia 6",
-          "genero": "Mujer",
-          "valor": 1386,
-          "favorito": false,
-          "id": "momo_yaoyorozu_boku_no_hero_academia_6",
-          "tag": "momo_yaoyorozu_(boku_no_hero_academia_6)"
+          "id": "tama_gintama_porori_hen",
+          "nombre": "Tama (Gintama.: Porori-hen)",
+          "valor": 282
         },
         {
-          "nombre": "Kiyoko Shimizu (Haikyuu!! TO THE TOP 2)",
-          "serie": "Haikyuu!! TO THE TOP 2",
-          "genero": "Mujer",
-          "valor": 1016,
-          "favorito": false,
-          "id": "kiyoko_shimizu_haikyuu_to_the_top_2",
-          "tag": "kiyoko_shimizu_(haikyuu_to_the_top_2)"
-        },
-        {
-          "nombre": "Tama (Gintama.: Shirogane no Tamashii-hen - Kouhan-sen)",
-          "serie": "Gintama.: Shirogane no Tamashii-hen - Kouhan-sen",
-          "genero": "Mujer",
-          "valor": 282,
-          "favorito": false,
-          "id": "tama_gintama_shirogane_no_tamashii_hen_kouhan_sen",
-          "tag": "tama_(gintama:_shirogane_no_tamashiihen__kouhansen)"
-        },
-        {
-          "nombre": "Filo (Tate no Yuusha no Nariagari Season 2)",
-          "serie": "Tate no Yuusha no Nariagari Season 2",
-          "genero": "Mujer",
-          "valor": 814,
-          "favorito": false,
-          "id": "filo_tate_no_yuusha_no_nariagari_season_2",
-          "tag": "filo_(tate_no_yuusha_no_nariagari_season_2)"
+          "id": "filo_tate_no_yuusha_no_nariagari_season_4",
+          "nombre": "Filo (Tate no Yuusha no Nariagari Season 4)",
+          "valor": 814
         },
         {
           "nombre": "Kitsurubami",
@@ -10765,16 +11560,16 @@
       "120363428264059922@g.us": [],
       "120363431776129654@g.us": []
     },
-    "ultimoCazar": 1787618955359,
-    "ultimoSlut": 1787618960776,
-    "ultimoAdventure": 1788061971109,
-    "ultimaMazmorra": 1788061960631,
-    "ultimoCrimen": 1782695667546,
+    "ultimoCazar": 1798434200391,
+    "ultimoSlut": 1798434446884,
+    "ultimoAdventure": 1798509055736,
+    "ultimaMazmorra": 1798509059133,
+    "ultimoCrimen": 1798434451803,
     "cooldowns": {
       "steal": 1788138475247,
-      "rw": 1788139981441,
-      "fight": 1787619090762,
-      "train": 1787619086588,
+      "rw": 1798599247310,
+      "fight": 1798509049593,
+      "train": 1798509029781,
       "claim": 1788139988318
     },
     "harem": [],
@@ -10809,16 +11604,16 @@
       "fuerza": 40,
       "defensa": 40,
       "suerte": 25,
-      "xp": 875,
+      "xp": 1212,
       "nivel": 16
     },
     "itemsActivos": {},
-    "ultimoMinar": 1787618958794,
+    "ultimoMinar": 1798509036787,
     "dailyStreak": 1,
     "_combateLvlUp": 16,
     "inversion": {
       "cantidad": 5000000,
-      "fecha": 1788060984382
+      "fecha": 1798493761157
     },
     "misiones": {
       "dia": 20632,
@@ -10884,7 +11679,7 @@
     },
     "reputacion": 3,
     "claimMsgGrupo": {},
-    "ultimoMensaje": 1798333536567
+    "ultimoMensaje": 1798603718559
   },
   "51974261945@s.whatsapp.net": {
     "nombre": "36271669956849",
@@ -11400,8 +12195,8 @@
     "ultimoTrabajo": null,
     "inventario": [],
     "nivel": 8,
-    "experiencia": 300,
-    "mensajes": 620,
+    "experiencia": 335,
+    "mensajes": 627,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
@@ -11423,8 +12218,8 @@
       "120363428264059922@g.us": [],
       "120363431776129654@g.us": []
     },
-    "mensajesSemana": 66,
-    "ultimoMensaje": 1798314253040
+    "mensajesSemana": 73,
+    "ultimoMensaje": 1798528324467
   },
   "51993017848@s.whatsapp.net": {
     "nombre": "196881955192957",
@@ -11609,56 +12404,22 @@
   },
   "573146913923@s.whatsapp.net": {
     "nombre": "573146913923",
-    "pushName": "₴₮ⱧłVɆ₦",
+    "pushName": "₴₮ⱨłvɇ₦",
     "monedas": 200,
     "banco": 0,
     "ultimoDiario": null,
     "ultimoTrabajo": null,
     "inventario": [],
-    "nivel": 1,
-    "experiencia": 80,
-    "mensajes": 16,
+    "nivel": 2,
+    "experiencia": 85,
+    "mensajes": 37,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
     "genero": null,
     "descripcion": null,
     "advertencias": 0,
-    "mensajesSemana": 0,
-    "haremGrupo": {
-      "120363426185401970@g.us": [],
-      "120363409460222487@g.us": [],
-      "dm": [],
-      "120363427480466369@g.us": [],
-      "120363424838963525@g.us": [],
-      "120363411494621773@g.us": [],
-      "120363409356516307@g.us": [],
-      "120363408018424745@g.us": [],
-      "120363320570476523@g.us": [],
-      "120363381108503982@g.us": [],
-      "120363428590982043@g.us": [],
-      "120363428264059922@g.us": [],
-      "120363431776129654@g.us": []
-    }
-  },
-  "5213311106434@s.whatsapp.net": {
-    "nombre": "5213311106434",
-    "pushName": "ElJuaniquilador",
-    "monedas": 400,
-    "banco": 0,
-    "ultimoDiario": null,
-    "ultimoTrabajo": null,
-    "inventario": [],
-    "nivel": 5,
-    "experiencia": 205,
-    "mensajes": 241,
-    "pareja": null,
-    "parejaNombre": null,
-    "cumpleanos": null,
-    "genero": null,
-    "descripcion": null,
-    "advertencias": 0,
-    "mensajesSemana": 57,
+    "mensajesSemana": 21,
     "haremGrupo": {
       "120363426185401970@g.us": [],
       "120363409460222487@g.us": [],
@@ -11674,7 +12435,54 @@
       "120363428264059922@g.us": [],
       "120363431776129654@g.us": []
     },
-    "ultimoMensaje": 1798176613113
+    "ultimoMensaje": 1798585149576
+  },
+  "5213311106434@s.whatsapp.net": {
+    "nombre": "5213311106434",
+    "pushName": "ElJuaniquilador",
+    "monedas": 400,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 5,
+    "experiencia": 225,
+    "mensajes": 245,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "mensajesSemana": 61,
+    "haremGrupo": {
+      "120363426185401970@g.us": [],
+      "120363409460222487@g.us": [],
+      "dm": [],
+      "120363427480466369@g.us": [],
+      "120363424838963525@g.us": [],
+      "120363411494621773@g.us": [],
+      "120363409356516307@g.us": [],
+      "120363408018424745@g.us": [],
+      "120363320570476523@g.us": [],
+      "120363381108503982@g.us": [],
+      "120363428590982043@g.us": [],
+      "120363428264059922@g.us": [],
+      "120363431776129654@g.us": []
+    },
+    "ultimoMensaje": 1798607250771,
+    "stats": {
+      "fuerza": 10,
+      "defensa": 10,
+      "suerte": 10,
+      "xp": 0,
+      "nivel": 1
+    },
+    "itemsActivos": {},
+    "contadores": {
+      "combates": 1,
+      "derrotas": 1
+    }
   },
   "51974926627@s.whatsapp.net": {
     "nombre": "51974926627",
@@ -17432,8 +18240,8 @@
     "ultimoTrabajo": null,
     "inventario": [],
     "nivel": 7,
-    "experiencia": 515,
-    "mensajes": 523,
+    "experiencia": 520,
+    "mensajes": 524,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
@@ -17444,22 +18252,14 @@
       "120363409460222487@g.us": [],
       "120363426185401970@g.us": [
         {
-          "nombre": "Rika Shinozaki (Sword Art Online: Alicization)",
-          "serie": "Sword Art Online: Alicization",
-          "genero": "Mujer",
-          "valor": 327,
-          "favorito": false,
-          "id": "rika_shinozaki_sword_art_online_alicization",
-          "tag": "rika_shinozaki_(sword_art_online:_alicization)"
+          "id": "rika_shinozaki_sword_art_online",
+          "nombre": "Rika Shinozaki",
+          "valor": 934
         },
         {
-          "nombre": "Mami Tomoe (Mahou Shoujo Madoka☆Magica)",
-          "serie": "Mahou Shoujo Madoka☆Magica",
-          "genero": "Mujer",
-          "valor": 715,
-          "favorito": false,
-          "id": "mami_tomoe_mahou_shoujo_madoka_magica",
-          "tag": "mami_tomoe"
+          "id": "mami_tomoe_mahou_shoujo_madoka_magica_walpurgis_no_kaiten",
+          "nombre": "Mami Tomoe (Mahou Shoujo Madoka☆Magica: Walpurgis no Kaiten)",
+          "valor": 715
         }
       ],
       "dm": [],
@@ -17474,7 +18274,7 @@
       "120363428264059922@g.us": [],
       "120363431776129654@g.us": []
     },
-    "mensajesSemana": 0,
+    "mensajesSemana": 1,
     "stats": {
       "fuerza": 10,
       "defensa": 10,
@@ -17484,12 +18284,12 @@
     },
     "itemsActivos": {},
     "contadores": {
-      "combates": 20,
-      "derrotas": 20
+      "combates": 51,
+      "derrotas": 51
     },
     "harem": [],
     "cooldowns": {
-      "rw": 1796009290626,
+      "rw": 1798508967021,
       "claim": 1788148411230
     },
     "claimMsg": null,
@@ -17500,7 +18300,7 @@
     "lastRoll": null,
     "lastRollTime": null,
     "lastRollGroupId": null,
-    "ultimoMensaje": 1797820692786
+    "ultimoMensaje": 1798506747599
   },
   "573018864627@s.whatsapp.net": {
     "nombre": "573018864627",
@@ -17779,13 +18579,13 @@
     "nombre": "5493773594301",
     "pushName": "Cαɳƈιʅʅҽɾ 🦇🌸",
     "monedas": 0,
-    "banco": 199403,
-    "ultimoDiario": 1798300771582,
-    "ultimoTrabajo": 1798331004278,
+    "banco": 160942,
+    "ultimoDiario": 1798588941758,
+    "ultimoTrabajo": 1798594576547,
     "inventario": [],
-    "nivel": 6,
-    "experiencia": 495,
-    "mensajes": 399,
+    "nivel": 10,
+    "experiencia": 600,
+    "mensajes": 1020,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
@@ -17805,22 +18605,171 @@
           "tag": "envy_(fma)"
         },
         {
-          "nombre": "Tico (Female)",
-          "serie": "Devil Survivor 2: THE ANIMATION",
-          "genero": "Desconocido",
-          "valor": 103,
-          "favorito": false,
-          "id": "tico_female_devil_survivor_2_the_animation",
-          "tag": "tico_female"
+          "id": "junichi_hashiba_hajimete_no_gal",
+          "nombre": "Junichi Hashiba",
+          "valor": 136
         },
         {
-          "nombre": "Junichi Hashiba (Hajimete no Gal: Hajimete no Bunkasai)",
-          "serie": "Hajimete no Gal: Hajimete no Bunkasai",
+          "nombre": "Vishos",
+          "serie": "Isekai Maou to Shoukan Shoujo no Dorei Majutsu Ω",
           "genero": "Hombre",
-          "valor": 136,
+          "valor": 100,
           "favorito": false,
-          "id": "junichi_hashiba_hajimete_no_gal_hajimete_no_bunkasai",
-          "tag": "junichi_hashiba_(hajimete_no_gal:_hajimete_no_bunkasai)"
+          "id": "vishos_isekai_maou_to_shoukan_shoujo_no_dorei_majutsu",
+          "tag": "vishos"
+        },
+        {
+          "nombre": "Yuusuke Fujisaki (SKET DANCE)",
+          "serie": "SKET DANCE",
+          "genero": "Hombre",
+          "valor": 220,
+          "favorito": false,
+          "id": "yuusuke_fujisaki_sket_dance",
+          "tag": "yuusuke_fujisaki_(sket_dance)"
+        },
+        {
+          "nombre": "Arthur Beresford",
+          "serie": "Higeki no Genkyou to Naru Saikyou Gedou Last Boss Joou wa Tami no Tame ni Tsukushimasu.",
+          "genero": "Hombre",
+          "valor": 114,
+          "favorito": false,
+          "id": "arthur_beresford_higeki_no_genkyou_to_naru_saikyou_gedou_last_boss_joou_wa_tami_no_tame_ni_tsukushimasu",
+          "tag": "arthur_beresford"
+        },
+        {
+          "nombre": "Nobuchika Ginoza",
+          "serie": "PSYCHO-PASS",
+          "genero": "Hombre",
+          "valor": 422,
+          "favorito": false,
+          "id": "nobuchika_ginoza_psycho_pass",
+          "tag": "nobuchika_ginoza"
+        },
+        {
+          "nombre": "Diethard Ried",
+          "serie": "Code Geass: Hangyaku no Lelouch",
+          "genero": "Hombre",
+          "valor": 127,
+          "favorito": false,
+          "id": "diethard_ried_code_geass_hangyaku_no_lelouch",
+          "tag": "diethard_ried"
+        },
+        {
+          "nombre": "Shin (Dorohedoro: Ma no Omake)",
+          "serie": "Dorohedoro: Ma no Omake",
+          "genero": "Hombre",
+          "valor": 1082,
+          "favorito": false,
+          "id": "shin_dorohedoro_ma_no_omake",
+          "tag": "shin_(dorohedoro:_ma_no_omake)"
+        },
+        {
+          "nombre": "Okuyasu Nijimura (Kishibe Rohan wa Ugokanai)",
+          "serie": "Kishibe Rohan wa Ugokanai",
+          "genero": "Desconocido",
+          "valor": 1075,
+          "favorito": false,
+          "id": "okuyasu_nijimura_kishibe_rohan_wa_ugokanai",
+          "tag": "okuyasu_nijimura_(kishibe_rohan_wa_ugokanai)"
+        },
+        {
+          "nombre": "Hajime Kashimo",
+          "serie": "Jujutsu Kaisen",
+          "genero": "Hombre",
+          "valor": 730,
+          "favorito": false,
+          "id": "hajime_kashimo_jujutsu_kaisen",
+          "tag": "kashimo_hajime"
+        },
+        {
+          "nombre": "Murabito",
+          "serie": "Kaifuku Jutsushi no Yarinaoshi",
+          "genero": "Desconocido",
+          "valor": 101,
+          "favorito": false,
+          "id": "murabito_kaifuku_jutsushi_no_yarinaoshi",
+          "tag": "murabito"
+        },
+        {
+          "nombre": "Haruichi Yuzuki",
+          "serie": "Yuzuki-san Chi no Yon Kyoudai.",
+          "genero": "Hombre",
+          "valor": 100,
+          "favorito": false,
+          "id": "haruichi_yuzuki_yuzuki_san_chi_no_yon_kyoudai",
+          "tag": "haruichi_yuzuki"
+        },
+        {
+          "nombre": "Muichiro",
+          "serie": "Demon Slayer",
+          "genero": "Hombre",
+          "valor": 1000,
+          "favorito": false,
+          "id": "tokito_muichiro",
+          "tag": "tokito_muichiro"
+        },
+        {
+          "nombre": "Tengen",
+          "serie": "Demon Slayer",
+          "genero": "Hombre",
+          "valor": 1100,
+          "favorito": false,
+          "id": "uzui_tengen",
+          "tag": "uzui_tengen"
+        },
+        {
+          "nombre": "Naoya Zenin",
+          "serie": "Jujutsu Kaisen",
+          "genero": "Hombre",
+          "valor": 410,
+          "favorito": false,
+          "id": "naoya_zenin_jujutsu_kaisen",
+          "tag": "zenin_naoya"
+        },
+        {
+          "nombre": "Kagami Hiiragi",
+          "serie": "Lucky Star",
+          "genero": "Mujer",
+          "valor": 100,
+          "favorito": false,
+          "id": "kagami_hiiragi",
+          "tag": "hiiragi_kagami"
+        },
+        {
+          "nombre": "Narancia Ghirga",
+          "serie": "JoJo no Kimyou na Bouken: Ougon no Kaze",
+          "genero": "Hombre",
+          "valor": 1216,
+          "favorito": false,
+          "id": "narancia_ghirga_jojo_no_kimyou_na_bouken_ougon_no_kaze",
+          "tag": "narancia_ghirga"
+        },
+        {
+          "nombre": "Shousaku  Katsura",
+          "serie": "Bungou Stray Dogs: Hitori Ayumu",
+          "genero": "Desconocido",
+          "valor": 106,
+          "favorito": false,
+          "id": "shousaku_katsura_bungou_stray_dogs_hitori_ayumu",
+          "tag": "shousaku_katsura"
+        },
+        {
+          "nombre": "Isaac Sheehan",
+          "serie": "Gorilla no Kami kara Kago sareta Reijou wa Ouritsu Kishidan de Kawaigarareru",
+          "genero": "Hombre",
+          "valor": 106,
+          "favorito": false,
+          "id": "isaac_sheehan_gorilla_no_kami_kara_kago_sareta_reijou_wa_ouritsu_kishidan_de_kawaigarareru",
+          "tag": "isaac_sheehan"
+        },
+        {
+          "nombre": "Teruki Hanazawa (Mob Psycho 100 II)",
+          "serie": "Mob Psycho 100 II",
+          "genero": "Hombre",
+          "valor": 896,
+          "favorito": false,
+          "id": "teruki_hanazawa_mob_psycho_100_ii",
+          "tag": "teruki_hanazawa"
         }
       ],
       "dm": [],
@@ -17835,24 +18784,28 @@
       "120363428264059922@g.us": [],
       "120363431776129654@g.us": []
     },
-    "mensajesSemana": 327,
-    "ultimoMensaje": 1798341227906,
+    "mensajesSemana": 948,
+    "ultimoMensaje": 1798618268495,
     "contadores": {
-      "trabajos": 11,
-      "diarios": 4,
-      "semanales": 1,
+      "trabajos": 27,
+      "diarios": 7,
+      "semanales": 2,
       "mensuales": 1,
-      "crimenesOK": 3,
+      "crimenesOK": 12,
       "ganadosTrivia": 1,
-      "combates": 8,
-      "derrotas": 8,
-      "inversiones": 3,
-      "pescados": 8,
-      "cazados": 8,
-      "minados": 7,
-      "entrenamientos": 5,
-      "aventurasOK": 2,
-      "mazmorrasOK": 3
+      "combates": 24,
+      "derrotas": 18,
+      "inversiones": 6,
+      "pescados": 23,
+      "cazados": 24,
+      "minados": 23,
+      "entrenamientos": 10,
+      "aventurasOK": 12,
+      "mazmorrasOK": 10,
+      "victorias": 6,
+      "guerrasJugadas": 1,
+      "misionesOK": 3,
+      "ganadosMath": 3
     },
     "logros": [
       "primer_saldo",
@@ -17870,52 +18823,75 @@
       "pescador",
       "cazador",
       "dueño",
-      "minero"
+      "minero",
+      "aventurero",
+      "conquistador",
+      "charlatan",
+      "inversor_pro",
+      "empleado_mes",
+      "campeon",
+      "racha_diaria"
     ],
-    "dailyStreak": 4,
-    "ultimoSemanal": 1797977639935,
-    "weeklyStreak": 1,
-    "ultimoSemanRac": 1797977639935,
+    "dailyStreak": 7,
+    "ultimoSemanal": 1798588789671,
+    "weeklyStreak": 2,
+    "ultimoSemanRac": 1798588789671,
     "ultimoMensual": 1797977651196,
     "monthlyStreak": 1,
     "ultimoMensRac": 1797977651196,
-    "ultimoCrimen": 1798333156810,
+    "ultimoCrimen": 1798594656886,
     "harem": [],
     "cooldowns": {
-      "rw": 1798331498455,
-      "claim": 1798332398193,
-      "fight": 1798087407303,
+      "rw": 1798594694960,
+      "claim": 1798594817576,
+      "fight": 1798589217874,
       "steal": 1798149878732,
-      "train": 1798333402874
+      "train": 1798589227259
     },
     "claimMsg": null,
     "claimMsgGrupo": {},
     "ventas": [],
     "votosPersonaje": {},
-    "ventasGrupo": {},
+    "ventasGrupo": {
+      "120363426185401970@g.us": [
+        {
+          "personaje": {
+            "nombre": "Crocodile (ONE PIECE FAN LETTER)",
+            "serie": "ONE PIECE FAN LETTER",
+            "genero": "Hombre",
+            "valor": 744,
+            "favorito": false,
+            "id": "crocodile_one_piece_fan_letter",
+            "tag": "crocodile_(one_piece_fan_letter)"
+          },
+          "precio": 37200,
+          "vendedor": "5493773594301@s.whatsapp.net"
+        }
+      ]
+    },
     "lastRoll": null,
     "lastRollTime": null,
     "lastRollGroupId": null,
-    "ultimoSlut": 1798333167239,
-    "racha": 0,
-    "rachaMax": 1,
+    "ultimoSlut": 1798594665298,
+    "racha": 3,
+    "rachaMax": 3,
     "stats": {
-      "fuerza": 12,
-      "defensa": 12,
-      "suerte": 11,
-      "xp": 23,
-      "nivel": 2
+      "fuerza": 16,
+      "defensa": 16,
+      "suerte": 13,
+      "xp": 175,
+      "nivel": 4
     },
     "itemsActivos": {},
     "inversion": {
-      "cantidad": 100000,
-      "fecha": 1798256377888
+      "cantidad": 450000,
+      "fecha": 1798521510493
     },
-    "ultimoFish": 1798333100054,
-    "ultimoCazar": 1798333090379,
-    "ultimoMinar": 1798333074076,
-    "ultimaMazmorra": 1798331100409,
-    "ultimoAdventure": 1798331085565,
+    "ultimoFish": 1798594601809,
+    "ultimoCazar": 1798594593951,
+    "ultimoMinar": 1798594588091,
+    "ultimaMazmorra": 1798594638493,
+    "ultimoAdventure": 1798594621269,
     "ultimoAdoptar": 1798317743139,
     "mascota": {
       "nombre": "Runerigus",
@@ -17935,6 +18911,35 @@
       "hambre": 100,
       "ultimoAlimento": 1798317743139,
       "ultimoJuego": 1798317743139
+    },
+    "clanId": "clan_gojo",
+    "_combateLvlUp": 4,
+    "misiones": {
+      "dia": 20816,
+      "lista": [
+        "fight2",
+        "crime3",
+        "math3"
+      ],
+      "progreso": {},
+      "reclamadas": [
+        "fight2",
+        "crime3",
+        "math3"
+      ],
+      "snapshot": {
+        "trabajos": 22,
+        "robosExitosos": 0,
+        "apuestasGanadas": 0,
+        "ganadosTrivia": 1,
+        "ganadosMath": 0,
+        "victorias": 2,
+        "entrenamientos": 8,
+        "crimenesOK": 8,
+        "diarios": 6,
+        "victoriasBJ": 0,
+        "slotsJugados": 0
+      }
     }
   },
   "2349126054825@s.whatsapp.net": {
@@ -18964,30 +19969,35 @@
     "nombre": "50251120968",
     "pushName": "Alvarez Sierra",
     "monedas": 0,
-    "banco": 223182,
-    "ultimoDiario": 1788062060600,
-    "ultimoTrabajo": 1798319782142,
-    "inventario": [],
-    "nivel": 5,
-    "experiencia": 330,
-    "mensajes": 266,
+    "banco": 231437,
+    "ultimoDiario": 1798509679017,
+    "ultimoTrabajo": 1798518000489,
+    "inventario": {},
+    "nivel": 6,
+    "experiencia": 125,
+    "mensajes": 325,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
     "genero": null,
     "descripcion": null,
     "advertencias": 0,
-    "mensajesSemana": 119,
+    "mensajesSemana": 178,
     "haremGrupo": {
       "120363426185401970@g.us": [
         {
-          "nombre": "Yuzu Koyama (Girls und Panzer Movie)",
-          "serie": "Girls und Panzer Movie",
+          "id": "yuzu_koyama_girls_und_panzer",
+          "nombre": "Yuzu Koyama",
+          "valor": 109
+        },
+        {
+          "nombre": "Yuki Saegusa",
+          "serie": "Dance in the Vampire Bund",
           "genero": "Mujer",
-          "valor": 109,
+          "valor": 104,
           "favorito": false,
-          "id": "yuzu_koyama_girls_und_panzer_movie",
-          "tag": "yuzu_koyama_(girls_und_panzer_movie)"
+          "id": "yuki_saegusa_dance_in_the_vampire_bund",
+          "tag": "yuki_saegusa"
         }
       ],
       "120363409460222487@g.us": [],
@@ -19002,14 +20012,14 @@
       "120363428264059922@g.us": [],
       "120363431776129654@g.us": []
     },
-    "ultimoMensaje": 1798320471106,
+    "ultimoMensaje": 1798600405207,
     "harem": [],
     "cooldowns": {
-      "rw": 1798320309547,
+      "rw": 1798517890208,
       "steal": 1798320464722,
       "fight": 1798304572175,
-      "claim": 1798320347304,
-      "train": 1798320418414
+      "claim": 1798517980459,
+      "train": 1798517963842
     },
     "claimMsg": null,
     "claimMsgGrupo": {},
@@ -19022,13 +20032,15 @@
     "ultimoCrimen": 1788136941574,
     "contadores": {
       "crimenesOK": 2,
-      "diarios": 1,
+      "diarios": 2,
       "semanales": 1,
-      "trabajos": 2,
+      "trabajos": 3,
       "combates": 3,
       "derrotas": 3,
-      "entrenamientos": 1,
-      "robosExitosos": 1
+      "entrenamientos": 2,
+      "robosExitosos": 1,
+      "cazados": 1,
+      "aventurasOK": 1
     },
     "logros": [
       "primer_saldo",
@@ -19054,7 +20066,7 @@
       "fuerza": 10,
       "defensa": 10,
       "suerte": 10,
-      "xp": 29,
+      "xp": 60,
       "nivel": 1
     },
     "itemsActivos": {},
@@ -19077,7 +20089,10 @@
       "hambre": 100,
       "ultimoAlimento": 1798319708502,
       "ultimoJuego": 1798319708502
-    }
+    },
+    "ultimoCazar": 1798512984294,
+    "ultimaMazmorra": 1798513001701,
+    "ultimoAdventure": 1798518032489
   },
   "18318639505502@lid": {
     "nombre": "18318639505502",
@@ -46099,17 +47114,17 @@
     "ultimoDiario": null,
     "ultimoTrabajo": null,
     "inventario": [],
-    "nivel": 11,
-    "experiencia": 950,
-    "mensajes": 1290,
-    "ultimoMensaje": 1798339519808,
+    "nivel": 18,
+    "experiencia": 1660,
+    "mensajes": 3392,
+    "ultimoMensaje": 1798640772938,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
     "genero": null,
     "descripcion": null,
     "advertencias": 0,
-    "mensajesSemana": 1111,
+    "mensajesSemana": 3213,
     "haremGrupo": {
       "120363409356516307@g.us": [],
       "120363426185401970@g.us": [],
@@ -46125,37 +47140,79 @@
     },
     "itemsActivos": {},
     "contadores": {
-      "combates": 2,
-      "derrotas": 2
-    }
+      "combates": 7,
+      "derrotas": 7
+    },
+    "harem": [],
+    "cooldowns": {
+      "rw": 1798559037042
+    },
+    "claimMsg": null,
+    "claimMsgGrupo": {},
+    "ventas": [],
+    "votosPersonaje": {},
+    "ventasGrupo": {},
+    "lastRoll": null,
+    "lastRollTime": null,
+    "lastRollGroupId": null
   },
   "573237078730@s.whatsapp.net": {
     "nombre": "573237078730",
     "pushName": "Rize",
-    "monedas": 10000,
+    "monedas": 0,
     "banco": 0,
-    "ultimoDiario": null,
+    "ultimoDiario": 1798584978083,
     "ultimoTrabajo": null,
     "inventario": [],
-    "nivel": 5,
-    "experiencia": 45,
-    "mensajes": 209,
-    "ultimoMensaje": 1798337479020,
-    "pareja": "573042894652@s.whatsapp.net",
+    "nivel": 7,
+    "experiencia": 385,
+    "mensajes": 497,
+    "ultimoMensaje": 1798604346496,
+    "pareja": null,
     "parejaNombre": ".?",
     "cumpleanos": null,
     "genero": null,
     "descripcion": null,
     "advertencias": 0,
-    "mensajesSemana": 202,
+    "mensajesSemana": 490,
     "haremGrupo": {
       "120363409356516307@g.us": [],
-      "120363426185401970@g.us": [],
+      "120363426185401970@g.us": [
+        {
+          "nombre": "Aoi Hinata",
+          "serie": "Ore wo Suki nano wa Omae dake ka yo",
+          "genero": "Mujer",
+          "valor": 148,
+          "favorito": false,
+          "id": "aoi_hinata_ore_wo_suki_nano_wa_omae_dake_ka_yo",
+          "tag": "aoi_hinata"
+        },
+        {
+          "nombre": "Kasumi Saegusa",
+          "serie": "Mahouka Koukou no Rettousei 3rd Season",
+          "genero": "Mujer",
+          "valor": 105,
+          "favorito": false,
+          "id": "kasumi_saegusa_mahouka_koukou_no_rettousei_3rd_season",
+          "tag": "kasumi_saegusa"
+        },
+        {
+          "nombre": "Oguri Cap",
+          "serie": "Uma Musume: Pretty Derby",
+          "genero": "Mujer",
+          "valor": 1350,
+          "favorito": false,
+          "id": "oguri_cap",
+          "tag": "oguri_cap_(umamusume)"
+        }
+      ],
       "120363424838963525@g.us": []
     },
     "cooldowns": {
       "steal": 1797977921982,
-      "fight": 1798337467804
+      "fight": 1798337467804,
+      "rw": 1798584888629,
+      "claim": 1798584807610
     },
     "logros": [
       "primer_saldo",
@@ -46164,11 +47221,15 @@
       "casado",
       "comunicador",
       "aprendiz",
-      "primer_logro"
+      "primer_logro",
+      "millonario"
     ],
     "contadores": {
       "combates": 1,
-      "derrotas": 1
+      "derrotas": 1,
+      "mensuales": 1,
+      "semanales": 1,
+      "diarios": 1
     },
     "harem": [],
     "claimMsg": null,
@@ -46183,7 +47244,17 @@
       "xp": 0,
       "nivel": 1
     },
-    "itemsActivos": {}
+    "itemsActivos": {},
+    "lastRoll": null,
+    "lastRollTime": null,
+    "lastRollGroupId": null,
+    "ultimoMensual": 1798584968180,
+    "monthlyStreak": 1,
+    "ultimoMensRac": 1798584968180,
+    "ultimoSemanal": 1798584974736,
+    "weeklyStreak": 1,
+    "ultimoSemanRac": 1798584974736,
+    "dailyStreak": 1
   },
   "573016586215@s.whatsapp.net": {
     "nombre": "573016586215",
@@ -46302,16 +47373,16 @@
     "ultimoTrabajo": null,
     "inventario": [],
     "nivel": 2,
-    "experiencia": 150,
-    "mensajes": 50,
-    "ultimoMensaje": 1798339692000,
+    "experiencia": 180,
+    "mensajes": 56,
+    "ultimoMensaje": 1798525108516,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
     "genero": null,
     "descripcion": null,
     "advertencias": 0,
-    "mensajesSemana": 47,
+    "mensajesSemana": 53,
     "haremGrupo": {
       "120363409356516307@g.us": [],
       "120363426185401970@g.us": [],
@@ -46396,15 +47467,15 @@
   "5219611163599@s.whatsapp.net": {
     "nombre": "5219611163599",
     "pushName": "𝔈𝔰𝔱𝔢𝔣𝔞𝔫𝔦𝔞",
-    "monedas": 200,
+    "monedas": 106457,
     "banco": 0,
-    "ultimoDiario": null,
-    "ultimoTrabajo": null,
+    "ultimoDiario": 1798599841479,
+    "ultimoTrabajo": 1798576433046,
     "inventario": [],
-    "nivel": 4,
-    "experiencia": 5,
-    "mensajes": 121,
-    "ultimoMensaje": 1798333788244,
+    "nivel": 7,
+    "experiencia": 175,
+    "mensajes": 455,
+    "ultimoMensaje": 1798599861327,
     "pareja": "5219971043023@s.whatsapp.net",
     "parejaNombre": "Chris",
     "cumpleanos": null,
@@ -46412,22 +47483,337 @@
     "descripcion": null,
     "advertencias": 0,
     "haremGrupo": {
-      "120363426185401970@g.us": [],
+      "120363426185401970@g.us": [
+        {
+          "id": "makoto_tachibana_free",
+          "nombre": "Makoto Tachibana",
+          "valor": 883
+        },
+        {
+          "id": "rak_wraithraiser_kami_no_tou_tower_of_god",
+          "nombre": "Rak Wraithraiser",
+          "valor": 708
+        },
+        {
+          "id": "daichi_sawamura_haikyuu",
+          "nombre": "Daichi Sawamura",
+          "valor": 913
+        },
+        {
+          "id": "bonchien_nicoli_la_tasty_peach_uralis_fumetsu_no_anata_e_season_2",
+          "nombre": "Bonchien Nicoli La Tasty Peach Uralis",
+          "valor": 260
+        },
+        {
+          "nombre": "Eagle",
+          "serie": "Azur Lane",
+          "genero": "Mujer",
+          "valor": 100,
+          "favorito": false,
+          "id": "eagle",
+          "tag": "eagle_(azur_lane)"
+        },
+        {
+          "nombre": "Shinnosuke Kunizaki",
+          "serie": "Sousei no Onmyouji",
+          "genero": "Desconocido",
+          "valor": 101,
+          "favorito": false,
+          "id": "shinnosuke_kunizaki_sousei_no_onmyouji",
+          "tag": "shinnosuke_kunizaki"
+        },
+        {
+          "nombre": "Elsa Schtingheim",
+          "serie": "Spice and Wolf",
+          "genero": "Mujer",
+          "valor": 1100,
+          "favorito": false,
+          "id": "elsa_schtingheim",
+          "tag": "elsa_schtingheim"
+        },
+        {
+          "nombre": "Issei Hyoudou (High School DxD HERO)",
+          "serie": "High School DxD HERO",
+          "genero": "Hombre",
+          "valor": 858,
+          "favorito": false,
+          "id": "issei_hyoudou_high_school_dxd_hero",
+          "tag": "issei_hyoudou_(high_school_dxd_hero)"
+        },
+        {
+          "nombre": "Yoshiyuki Kojima",
+          "serie": "Chobits",
+          "genero": "Hombre",
+          "valor": 101,
+          "favorito": false,
+          "id": "yoshiyuki_kojima_chobits",
+          "tag": "yoshiyuki_kojima"
+        },
+        {
+          "nombre": "Kosshii",
+          "serie": "Golden Time",
+          "genero": "Desconocido",
+          "valor": 101,
+          "favorito": false,
+          "id": "kosshii_golden_time",
+          "tag": "kosshii"
+        },
+        {
+          "nombre": "Ramon",
+          "serie": "Tondemo Skill de Isekai Hourou Meshi",
+          "genero": "Desconocido",
+          "valor": 101,
+          "favorito": false,
+          "id": "ramon_tondemo_skill_de_isekai_hourou_meshi",
+          "tag": "ramon"
+        },
+        {
+          "nombre": "Obaa-san (One Room, Hi Atari Futsuu, Tenshi Tsuki.)",
+          "serie": "One Room, Hi Atari Futsuu, Tenshi Tsuki.",
+          "genero": "Mujer",
+          "valor": 100,
+          "favorito": false,
+          "id": "obaa_san_one_room_hi_atari_futsuu_tenshi_tsuki",
+          "tag": "obaa_san_(one_room_hi_atari_futsuu_tenshi_tsuki)"
+        },
+        {
+          "nombre": "Twelve",
+          "serie": "Zankyou no Terror",
+          "genero": "Hombre",
+          "valor": 719,
+          "favorito": false,
+          "id": "twelve_zankyou_no_terror",
+          "tag": "twelve"
+        },
+        {
+          "nombre": "Namiko Igarashi",
+          "serie": "Hanasaku Iroha",
+          "genero": "Desconocido",
+          "valor": 101,
+          "favorito": false,
+          "id": "namiko_igarashi_hanasaku_iroha",
+          "tag": "namiko_igarashi"
+        },
+        {
+          "nombre": "Tier Harribel",
+          "serie": "BLEACH: Sennen Kessen-hen - Kashin-tan",
+          "genero": "Mujer",
+          "valor": 325,
+          "favorito": false,
+          "id": "tier_harribel_bleach_sennen_kessen_hen_kashin_tan",
+          "tag": "tier_harribel_(bleach:_sennen_kessenhen__kashintan)"
+        },
+        {
+          "nombre": "Maya Yotsuba",
+          "serie": "Mahouka Koukou no Rettousei",
+          "genero": "Mujer",
+          "valor": 114,
+          "favorito": false,
+          "id": "maya_yotsuba_mahouka_koukou_no_rettousei",
+          "tag": "maya_yotsuba"
+        },
+        {
+          "nombre": "Kanon Konomori",
+          "serie": "Watashi ni Tenshi ga Maiorita!",
+          "genero": "Mujer",
+          "valor": 136,
+          "favorito": false,
+          "id": "kanon_konomori_watashi_ni_tenshi_ga_maiorita",
+          "tag": "kanon_konomori"
+        },
+        {
+          "nombre": "Gaku Yashiro",
+          "serie": "Boku dake ga Inai Machi",
+          "genero": "Hombre",
+          "valor": 260,
+          "favorito": false,
+          "id": "gaku_yashiro_boku_dake_ga_inai_machi",
+          "tag": "gaku_yashiro"
+        },
+        {
+          "nombre": "Sancho",
+          "serie": "Adachi to Shimamura",
+          "genero": "Desconocido",
+          "valor": 100,
+          "favorito": false,
+          "id": "sancho_adachi_to_shimamura",
+          "tag": "sancho"
+        },
+        {
+          "nombre": "Blade",
+          "serie": "Honkai: Star Rail",
+          "genero": "Hombre",
+          "valor": 1200,
+          "favorito": false,
+          "id": "blade_star_rail",
+          "tag": "blade_(star_rail)"
+        },
+        {
+          "nombre": "Bernard Sabrage",
+          "serie": "Dog Days",
+          "genero": "Desconocido",
+          "valor": 100,
+          "favorito": false,
+          "id": "bernard_sabrage_dog_days",
+          "tag": "bernard_sabrage"
+        },
+        {
+          "nombre": "Elenora Gabrielli",
+          "serie": "GUNSLINGER GIRL",
+          "genero": "Desconocido",
+          "valor": 100,
+          "favorito": false,
+          "id": "elenora_gabrielli_gunslinger_girl",
+          "tag": "elenora_gabrielli"
+        },
+        {
+          "nombre": "Furude no Haha",
+          "serie": "Higurashi no Naku Koro ni Kai",
+          "genero": "Mujer",
+          "valor": 101,
+          "favorito": false,
+          "id": "furude_no_haha_higurashi_no_naku_koro_ni_kai",
+          "tag": "furude_no_haha"
+        },
+        {
+          "nombre": "Aogaeru",
+          "serie": "Sen to Chihiro no Kamikakushi",
+          "genero": "Desconocido",
+          "valor": 104,
+          "favorito": false,
+          "id": "aogaeru_sen_to_chihiro_no_kamikakushi",
+          "tag": "aogaeru"
+        },
+        {
+          "nombre": "Ouma Tokita (Kengan Ashura Part 2)",
+          "serie": "Kengan Ashura Part 2",
+          "genero": "Hombre",
+          "valor": 442,
+          "favorito": false,
+          "id": "ouma_tokita_kengan_ashura_part_2",
+          "tag": "ouma_tokita_(kengan_ashura_part_2)"
+        }
+      ],
       "120363424838963525@g.us": [],
       "120363409356516307@g.us": []
     },
-    "mensajesSemana": 121,
+    "mensajesSemana": 455,
     "stats": {
-      "fuerza": 10,
-      "defensa": 10,
-      "suerte": 10,
-      "xp": 0,
-      "nivel": 1
+      "fuerza": 12,
+      "defensa": 12,
+      "suerte": 11,
+      "xp": 30,
+      "nivel": 2
     },
     "itemsActivos": {},
     "contadores": {
-      "combates": 1,
-      "derrotas": 1
+      "combates": 16,
+      "derrotas": 15,
+      "robosExitosos": 3,
+      "trabajos": 9,
+      "pescados": 9,
+      "minados": 5,
+      "mazmorrasOK": 10,
+      "cazados": 7,
+      "crimenesOK": 5,
+      "aventurasOK": 5,
+      "victorias": 1,
+      "diarios": 2,
+      "entrenamientos": 1
+    },
+    "logros": [
+      "primer_saldo",
+      "primer_combate",
+      "casado",
+      "comunicador",
+      "primer_logro",
+      "primer_robo",
+      "primer_trabajo",
+      "rico",
+      "primer_crimen",
+      "aprendiz",
+      "conquistador",
+      "pescador",
+      "cazador",
+      "minero",
+      "aventurero",
+      "millonario"
+    ],
+    "cooldowns": {
+      "steal": 1798553534761,
+      "fight": 1798489915981,
+      "claim": 1798639592890,
+      "rw": 1798640545557,
+      "train": 1798495112459
+    },
+    "ultimoFish": 1798576513682,
+    "ultimoMinar": 1798514901818,
+    "ultimaMazmorra": 1798576571998,
+    "ultimoAdventure": 1798576541134,
+    "ultimoCazar": 1798576469976,
+    "ultimoCrimen": 1798576458920,
+    "_combateLvlUp": 2,
+    "harem": [],
+    "claimMsg": null,
+    "claimMsgGrupo": {},
+    "ventas": [],
+    "votosPersonaje": {},
+    "ventasGrupo": {},
+    "lastRoll": null,
+    "lastRollTime": null,
+    "lastRollGroupId": null,
+    "dailyStreak": 2,
+    "ultimoSlut": 1798552868655,
+    "misiones": {
+      "dia": 20815,
+      "lista": [
+        "math3",
+        "rob2",
+        "bj1"
+      ],
+      "progreso": {},
+      "reclamadas": [],
+      "snapshot": {
+        "trabajos": 5,
+        "robosExitosos": 2,
+        "apuestasGanadas": 0,
+        "ganadosTrivia": 0,
+        "ganadosMath": 0,
+        "victorias": 1,
+        "entrenamientos": 0,
+        "crimenesOK": 5,
+        "diarios": 1,
+        "victoriasBJ": 0,
+        "slotsJugados": 0
+      }
+    },
+    "misionesSemanales": {
+      "semana": 2973,
+      "lista": [
+        "sw_train10",
+        "sw_bj5",
+        "sw_work15"
+      ],
+      "reclamadas": [],
+      "snapshot": {
+        "trabajos": 5,
+        "robosExitosos": 2,
+        "apuestasGanadas": 0,
+        "victorias": 1,
+        "crimenesOK": 5,
+        "ganadosTrivia": 0,
+        "diarios": 1,
+        "entrenamientos": 0,
+        "victoriasBJ": 0,
+        "slotsJugados": 0,
+        "coinflipGanados": 0,
+        "repRecibida": 0
+      }
+    },
+    "afk": {
+      "activo": false,
+      "mensaje": "sin razón especificada",
+      "desde": 1798567929385
     }
   },
   "126766681219170@lid": {
@@ -49581,16 +50967,16 @@
     "ultimoTrabajo": null,
     "inventario": [],
     "nivel": 1,
-    "experiencia": 10,
-    "mensajes": 2,
-    "ultimoMensaje": 1798159584568,
+    "experiencia": 30,
+    "mensajes": 6,
+    "ultimoMensaje": 1798600315167,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
     "genero": null,
     "descripcion": null,
     "advertencias": 0,
-    "mensajesSemana": 2,
+    "mensajesSemana": 6,
     "haremGrupo": {
       "120363409356516307@g.us": [],
       "120363426185401970@g.us": [],
@@ -49692,24 +51078,28 @@
   "5353435547@s.whatsapp.net": {
     "nombre": "5353435547",
     "pushName": "Eric 😃👍",
-    "monedas": 200,
+    "monedas": 766,
     "banco": 0,
-    "ultimoDiario": null,
+    "ultimoDiario": 1798591272443,
     "ultimoTrabajo": null,
     "inventario": [],
-    "nivel": 1,
-    "experiencia": 95,
-    "mensajes": 19,
-    "ultimoMensaje": 1798133216955,
+    "nivel": 2,
+    "experiencia": 110,
+    "mensajes": 42,
+    "ultimoMensaje": 1798610983459,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
     "genero": null,
     "descripcion": null,
     "advertencias": 0,
-    "mensajesSemana": 19,
+    "mensajesSemana": 42,
     "haremGrupo": {
       "120363426185401970@g.us": []
+    },
+    "dailyStreak": 1,
+    "contadores": {
+      "diarios": 1
     }
   },
   "56966144670@s.whatsapp.net": {
@@ -49721,16 +51111,16 @@
     "ultimoTrabajo": null,
     "inventario": [],
     "nivel": 1,
-    "experiencia": 10,
-    "mensajes": 2,
-    "ultimoMensaje": 1798139103152,
+    "experiencia": 15,
+    "mensajes": 3,
+    "ultimoMensaje": 1798508839722,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
     "genero": null,
     "descripcion": null,
     "advertencias": 0,
-    "mensajesSemana": 2,
+    "mensajesSemana": 3,
     "haremGrupo": {
       "120363426185401970@g.us": []
     }
@@ -49738,6 +51128,29 @@
   "5492262599843@s.whatsapp.net": {
     "nombre": "5492262599843",
     "pushName": "Josue",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 5,
+    "mensajes": 1,
+    "ultimoMensaje": 1798597509365,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    },
+    "mensajesSemana": 1
+  },
+  "5219617164688@s.whatsapp.net": {
+    "nombre": "5219617164688",
+    "pushName": null,
     "monedas": 200,
     "banco": 0,
     "ultimoDiario": null,
@@ -49757,9 +51170,296 @@
       "120363426185401970@g.us": []
     }
   },
-  "5219617164688@s.whatsapp.net": {
-    "nombre": "5219617164688",
+  "36271669956849@lid": {
+    "nombre": "36271669956849",
     "pushName": null,
+    "monedas": 900,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "contadores": {
+      "guerrasJugadas": 2
+    },
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "50360679664@s.whatsapp.net": {
+    "nombre": "50360679664",
+    "pushName": "chofi",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 15,
+    "mensajes": 3,
+    "ultimoMensaje": 1798525045425,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "mensajesSemana": 3,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    },
+    "stats": {
+      "fuerza": 10,
+      "defensa": 10,
+      "suerte": 10,
+      "xp": 0,
+      "nivel": 1
+    },
+    "itemsActivos": {},
+    "contadores": {
+      "combates": 1,
+      "derrotas": 1
+    }
+  },
+  "5214641311496@s.whatsapp.net": {
+    "nombre": "5214641311496",
+    "pushName": "mane 🤓",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 2,
+    "experiencia": 0,
+    "mensajes": 20,
+    "ultimoMensaje": 1798593927183,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "mensajesSemana": 20,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "573147608903@s.whatsapp.net": {
+    "nombre": "573147608903",
+    "pushName": null,
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "51980806568@s.whatsapp.net": {
+    "nombre": "51980806568",
+    "pushName": null,
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5219221974031@s.whatsapp.net": {
+    "nombre": "5219221974031",
+    "pushName": ".",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 2,
+    "experiencia": 20,
+    "mensajes": 24,
+    "ultimoMensaje": 1798596137371,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "mensajesSemana": 24,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "50661308890@s.whatsapp.net": {
+    "nombre": "50661308890",
+    "pushName": "junior",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5219191346052@s.whatsapp.net": {
+    "nombre": "5219191346052",
+    "pushName": "B",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 15,
+    "mensajes": 3,
+    "ultimoMensaje": 1798596434099,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "mensajesSemana": 3,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5351633718@s.whatsapp.net": {
+    "nombre": "5351633718",
+    "pushName": "Leidy",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 5,
+    "mensajes": 1,
+    "ultimoMensaje": 1798596348979,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "mensajesSemana": 1,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "79323801329799@lid": {
+    "nombre": "79323801329799",
+    "pushName": "~~",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 5,
+    "mensajes": 1,
+    "ultimoMensaje": 1798600490035,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "mensajesSemana": 1,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "584246485627@s.whatsapp.net": {
+    "nombre": "584246485627",
+    "pushName": "D",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 20,
+    "mensajes": 4,
+    "ultimoMensaje": 1798606012334,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "mensajesSemana": 4,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5217753710824@s.whatsapp.net": {
+    "nombre": "5217753710824",
+    "pushName": "Raul Cueva",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 5,
+    "mensajes": 1,
+    "ultimoMensaje": 1798606335832,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "mensajesSemana": 1,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5493812139726@s.whatsapp.net": {
+    "nombre": "5493812139726",
+    "pushName": "Juan Fernández",
     "monedas": 200,
     "banco": 0,
     "ultimoDiario": null,

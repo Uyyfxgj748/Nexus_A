@@ -11,7 +11,8 @@
  * aquí garantiza que ambos casos usen el mismo código, sin duplicar el gate.
  */
 
-const { registrarParticipantes, resolverJid, migrarCuentasLid, getLidMap } = require('./lidResolver');
+const { registrarContacto, registrarParticipantes, resolverJid, getLidMap } = require('./lidResolver');
+const { migrarCuentasLid } = require('./database');
 const { isOwner, isSuperOwner } = require('./owners');
 const { getGrupo } = require('./database');
 const { esAdmin, esMuteadoBot } = require('./admin');
@@ -197,6 +198,27 @@ async function procesarMensajeEntranteInterno(sock, msg) {
             ).trim();
             if (!textoPropio.startsWith('#')) return;
         }
+
+        // PARES_LID: cada mensaje trae el @lid y el número; se guardan y se fusionan
+        let parNuevo = false;
+        for (const [a, b] of [[msg.key.participant, msg.key.participantAlt], [msg.key.remoteJid, msg.key.remoteJidAlt]]) {
+            if (a && b) {
+                const lid = a.endsWith('@lid') ? a : b;
+                if (registrarContacto({ id: lid === a ? b : a, lid })) parNuevo = true;
+            }
+        }
+        // MENCIONES_LID: pedirle a Baileys el número de los etiquetados o citados
+        const ctx = msg.message?.extendedTextMessage?.contextInfo;
+        for (const lid of [...(ctx?.mentionedJid || []), ctx?.participant]) {
+            if (lid && lid.endsWith('@lid') && resolverJid(lid) === lid) {
+                try {
+                    const tel = await sock.signalRepository?.lidMapping?.getPNForLID(lid);
+                    if (tel && registrarContacto({ id: tel, lid })) parNuevo = true;
+                    console.log('[LID] mención', lid, tel || 'sin número');
+                } catch (e) { console.log('[LID] error', e.message); }
+            }
+        }
+        if (parNuevo) migrarCuentasLid(getLidMap());
 
         let groupMetadata = null;
         if (msg.key.remoteJid?.endsWith('@g.us')) {

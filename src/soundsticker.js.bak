@@ -1,0 +1,266 @@
+const fs = require('fs-extra');
+const os = require('os');
+const path = require('path');
+const ffmpeg = require('fluent-ffmpeg');
+const ffmpegPath = require('./plataforma').ffmpegPath();
+const {
+    generateWAMessage,
+    prepareWAMessageMedia,
+    proto,
+    normalizeMessageContent,
+} = require('@whiskeysockets/baileys');
+const { getBuffer, inyectarExif } = require('./sticker');
+
+ffmpeg.setFfmpegPath(ffmpegPath);
+
+const MAX_INPUT_BYTES = 25 * 1024 * 1024;
+const MAX_AUDIO_BYTES = 900 * 1024;
+const MAX_STICKER_BYTES = 950 * 1024;
+const MAX_STATIC_AUDIO_SECONDS = 10;
+const MAX_VIDEO_AUDIO_SECONDS = 40;
+
+const soundStickerAudioByMessage = new WeakMap();
+const originalMessageEncode = proto.Message.encode;
+
+function makeWireWriter() {
+    return originalMessageEncode.call(proto.Message, {});
+}
+
+function encodeSoundStickerMessage(message, audioMessage, writer) {
+    const stickerWriter = proto.Message.StickerMessage.encode(message.stickerMessage);
+    const encodedAudio = proto.Message.AudioMessage.encode(audioMessage).finish();
+    stickerWriter.uint32((24 << 3) | 0).uint32(0).uint32((26 << 3) | 2).bytes(encodedAudio);
+    const stickerBytes = stickerWriter.finish();
+    const nestedMessageWriter = makeWireWriter();
+    nestedMessageWriter.uint32((26 << 3) | 2).bytes(stickerBytes);
+    const wrapperWriter = makeWireWriter();
+    wrapperWriter.uint32((1 << 3) | 2).bytes(nestedMessageWriter.finish());
+    const wrapperBytes = wrapperWriter.finish();
+    const withoutTopLevelSticker = Object.assign({}, message, { stickerMessage: undefined });
+    const output = originalMessageEncode.call(proto.Message, withoutTopLevelSticker, writer);
+    output.uint32((134 << 3) | 2).bytes(wrapperBytes);
+    return output;
+}
+
+proto.Message.encode = function encodeWithSoundSticker(message, writer) {
+    const audioMessage = message && typeof message === 'object' ? soundStickerAudioByMessage.get(message) : null;
+    if (audioMessage && message.stickerMessage) {
+        return encodeSoundStickerMessage(message, audioMessage, writer);
+    }
+    return originalMessageEncode.call(this, message, writer);
+};
+
+function obtenerContenido(message) {
+    return normalizeMessageContent(message) || message || {};
+}
+
+function obtenerContextInfo(message) {
+    return message?.extendedTextMessage?.contextInfo || message?.imageMessage?.contextInfo || message?.videoMessage?.contextInfo || message?.stickerMessage?.contextInfo || message?.documentMessage?.contextInfo || {};
+}
+
+async function videoAWebpAdaptativo(inputBuffer, maxSeconds) {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'sa_vid_'));
+    const inputPath = path.join(dir, 'in.mp4');
+    const outputPath = path.join(dir, 'out.webp');
+    try {
+        await fs.writeFile(inputPath, inputBuffer);
+
+        // Prioridad: FPS alto primero, luego baja calidad y tamaño
+        // q:v en libwebp: más bajo = más calidad, más alto = más comprimido (peor calidad)
+        const perfiles = [
+            { fps: 20, q: 50, size: 512 },
+            { fps: 18, q: 60, size: 512 },
+            { fps: 15, q: 70, size: 512 },
+            { fps: 15, q: 80, size: 384 },
+            { fps: 12, q: 85, size: 384 },
+            { fps: 12, q: 90, size: 320 },
+            { fps: 10, q: 95, size: 256 },
+            { fps: 8,  q: 100, size: 256 },
+        ];
+
+        for (const p of perfiles) {
+            try {
+                const vf = 'fps=' + p.fps + ',scale=' + p.size + ':' + p.size + ':force_original_aspect_ratio=increase,crop=' + p.size + ':' + p.size;
+                await new Promise((resolve, reject) => {
+                    ffmpeg(inputPath)
+                        .outputOptions([
+                            '-vcodec', 'libwebp',
+                            '-vf', vf,
+                            '-loop', '0',
+                            '-t', String(maxSeconds),
+                            '-q:v', String(p.q),
+                            '-compression_level', '6',
+                            '-preset', 'picture',
+                            '-an',
+                            '-vsync', '0',
+                            '-y'
+                        ])
+                        .on('end', resolve)
+                        .on('error', reject)
+                        .save(outputPath);
+                });
+
+                const webp = await fs.readFile(outputPath);
+                if (webp && webp.length > 100 && webp.length <= MAX_STICKER_BYTES) {
+                    console.log('[SA] WebP OK: ' + Math.round(webp.length/1024) + ' KB (fps=' + p.fps + ', q=' + p.q + ', size=' + p.size + ')');
+                    return webp;
+                }
+                console.log('[SA] WebP grande: ' + Math.round((webp?.length||0)/1024) + ' KB, bajando calidad...');
+            } catch (e) {
+                console.log('[SA] Perfil falló: ' + e.message);
+            }
+        }
+
+        // Último recurso: aún intenta mantener algo de fluidez
+        const vfLast = 'fps=8,scale=256:256:force_original_aspect_ratio=increase,crop=256:256';
+        await new Promise((resolve, reject) => {
+            ffmpeg(inputPath)
+                .outputOptions([
+                    '-vcodec', 'libwebp',
+                    '-vf', vfLast,
+                    '-loop', '0',
+                    '-t', String(Math.min(maxSeconds, 25)),
+                    '-q:v', '100',
+                    '-compression_level', '6',
+                    '-an',
+                    '-y'
+                ])
+                .on('end', resolve)
+                .on('error', reject)
+                .save(outputPath);
+        });
+        const last = await fs.readFile(outputPath);
+        if (!last || last.length < 100) throw new Error('No se pudo generar el WebP');
+        console.log('[SA] WebP fallback: ' + Math.round(last.length/1024) + ' KB');
+        return last;
+    } finally {
+        await fs.remove(dir).catch(() => {});
+    }
+}
+
+async function imagenAWebpFfmpeg(inputBuffer) {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'sa_img_'));
+    const inputPath = path.join(dir, 'in.bin');
+    const outputPath = path.join(dir, 'out.webp');
+    try {
+        await fs.writeFile(inputPath, inputBuffer);
+        await new Promise((resolve, reject) => {
+            ffmpeg(inputPath)
+                .outputOptions([
+                    '-vcodec', 'libwebp',
+                    '-vf', 'scale=512:512:force_original_aspect_ratio=decrease',
+                    '-q:v', '60',
+                    '-y'
+                ])
+                .on('end', resolve)
+                .on('error', reject)
+                .save(outputPath);
+        });
+        return await fs.readFile(outputPath);
+    } finally {
+        await fs.remove(dir).catch(() => {});
+    }
+}
+
+async function transcodificarAudioOpus(inputBuffer, maxSeconds, prefix) {
+    if (!inputBuffer || !inputBuffer.length) throw new Error('El audio está vacío.');
+    if (inputBuffer.length > MAX_INPUT_BYTES) throw new Error('El archivo supera el límite de 25 MB.');
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), prefix));
+    const inputPath = path.join(dir, 'input.bin');
+    const outputPath = path.join(dir, 'audio.ogg');
+    try {
+        await fs.writeFile(inputPath, inputBuffer);
+        await new Promise((resolve, reject) => {
+            ffmpeg(inputPath)
+                .outputOptions([
+                    '-map', '0:a:0',
+                    '-vn',
+                    '-t', String(maxSeconds),
+                    '-acodec', 'libopus',
+                    '-application', 'voip',
+                    '-b:a', '32k',
+                    '-ac', '1',
+                    '-ar', '48000',
+                    '-vbr', 'on',
+                    '-f', 'ogg',
+                    '-y'
+                ])
+                .on('end', resolve)
+                .on('error', reject)
+                .save(outputPath);
+        });
+        const output = await fs.readFile(outputPath);
+        if (!output.length) throw new Error('No se pudo extraer audio.');
+        if (output.length > MAX_AUDIO_BYTES) throw new Error('El audio convertido supera el límite admitido por WhatsApp.');
+        return output;
+    } finally {
+        await fs.remove(dir).catch(() => {});
+    }
+}
+
+async function crearAudioSticker(sock, buffer) {
+    const preparado = await prepareWAMessageMedia({ audio: buffer, mimetype: 'audio/ogg; codecs=opus' }, { upload: sock.waUploadToServer });
+    if (!preparado || !preparado.audioMessage) throw new Error('Baileys no preparó el audio.');
+    return preparado.audioMessage;
+}
+
+async function enviarStickerConAudio(sock, jid, stickerBuffer, audioBuffer, pushName) {
+    const stickerFinal = await inyectarExif(stickerBuffer, pushName);
+    const audioMessage = await crearAudioSticker(sock, audioBuffer);
+    const userJid = sock.user && sock.user.id;
+    if (!userJid) throw new Error('No pude obtener la cuenta conectada del bot.');
+    const generado = await generateWAMessage(jid, { sticker: stickerFinal }, { userJid: userJid, upload: sock.waUploadToServer });
+    soundStickerAudioByMessage.set(generado.message, audioMessage);
+    await sock.relayMessage(jid, generado.message, { messageId: generado.key.id });
+    if (sock.ev && sock.ev.emit) {
+        process.nextTick(function() { sock.ev.emit('messages.upsert', { messages: [generado], type: 'append' }); });
+    }
+}
+
+async function cmdStickerAudio(sock, jid, msg, pushName) {
+    try {
+        const current = obtenerContenido(msg.message);
+        const contextInfo = obtenerContextInfo(current);
+        const quoted = obtenerContenido(contextInfo.quotedMessage);
+        const videoSource = current.videoMessage || (quoted && quoted.videoMessage);
+        const imageSource = current.imageMessage || (quoted && quoted.imageMessage);
+        const stickerSource = current.stickerMessage || (quoted && quoted.stickerMessage);
+        const audioSource = current.audioMessage || (quoted && quoted.audioMessage);
+        if (!videoSource && !imageSource && !stickerSource && !audioSource) {
+            await sock.sendMessage(jid, { text: '❌ Responde a un video, imagen o audio con *#sa* o *#stikeraudio*.' });
+            return;
+        }
+        let stickerBuffer;
+        let sourceVideoBuffer = null;
+        if (videoSource) {
+            sourceVideoBuffer = await getBuffer(videoSource, 'video');
+            if (sourceVideoBuffer.length > MAX_INPUT_BYTES) throw new Error('El video supera el límite de 25 MB.');
+            stickerBuffer = await videoAWebpAdaptativo(sourceVideoBuffer, MAX_VIDEO_AUDIO_SECONDS);
+        } else if (stickerSource) {
+            stickerBuffer = await getBuffer(stickerSource, 'sticker');
+        } else if (imageSource) {
+            const imageBuffer = await getBuffer(imageSource, 'image');
+            if (imageBuffer.length > MAX_INPUT_BYTES) throw new Error('La imagen supera el límite de 25 MB.');
+            stickerBuffer = await imagenAWebpFfmpeg(imageBuffer);
+        } else {
+            throw new Error('Necesitas un video o imagen como base del sticker.');
+        }
+        let audioBuffer;
+        if (audioSource) {
+            const rawAudio = await getBuffer(audioSource, 'audio');
+            audioBuffer = await transcodificarAudioOpus(rawAudio, videoSource ? MAX_VIDEO_AUDIO_SECONDS : MAX_STATIC_AUDIO_SECONDS, 'nexus-sound-sticker-audio-');
+        } else if (sourceVideoBuffer) {
+            audioBuffer = await transcodificarAudioOpus(sourceVideoBuffer, MAX_VIDEO_AUDIO_SECONDS, 'nexus-sound-sticker-video-');
+        } else {
+            await sock.sendMessage(jid, { text: '❌ No encontré un audio para añadir. Responde a un video con sonido o a un audio + imagen.' });
+            return;
+        }
+        await enviarStickerConAudio(sock, jid, stickerBuffer, audioBuffer, pushName);
+    } catch (err) {
+        console.error('[SoundSticker] Error:', err.message);
+        const detalle = /no audio|audio stream|matches no streams|does not contain any stream/i.test(err.message) ? 'El video no tiene una pista de audio.' : err.message;
+        await sock.sendMessage(jid, { text: '❌ No pude crear el sticker con sonido. ' + (detalle || 'Intenta con otro archivo.') });
+    }
+}
+
+module.exports = { cmdStickerAudio, enviarStickerConAudio, encodeSoundStickerMessage, transcodificarAudioOpus };

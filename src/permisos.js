@@ -56,7 +56,7 @@ const CMDS_ECONOMIA = new Set([
     'infoclan', 'editarclan', 'guerraclanes', 'listaclanes',
     'bancoclan', 'depositarclan', 'retirarclan',
     'promoverclan', 'demotar', 'disolvclan', 'kickclan',
-    'loot', 'evento', 'eventos', 'catalogo',
+    'loot', 'jefe', 'golpear', 'elegirchar', 'mychar', 'trainchar', 'mejorarchar', 'forzarevento', 'activarevento', 'evento', 'eventos', 'catalogo',
     'mascota', 'adoptar', 'petinfo', 'petfeed', 'petplay',
     'hack', 'rankglobal', 'topglobal',
     'misiones', 'semanal',

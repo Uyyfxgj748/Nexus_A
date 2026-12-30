@@ -179,14 +179,15 @@ async function cmdFight(sock, jid, senderJid, mencionados, pushName) {
     const itemsMsgs = cargaPesadaMsg + loboMsgA + loboMsgD;
 
     const resultado =
-`${H('COMBATE PVP')}
+`「✦」 *Combate PVP*
 
-${FA} ${nA} ataca con *${Math.round(poderA)}* de poder${criticoA}
-${FC} ${nD} defiende con *${Math.round(poderD)}* de poder${criticoD}${itemsMsgs}
+${FA} ${nA} » *${Math.round(poderA)}* poder${criticoA}
+${FC} ${nD} » *${Math.round(poderD)}* poder${criticoD}${itemsMsgs}
 
 ${DIV}
-${OK} *${ganador} gana*
-${FE} +${recompensa.toLocaleString()} ⓃNexCoins ${FS} +${xp} XP
+${OK} *${ganador}* gana
+${FE} +${recompensa.toLocaleString()} ⓃNC
+${FS} +${xp} XP
 ${ERR} ${perdedor} pierde`;
 
     await sock.sendMessage(jid, { text: resultado });

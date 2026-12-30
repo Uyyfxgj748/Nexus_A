@@ -90,5 +90,28 @@
       "objetivoJid": "573007793554@s.whatsapp.net",
       "extra": ""
     }
+  ],
+  "120363424838963525@g.us": [
+    {
+      "ts": 1798596364931,
+      "adminJid": "573042894652@s.whatsapp.net",
+      "accion": "kick",
+      "objetivoJid": "5351633718@s.whatsapp.net",
+      "extra": ""
+    },
+    {
+      "ts": 1798593166282,
+      "adminJid": "573042894652@s.whatsapp.net",
+      "accion": "kick",
+      "objetivoJid": "5218971073966@s.whatsapp.net",
+      "extra": ""
+    },
+    {
+      "ts": 1798571742917,
+      "adminJid": "573042894652@s.whatsapp.net",
+      "accion": "mutebot",
+      "objetivoJid": "5219611163599@s.whatsapp.net",
+      "extra": ""
+    }
   ]
 }

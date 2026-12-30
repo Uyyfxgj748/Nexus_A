@@ -3,7 +3,7 @@ const state = {
     ultimoMensaje:      Date.now(),
     conectado:          false,
     intentosReconexion: 0,
-    eventosActivos:     false,
+    eventosActivos: true,
     healthModules: {
         core:      true,
         database:  true,

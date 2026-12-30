@@ -2734,13 +2734,13 @@ async function cmdImageboard(sock, jid, tipo, args, soloVideo = false) {
             const referer  = `https://${dominio}/`;
 
             // Verificar tamaño antes de descargar
-            const tamanoOk = await checkFileSize(url, 40);
+            const tamanoOk = await checkFileSize(url, 80);
             if (!tamanoOk) throw new Error('archivo_grande');
 
             const mediaRes = await axios.get(url, {
                 responseType: 'arraybuffer',
                 timeout: 40000,
-                maxContentLength: 40 * 1024 * 1024,
+                maxContentLength: 80 * 1024 * 1024,
                 headers: { ...HUMAN_HEADERS, 'Referer': referer }
             });
             const buf = Buffer.from(mediaRes.data);
@@ -2761,7 +2761,7 @@ async function cmdImageboard(sock, jid, tipo, args, soloVideo = false) {
             await sock.sendMessage(jid, {
                 text: `🎬 ${label}\n\n🔗 *Enlace directo:*\n${url}\n\n` +
                     (esPeso
-                        ? `_El archivo pesa más de 40MB — ábrelo en el navegador._`
+                        ? `_El archivo pesa más de 80MB — ábrelo en el navegador._`
                         : `_No se pudo descargar automáticamente — ábrelo en el navegador._`)
             });
         }

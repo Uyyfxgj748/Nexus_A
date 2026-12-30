@@ -74,7 +74,7 @@ const {
     cmdAfk, verificarAfk, notificarAfk,
     cmdAfkList, cmdAfkDel,
     cmdAdoptar, cmdPetInfo, cmdPetFeed, cmdPetPlay, cmdCambiarMascota, cmdAbandonarMascota,
-    cmdHack, cmdRankGlobal, cmdEvento, cmdEventosCatalogo, cmdLoot, obtenerEventoActivo, invalidarCacheEvento
+    cmdHack, cmdRankGlobal, cmdEvento, cmdEventosCatalogo, cmdLoot, obtenerEventoActivo, invalidarCacheEvento, cmdForzarEvento
 } = require('./extras');
 const { verificarYNotificar }                                      = require('./logros');
 const { registrarMensajeGrupal }                                   = require('./ai');
@@ -290,14 +290,57 @@ const pinMap = new Map();
 // ── Descarga directa de un pin por URL ────────────────────────────────────
 // Intenta primero con cheerio (YotsubaBot approach), luego cae al método legacy
 async function _manejarDescargaPin(sock, from, url) {
-    await sock.sendMessage(from, { text: `${INFO} Descargando pin...` });
-
     // Intento 1: cheerio scraping (sin deps de OAuth)
     try {
         const { tipo, url: mediaUrl, titulo } = await _descargarPinCheerio(url);
-        const caption = `◈ *Pinterest*${titulo ? `\n◇ ${titulo}` : ''}`;
+        const caption = `◈ *Pinterest*${titulo ? `\
+// ── Helper: re-codificar video para que WhatsApp lo acepte (Termux) ──────
+const { execFile } = require('child_process');
+const { promisify } = require('util');
+const execFileAsync = promisify(execFile);
+const path = require('path');
+const fs = require('fs-extra');
+const os = require('os');
+
+async function _fixVideoForWhatsApp(buffer) {
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'pinvid-'));
+    const inPath  = path.join(tmpDir, 'in.mp4');
+    const outPath = path.join(tmpDir, 'out.mp4');
+    try {
+        await fs.writeFile(inPath, buffer);
+        try {
+            await execFileAsync('ffmpeg', [
+                '-y', '-i', inPath,
+                '-c', 'copy',
+                '-movflags', '+faststart',
+                outPath
+            ], { timeout: 30000 });
+            const remuxed = await fs.readFile(outPath);
+            if (remuxed.length > 1000) return remuxed;
+        } catch {}
+        await execFileAsync('ffmpeg', [
+            '-y', '-i', inPath,
+            '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '28',
+            '-c:a', 'aac', '-b:a', '96k',
+            '-movflags', '+faststart',
+            '-pix_fmt', 'yuv420p',
+            '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2',
+            outPath
+        ], { timeout: 180000 });
+        const fixed = await fs.readFile(outPath);
+        return fixed.length > 1000 ? fixed : buffer;
+    } catch (e) {
+        console.error('[PIN-VIDEO] ffmpeg falló:', e.message);
+        return buffer;
+    } finally {
+        try { await fs.remove(tmpDir); } catch {}
+    }
+}
+
+n◇ ${titulo}` : ''}`;
         if (tipo === 'video') {
-            const buf = await _descargarImgBuffer(mediaUrl);
+            let buf = await _descargarImgBuffer(mediaUrl);
+            buf = await _fixVideoForWhatsApp(buf);
             await sock.sendMessage(from, { video: buf, caption, mimetype: 'video/mp4' });
         } else {
             try {
@@ -333,7 +376,8 @@ async function _manejarDescargaPin(sock, from, url) {
     const caption = formatearInfoPin(info) || '◈ *Pinterest*';
     try {
         if (tipo === 'video') {
-            await sock.sendMessage(from, { video: buffer, caption, mimetype: 'video/mp4' });
+            const fixed = await _fixVideoForWhatsApp(buffer);
+            await sock.sendMessage(from, { video: fixed, caption, mimetype: 'video/mp4' });
         } else {
             await sock.sendMessage(from, { image: buffer, caption });
         }
@@ -356,11 +400,15 @@ async function _descargarImgBuffer(url) {
 }
 
 function _buildPinCaption(query, item) {
-    let caption = `◈ *Pinterest:* ${query}`;
-    if (item.titulo) caption += `\n◇ *Título »* ${item.titulo}`;
-    if (item.urlPin) caption += `\n${item.urlPin}`;
-    caption += `\n\n_Responde con otro mensaje para ver más_`;
-    return caption;
+    const lineas = [];
+    lineas.push('ֺ ˳ּ𑁍 ׁ🍧 〫\u200b〇ׁ┄ *PIN DE PINTEREST*┄〇ׁ🍧˳ּ𑁍 ׁ ׅ');
+    lineas.push('━ׁ┉ׅ─ׁ┉ׅ─ׁ─ׁ─ׁ┉ׅ─ׁ─ׁ┉ׅ─˳ּ𑁍 ┉ׁ─ׅ─ׁ┉ׅ─ׁ─ׁ┉ׅ─ׁ─ׅ┉ׁ━ִ');
+    lineas.push('');
+    lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Búsqueda: *${query}*`);
+    if (item.titulo) lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Título: *${item.titulo}*`);
+    if (item.descripcion) lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Descripción: *${item.descripcion}*`);
+    if (item.autor) lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Autor: *${item.autor}*`);
+    return lineas.join('\n');
 }
 
 async function _obtenerPoolPins(query) {
@@ -409,9 +457,7 @@ async function _descargarPinCheerio(url) {
 
 // ── Búsqueda de imágenes Pinterest ────────────────────────────────────────
 async function _manejarBusquedaPin(sock, from, query) {
-    await sock.sendMessage(from, { text: `${INFO} Buscando en Pinterest: *${query}*...` });
-
-    const pool = await _obtenerPoolPins(query);
+const pool = await _obtenerPoolPins(query);
 
     if (!pool.length) {
         await sock.sendMessage(from, { text: `${ERR} No encontré pines para: *${query}*` });
@@ -444,8 +490,7 @@ async function _manejarBusquedaPin(sock, from, query) {
 }
 
 async function _manejarBusquedaPines(sock, from, query) {
-    await sock.sendMessage(from, { text: `${INFO} Buscando 10 imágenes en Pinterest: *${query}*...` });
-    const pool = await _obtenerPoolPins(query);
+const pool = await _obtenerPoolPins(query);
     const unicos = [...new Map(pool.map(item => [item.url, item])).values()];
 
     if (!unicos.length) {
@@ -2293,6 +2338,26 @@ async function manejarMensaje(sock, msg, groupMetadata) {
                 await cmdGoodbye(sockR, jid, groupMetadata, senderJid, args); break;
             case 'onlyadmin': case 'onlyadmins':
                 await cmdOnlyadmin(sockR, jid, groupMetadata, senderJid, args); break;
+            case 'forzarevento': case 'activarevento': {
+                if (!isOwner(senderJid) && !isSuperOwner(senderJid) && !(esGrupo && esAdmin(groupMetadata, senderJid))) {
+                    await sockR.sendMessage(jid, { text: 'Solo admins u owners pueden activar eventos.' }); break;
+                }
+                if ([].concat(args || []).join(' ').toLowerCase().trim() === 'jefe') {
+                    await require('./jefe').cmdForzarJefe(sockR, jid, isOwner(senderJid) || isSuperOwner(senderJid));
+                    break;
+                }
+                await cmdForzarEvento(sockR, jid, Array.isArray(args) ? args[0] : String(args || '').split(' ')[0]);
+                break;
+            }
+            case 'elegirchar': case 'mychar': case 'trainchar': case 'mejorarchar': {
+                const { cmdLuchador } = require('./luchador');
+                await cmdLuchador(sockR, jid, senderJid, cmd, args);
+                break;
+            }
+            case 'jefe': case 'golpear': {
+                await require('./jefe').cmdJefe(sockR, jid, senderJid, cmd);
+                break;
+            }
             case 'eventoson': {
                 if (esGrupo && !isOwner(senderJid) && !esAdmin(groupMetadata, senderJid)) {
                     await sockR.sendMessage(jid, { text: `${ERR} Solo los admins o el owner pueden gestionar eventos del grupo.` }); break;

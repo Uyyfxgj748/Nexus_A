@@ -1,5 +1,5 @@
 const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
-const sharp = require('sharp');
+let sharp = null; try { sharp = require('sharp'); } catch { console.log('[Sticker] sharp no disponible, usando ffmpeg'); }
 const axios = require('axios');
 const { Exif } = require('wa-sticker-formatter');
 const { videoAWebpAnimado, MAX_ANIMATED_STICKER_BYTES } = require('./sticker-video');
@@ -88,28 +88,28 @@ async function inyectarExif(webpBuffer, pushName) {
 //  CONVERSIÓN DE IMAGEN A WEBP (cuadrado 512×512 — para #ss)
 // ══════════════════════════════════════════
 async function imagenAWebp(buffer) {
-    const meta = await sharp(buffer).metadata();
-    const w = meta.width || 1;
-    const h = meta.height || 1;
-    const ratio = Math.max(w, h) / Math.min(w, h);
-
-    if (ratio > 2.2) {
-        return await sharp(buffer)
-            .resize(512, 512, {
-                fit: 'contain',
-                background: { r: 0, g: 0, b: 0, alpha: 0 }
-            })
-            .webp({ quality: 85 })
-            .toBuffer();
+    if (sharp) {
+        try {
+            const meta = await sharp(buffer).metadata();
+            const w = meta.width || 1, h = meta.height || 1;
+            const ratio = Math.max(w, h) / Math.min(w, h);
+            if (ratio > 2.2) return await sharp(buffer).resize(512, 512, { fit: 'contain', background: { r:0,g:0,b:0,alpha:0 } }).webp({ quality: 75 }).toBuffer();
+            return await sharp(buffer).resize(512, 512, { fit: 'cover', position: 'centre' }).webp({ quality: 75 }).toBuffer();
+        } catch {}
     }
-
-    return await sharp(buffer)
-        .resize(512, 512, {
-            fit: 'cover',
-            position: 'centre'
-        })
-        .webp({ quality: 85 })
-        .toBuffer();
+    const { execFile } = require('child_process');
+    const { promisify } = require('util');
+    const fs = require('fs'), path = require('path'), os = require('os');
+    const exec = promisify(execFile);
+    const tmpIn = path.join(os.tmpdir(), 'st_' + Date.now());
+    const tmpOut = path.join(os.tmpdir(), 'st_' + Date.now() + '.webp');
+    fs.writeFileSync(tmpIn, buffer);
+    try {
+        await exec('ffmpeg', ['-i', tmpIn, '-vf', 'scale=512:512:force_original_aspect_ratio=increase,crop=512:512', '-c:v', 'libwebp', '-quality', '70', '-y', tmpOut], { timeout: 12000 });
+        const result = fs.readFileSync(tmpOut);
+        fs.unlinkSync(tmpIn); fs.unlinkSync(tmpOut);
+        return result;
+    } catch (e) { try { fs.unlinkSync(tmpIn); } catch {} try { fs.unlinkSync(tmpOut); } catch {} throw e; }
 }
 
 // ══════════════════════════════════════════
@@ -118,13 +118,22 @@ async function imagenAWebp(buffer) {
 //  El lado más largo queda en 512 px.
 // ══════════════════════════════════════════
 async function imagenAWebpFull(buffer) {
-    return await sharp(buffer)
-        .resize(512, 512, {
-            fit: 'inside',
-            withoutEnlargement: false
-        })
-        .webp({ quality: 85 })
-        .toBuffer();
+    if (sharp) {
+        try { return await sharp(buffer).resize(512, 512, { fit: 'inside', withoutEnlargement: false }).webp({ quality: 75 }).toBuffer(); } catch {}
+    }
+    const { execFile } = require('child_process');
+    const { promisify } = require('util');
+    const fs = require('fs'), path = require('path'), os = require('os');
+    const exec = promisify(execFile);
+    const tmpIn = path.join(os.tmpdir(), 'st_' + Date.now());
+    const tmpOut = path.join(os.tmpdir(), 'st_' + Date.now() + '.webp');
+    fs.writeFileSync(tmpIn, buffer);
+    try {
+        await exec('ffmpeg', ['-i', tmpIn, '-vf', 'scale=512:512:force_original_aspect_ratio=decrease', '-c:v', 'libwebp', '-quality', '70', '-y', tmpOut], { timeout: 12000 });
+        const result = fs.readFileSync(tmpOut);
+        fs.unlinkSync(tmpIn); fs.unlinkSync(tmpOut);
+        return result;
+    } catch (e) { try { fs.unlinkSync(tmpIn); } catch {} try { fs.unlinkSync(tmpOut); } catch {} throw e; }
 }
 
 // ══════════════════════════════════════════

@@ -879,35 +879,31 @@ async function fetchPinInfo(pinId) {
 function formatearInfoPin(info, incluirTipo = true) {
     const lineas = [];
 
-    if (info.autor || info.username) {
-        const display =
-            (info.autor && info.username && info.autor !== info.username)
-                ? `${info.autor} (${info.username})`
-                : info.autor || info.username;
-        lineas.push(`❀ *Usuario »* ${display}`);
+    lineas.push('ֺ ˳ּ𑁍 ׁ🍧 〫\u200b〇ׁ┄ *PIN DE PINTEREST*┄〇ׁ🍧˳ּ𑁍 ׁ ׅ');
+    lineas.push('━ׁ┉ׅ─ׁ┉ׅ─ׁ─ׁ─ׁ┉ׅ─ׁ─ׁ┉ׅ─˳ּ𑁍 ┉ׁ─ׅ─ׁ┉ׅ─ׁ─ׁ┉ׅ─ׁ─ׅ┉ׁ━ִ');
+    lineas.push('');
+
+    if (info.titulo?.trim()) {
+        lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Título: *${info.titulo.trim()}*`);
     }
-
-    const titulo = info.titulo?.trim();
-    if (titulo) lineas.push(`❖ *Título »* ${titulo}`);
-
-    const desc = info.descripcion?.trim();
-    if (desc && desc !== titulo) lineas.push(`📝 *Descripción »* ${desc}`);
-
-    if (info.tablero) lineas.push(`□ *Tablero »* ${info.tablero}`);
-
-    if (incluirTipo && info.tipo)
-        lineas.push(`🎞️ *Tipo »* ${info.tipo === 'video' ? '🎬 Vídeo' : '🖼️ Imagen'}`);
-
-    if (info.width && info.height)
-        lineas.push(`📐 *Resolución »* ${info.width}×${info.height}`);
-
+    if (info.descripcion?.trim() && info.descripcion.trim() !== info.titulo?.trim()) {
+        lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Descripción: *${info.descripcion.trim()}*`);
+    }
+    if (info.autor || info.username) {
+        const display = info.autor || info.username;
+        lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Autor: *${display}*`);
+    }
+    if (info.tablero) {
+        lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Tablero: *${info.tablero}*`);
+    }
+    if (incluirTipo && info.tipo) {
+        lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Tipo: *${info.tipo === 'video' ? 'Vídeo' : 'Imagen'}*`);
+    }
     if (info.duracion > 0) {
         const seg = Math.round(info.duracion);
         const dur = seg >= 60 ? `${Math.floor(seg / 60)}m ${seg % 60}s` : `${seg}s`;
-        lineas.push(`⏱️ *Duración »* ${dur}`);
+        lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Duración: *${dur}*`);
     }
-
-    if (info.url) lineas.push(`🔗 *Link »* ${info.url}`);
 
     return lineas.join('\n');
 }

@@ -820,6 +820,15 @@ async function _dispararEvento(sock, obtenerGrupos) {
         const eventoActual = obtenerEventoActivo();
         if (eventoActual) return;
 
+        if (Math.random() < 0.2) {
+            for (const [gid, g] of Object.entries(obtenerGrupos())) {
+                if (g.botActivo === false || g.eventosHabilitados !== true) continue;
+                try { await require('./jefe').iniciarJefe(sock, gid); } catch (e) { console.log('[Jefe]', e.message); }
+                await new Promise(r => setTimeout(r, 3000));
+            }
+            return;
+        }
+
         const evento = EVENTOS_CATALOGO[Math.floor(Math.random() * EVENTOS_CATALOGO.length)];
         const ahora  = Date.now();
         const expira = ahora + evento.duracion * 60 * 1000;
@@ -850,7 +859,7 @@ _Usa *#evento* para ver el estado del evento_`;
             if (g.botActivo === false) continue;
             // Los eventos se envían a todos los grupos salvo que estén explícitamente desactivados.
             // Usa #eventos off en un grupo para desactivarlos allí.
-            if (g.eventosHabilitados === false) continue;
+            if (g.eventosHabilitados !== true) continue;
             try { await sock.sendMessage(gid, { text: texto }); } catch {}
             // Delay aleatorio entre grupos para evitar ráfagas detectables como spam
             await new Promise(r => setTimeout(r, 2000 + Math.floor(Math.random() * 2000)));
@@ -864,17 +873,44 @@ let _schedulerTimeout  = null;
 let _schedulerInterval = null;
 
 function iniciarSchedulerEventos(sock, obtenerGrupos) {
-    if (_schedulerTimeout)  { clearTimeout(_schedulerTimeout);   _schedulerTimeout  = null; }
-    if (_schedulerInterval) { clearInterval(_schedulerInterval); _schedulerInterval = null; }
+    if (_schedulerInterval) clearInterval(_schedulerInterval);
+    const archivo = path.join(__dirname, '../data/evento_tirada.json');
+    // La hora de la próxima tirada se guarda en disco: reconectar no la reinicia
+    _schedulerInterval = setInterval(async () => {
+        let proxima = 0;
+        try { proxima = fs.readJsonSync(archivo).proxima; } catch {}
+        if (!proxima) {
+            fs.writeJsonSync(archivo, { proxima: Date.now() + 20 * 60 * 1000 });
+            return;
+        }
+        if (Date.now() < proxima) return;
+        fs.writeJsonSync(archivo, { proxima: Date.now() + 2 * 60 * 60 * 1000 });
+        const sale = Math.random() < 0.50;
+        const activos = Object.values(obtenerGrupos()).filter(g => g.eventosHabilitados === true && g.botActivo !== false).length;
+        console.log('[Evento] tirada:', sale ? 'sale' : 'no sale', '| grupos activos:', activos, '| interruptor:', botState.eventosActivos, '| hay otro:', Boolean(obtenerEventoActivo()));
+        if (sale) await _dispararEvento(sock, obtenerGrupos);
+    }, 60 * 1000);
+}
 
-    // Primera revisión a los 20 minutos, luego cada 2 horas
-    _schedulerTimeout = setTimeout(async () => {
-        _schedulerTimeout = null;
-        if (Math.random() < 0.50) await _dispararEvento(sock, obtenerGrupos);
-        _schedulerInterval = setInterval(async () => {
-            if (Math.random() < 0.50) await _dispararEvento(sock, obtenerGrupos);
-        }, 2 * 60 * 60 * 1000);
-    }, 20 * 60 * 1000);
+async function cmdForzarEvento(sock, jid, tipo) {
+    if (getGrupo(jid).eventosHabilitados !== true) {
+        return sock.sendMessage(jid, { text: 'Primero activa los eventos con #eventoson' });
+    }
+    if (obtenerEventoActivo()) {
+        return sock.sendMessage(jid, { text: 'Ya hay un evento activo. Míralo con #evento' });
+    }
+    const pedido = (tipo || '').toLowerCase();
+    const evento = pedido
+        ? EVENTOS_CATALOGO.find(e => e.tipo === pedido)
+        : EVENTOS_CATALOGO[Math.floor(Math.random() * EVENTOS_CATALOGO.length)];
+    if (!evento) {
+        return sock.sendMessage(jid, { text: 'No existe ese evento. Opciones: ' + EVENTOS_CATALOGO.map(e => e.tipo).join(', ') });
+    }
+    const ahora = Date.now();
+    fs.writeJsonSync(EVENT_PATH, { ...evento, inicio: ahora, expira: ahora + evento.duracion * 60 * 1000 });
+    invalidarCacheEvento();
+    if (evento.tipo === 'amnistia') aplicarAmnistia();
+    await sock.sendMessage(jid, { text: evento.emoji + ' *¡EVENTO ACTIVADO!*\n\n*' + evento.nombre + '*\n\n' + evento.descripcion + '\n\nDuración: ' + evento.duracion + ' min' });
 }
 
 async function cmdEventosCatalogo(sock, jid, pagina = 1) {
@@ -1060,6 +1096,6 @@ module.exports = {
     cmdAfkList, cmdAfkDel,
     cmdAdoptar, cmdPetInfo, cmdPetFeed, cmdPetPlay, cmdCambiarMascota, cmdAbandonarMascota,
     cmdHack, cmdRankGlobal, cmdEvento, cmdEventosCatalogo, cmdLoot, obtenerEventoActivo, invalidarCacheEvento,
-    iniciarSchedulerEventos,
+    iniciarSchedulerEventos, cmdForzarEvento,
     TIPOS_MASCOTAS, RAREZA
 };
