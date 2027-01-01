@@ -56,7 +56,7 @@ const CACHE_FILE        = path.join(__dirname, '..', 'data', 'pinterest_cache.js
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
-const REGEX_PIN_URL = /^https?:\/\/(?:(?:www|co|m)\.)?(?:pinterest\.(?:com|es|fr|de|co\.uk|com\.au|com\.mx|pt|it|jp|cl|ar|br|ph|nz|at|be|ch|dk|fi|gr|hu|ie|nl|no|pl|pt|ro|se|sg|th|vn)|pin\.it)\//i;
+const REGEX_PIN_URL = /^https?:\/\/(?:(?:www|m|[a-z]{2})\.)?(?:pinterest\.(?:com|es|fr|de|co\.uk|com\.au|com\.mx|pt|it|jp|cl|ar|br|ph|nz|at|be|ch|dk|fi|gr|hu|ie|nl|no|pl|pt|ro|se|sg|th|vn)|pin\.it)\//i;
 
 // ══════════════════════════════════════════════════════════════════════════════
 //  CACHÉ LOCAL (in-memory + disco)
@@ -735,6 +735,11 @@ function _parseRelayData(p, pinId) {
         }
     }
 
+    if (!videoUrl) {
+        const mp4 = JSON.stringify(p).match(/https:[^"]+?pinimg\.com[^"]+?\.mp4/);
+        if (mp4) videoUrl = mp4[0].replace(/\\/g, '');
+    }
+
     const esVideo     = !!(videoUrl || p.isVideo);
     const pinnerFull  = p.pinner?.fullName   || p.pinner?.full_name   || '';
     const pinnerUser  = p.pinner?.username   || '';
@@ -757,6 +762,7 @@ function _parseRelayData(p, pinId) {
         duracion,
         pinId      : String(p.id || pinId),
         createdAt  : p.createdAt || '',
+        likes      : Object.values(p.reactionCounts || p.aggregatedPinData?.reactionCounts || {}).reduce((a, b) => a + Number(b || 0), 0) || p.totalReactionCount || undefined,
     };
 }
 
@@ -790,7 +796,7 @@ async function descargarPin(urlOrig) {
             } catch {}
         }
 
-        if (info?.imgUrl) {
+        if (info?.imgUrl && info.tipo !== 'video') { // PIN_VIDEO
             const res = await axios.get(info.imgUrl, {
                 responseType: 'arraybuffer', timeout: 30000,
                 headers: { 'User-Agent': UA, 'Referer': 'https://www.pinterest.com/' },
@@ -877,35 +883,7 @@ async function fetchPinInfo(pinId) {
 // ══════════════════════════════════════════════════════════════════════════════
 
 function formatearInfoPin(info, incluirTipo = true) {
-    const lineas = [];
-
-    lineas.push('ֺ ˳ּ𑁍 ׁ🍧 〫\u200b〇ׁ┄ *PIN DE PINTEREST*┄〇ׁ🍧˳ּ𑁍 ׁ ׅ');
-    lineas.push('━ׁ┉ׅ─ׁ┉ׅ─ׁ─ׁ─ׁ┉ׅ─ׁ─ׁ┉ׅ─˳ּ𑁍 ┉ׁ─ׅ─ׁ┉ׅ─ׁ─ׁ┉ׅ─ׁ─ׅ┉ׁ━ִ');
-    lineas.push('');
-
-    if (info.titulo?.trim()) {
-        lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Título: *${info.titulo.trim()}*`);
-    }
-    if (info.descripcion?.trim() && info.descripcion.trim() !== info.titulo?.trim()) {
-        lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Descripción: *${info.descripcion.trim()}*`);
-    }
-    if (info.autor || info.username) {
-        const display = info.autor || info.username;
-        lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Autor: *${display}*`);
-    }
-    if (info.tablero) {
-        lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Tablero: *${info.tablero}*`);
-    }
-    if (incluirTipo && info.tipo) {
-        lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Tipo: *${info.tipo === 'video' ? 'Vídeo' : 'Imagen'}*`);
-    }
-    if (info.duracion > 0) {
-        const seg = Math.round(info.duracion);
-        const dur = seg >= 60 ? `${Math.floor(seg / 60)}m ${seg % 60}s` : `${seg}s`;
-        lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Duración: *${dur}*`);
-    }
-
-    return lineas.join('\n');
+    return require('./pin_info').captionPin(incluirTipo ? info : { ...info, tipo: '' });
 }
 
 // ══════════════════════════════════════════════════════════════════════════════
@@ -944,6 +922,10 @@ async function buscarPinsDirecto(query) {
             url   : item.images?.orig?.url || item.images?.['564x']?.url || null,
             titulo: (item.title || '').trim(),
             urlPin: item.id ? `https://www.pinterest.com/pin/${item.id}/` : null,
+            descripcion: (item.description || '').trim(),
+            autor : item.pinner?.full_name || item.pinner?.username || '',
+            likes : Object.values(item.reaction_counts || {}).reduce((a, b) => a + Number(b || 0), 0) || undefined,
+            fecha : item.created_at || '',
         }))
         .filter(item => item.url);
 }

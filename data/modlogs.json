@@ -93,6 +93,13 @@
   ],
   "120363424838963525@g.us": [
     {
+      "ts": 1798810448370,
+      "adminJid": "573042894652@s.whatsapp.net",
+      "accion": "kick",
+      "objetivoJid": "573332902512@s.whatsapp.net",
+      "extra": ""
+    },
+    {
       "ts": 1798596364931,
       "adminJid": "573042894652@s.whatsapp.net",
       "accion": "kick",

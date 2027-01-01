@@ -178,17 +178,16 @@ async function cmdFight(sock, jid, senderJid, mencionados, pushName) {
 
     const itemsMsgs = cargaPesadaMsg + loboMsgA + loboMsgD;
 
-    const resultado =
-`「✦」 *Combate PVP*
-
-${FA} ${nA} » *${Math.round(poderA)}* poder${criticoA}
-${FC} ${nD} » *${Math.round(poderD)}* poder${criticoD}${itemsMsgs}
-
-${DIV}
-${OK} *${ganador}* gana
-${FE} +${recompensa.toLocaleString()} ⓃNC
-${FS} +${xp} XP
-${ERR} ${perdedor} pierde`;
+    const resultado = require('./imagenes_juego').tarjeta('Combate PVP', [
+        `⟡ ${nA}: *${Math.round(poderA)}* poder${criticoA}`,
+        `☾ ${nD}: *${Math.round(poderD)}* poder${criticoD}`,
+        ...itemsMsgs.split('\n').filter(Boolean).map(l => '⊹ ' + l),
+        '─────────',
+        `♡ Gana: *${ganador}*`,
+        `✧ Premio: *+${recompensa.toLocaleString()} ⓃNC*`,
+        `⋆ Experiencia: *+${xp} XP*`,
+        `❦ Pierde: ${perdedor}`,
+    ]);
 
     await sock.sendMessage(jid, { text: resultado });
 }

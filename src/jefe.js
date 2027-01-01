@@ -3,6 +3,7 @@ const path = require('path');
 const fs = require('fs-extra');
 const { getUsuario, guardarUsuario, cargarUsuarios, getGrupo } = require('./database');
 const { activo } = require('./luchador');
+const { tarjeta, imagenJefe, imagenAtaque, enviar } = require('./imagenes_juego');
 
 const RUTA = path.join(__dirname, '../data/jefes.json');
 const DURACION = 2 * 60 * 60 * 1000;
@@ -43,8 +44,8 @@ async function terminar(sock, jid, ganado) {
         guardarUsuario(id, u);
         return `${i + 1}. @${id.split('@')[0]}: ${num(p.dano)} de daño, +${num(premio)}`;
     });
-    const titulo = ganado ? `🏆 *¡${j.nombre} cayó!*` : `💨 *${j.nombre} escapó*`;
-    await sock.sendMessage(jid, { text: `${titulo}\n\n${lineas.join('\n') || 'Nadie lo atacó.'}`, mentions: orden.map(([id]) => id) });
+    const titulo = ganado ? `${j.nombre} cayó` : `${j.nombre} escapó`;
+    await sock.sendMessage(jid, { text: tarjeta(titulo, lineas.length ? lineas : ['Nadie lo atacó.']), mentions: orden.map(([id]) => id) });
 }
 
 async function revisar(sock, jid) {
@@ -61,12 +62,13 @@ async function iniciarJefe(sock, jid) {
     todo[jid] = { ...todo[jid], jefe: { nombre, vida, max: vida, expira: Date.now() + DURACION, jugadores: {} } };
     guardar(todo);
     setTimeout(() => revisar(sock, jid).catch(() => {}), DURACION + 1000);
-    await sock.sendMessage(jid, { text: `👹 *¡APARECIÓ ${nombre.toUpperCase()}!*\n\n❤️ Vida: ${num(vida)}\n⏰ Tienen 2 horas\n\nElige tu luchador con #elegirchar y ataca con #golpear` });
+    const texto = tarjeta(nombre, [`♡ Vida: ${num(vida)}`, '☾ Tiempo: 120 min'], 'Elige tu luchador con #elegirchar y ataca con #golpear');
+    await enviar(sock, jid, texto, await imagenJefe(nombre));
     return true;
 }
 
 async function cmdForzarJefe(sock, jid, esDueno) {
-    const decir = text => sock.sendMessage(jid, { text });
+    const decir = text => sock.sendMessage(jid, { text: `✧ ${text}` });
     if (!jid.endsWith('@g.us')) return decir('El jefe solo aparece en grupos.');
     if (getGrupo(jid).eventosHabilitados !== true) return decir('Primero activa los eventos con #eventoson');
     await revisar(sock, jid);
@@ -81,7 +83,7 @@ async function cmdForzarJefe(sock, jid, esDueno) {
 }
 
 async function cmdJefe(sock, jid, senderJid, comando) {
-    const decir = text => sock.sendMessage(jid, { text });
+    const decir = text => sock.sendMessage(jid, { text: `✧ ${text}` });
     await revisar(sock, jid);
     const todo = leer();
     const j = todo[jid]?.jefe;
@@ -90,8 +92,8 @@ async function cmdJefe(sock, jid, senderJid, comando) {
     if (comando === 'jefe') {
         const orden = Object.entries(j.jugadores).sort((a, b) => b[1].dano - a[1].dano).slice(0, 10);
         const top = orden.map(([id, p], i) => `${i + 1}. @${id.split('@')[0]}: ${num(p.dano)}`).join('\n');
-        const texto = `👹 *${j.nombre}*\n❤️ ${num(j.vida)}/${num(j.max)}\n⏰ ${Math.ceil((j.expira - Date.now()) / 60000)} min\n\n${top || 'Nadie ha atacado.'}`;
-        return sock.sendMessage(jid, { text: texto, mentions: orden.map(([id]) => id) });
+        const texto = tarjeta(j.nombre, [`♡ Vida: ${num(j.vida)}/${num(j.max)}`, `☾ Tiempo: ${Math.ceil((j.expira - Date.now()) / 60000)} min`, ...(top ? top.split('\n') : ['Nadie ha atacado.'])], 'Ataca con #golpear');
+        return enviar(sock, jid, texto, await imagenJefe(j.nombre), { mentions: orden.map(([id]) => id) });
     }
 
     const u = getUsuario(senderJid);
@@ -115,9 +117,12 @@ async function cmdJefe(sock, jid, senderJid, comando) {
     u.luchadores[jid].ultimoGolpe = Date.now();
     guardarUsuario(senderJid, u);
 
-    await decir(`⚔️ *${p.nombre}* hizo ${num(dano)} de daño y recibió ${recibido}.\n` +
-        (cayo ? '💫 Quedó noqueado: espera 30 min.\n' : `❤️ Tu vida: ${yo.vida}/${vidaMax}\n`) +
-        `👹 Jefe: ${num(j.vida)}/${num(j.max)}`);
+    await enviar(sock, jid, tarjeta(p.nombre, [
+        `⟡ Daño: ${num(dano)}`,
+        `☾ Recibido: ${recibido}`,
+        cayo ? '✧ Noqueado: espera 30 min' : `♡ Tu vida: ${yo.vida}/${vidaMax}`,
+        `❦ Jefe: ${num(j.vida)}/${num(j.max)}`,
+    ], null, true), await imagenAtaque(p));
     if (j.vida <= 0) await terminar(sock, jid, true);
 }
 

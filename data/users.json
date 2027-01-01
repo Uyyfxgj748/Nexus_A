@@ -2,32 +2,32 @@
   "573157682235@s.whatsapp.net": {
     "nombre": "573157682235",
     "pushName": "عزّام",
-    "monedas": 1021131,
+    "monedas": 2477909,
     "banco": 0,
-    "ultimoDiario": 1798600220820,
-    "ultimoTrabajo": 1798063797787,
+    "ultimoDiario": 1798735085283,
+    "ultimoTrabajo": 1798735091209,
     "inventario": {
       "granada_aturd": 0,
       "pocion_exp": 0,
       "lobo_guardian": 0
     },
-    "nivel": 28,
-    "experiencia": 1500,
-    "mensajes": 7860,
+    "nivel": 29,
+    "experiencia": 1730,
+    "mensajes": 8448,
     "pareja": "573042894652@s.whatsapp.net",
     "parejaNombre": ".?",
     "cumpleanos": null,
     "genero": "hombre",
     "descripcion": null,
     "advertencias": 0,
-    "mensajesSemana": 1731,
+    "mensajesSemana": 2319,
     "harem": [],
     "cooldowns": {
-      "rw": 1798640679629,
-      "claim": 1798597071081,
+      "rw": 1798824977477,
+      "claim": 1798825006459,
       "steal": 1798247661569,
-      "fight": 1798633181386,
-      "train": 1798633169023
+      "fight": 1798823275697,
+      "train": 1798823265514
     },
     "claimMsg": "_`{nombre}` aceptó estar en la colección de `{usuario}`... probablemente por las coins._",
     "ventas": [],
@@ -2302,6 +2302,412 @@
           "favorito": false,
           "id": "atago_kantai_collection_kancolle",
           "tag": "atago"
+        },
+        {
+          "nombre": "Parvati",
+          "serie": "Shuumatsu no Valkyrie II",
+          "genero": "Mujer",
+          "valor": 105,
+          "favorito": false,
+          "id": "parvati_shuumatsu_no_valkyrie_ii",
+          "tag": "parvati"
+        },
+        {
+          "nombre": "Kanami Kurosaki",
+          "serie": "Kumichou Musume to Sewagakari",
+          "genero": "Mujer",
+          "valor": 127,
+          "favorito": false,
+          "id": "kanami_kurosaki_kumichou_musume_to_sewagakari",
+          "tag": "kanami_kurosaki"
+        },
+        {
+          "nombre": "Sub-Zero",
+          "serie": "Mortal Kombat",
+          "genero": "Hombre",
+          "valor": 12032,
+          "favorito": false,
+          "id": "sub_zero",
+          "tag": "sub-zero"
+        },
+        {
+          "nombre": "Natsuki Moegi",
+          "serie": "Aishiteru Game wo Owarasetai",
+          "genero": "Mujer",
+          "valor": 106,
+          "favorito": false,
+          "id": "natsuki_moegi_aishiteru_game_wo_owarasetai",
+          "tag": "natsuki_moegi"
+        },
+        {
+          "nombre": "Blade (Kaifuku Jutsushi no Yarinaoshi)",
+          "serie": "Kaifuku Jutsushi no Yarinaoshi",
+          "genero": "Desconocido",
+          "valor": 116,
+          "favorito": false,
+          "id": "blade_kaifuku_jutsushi_no_yarinaoshi",
+          "tag": "blade"
+        },
+        {
+          "nombre": "Air Shakur",
+          "serie": "Uma Musume: Pretty Derby - Shin Jidai no Tobira",
+          "genero": "Mujer",
+          "valor": 115,
+          "favorito": false,
+          "id": "air_shakur_uma_musume_pretty_derby_shin_jidai_no_tobira",
+          "tag": "air_shakur"
+        },
+        {
+          "nombre": "Tiona Hiryute (Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka Gaiden: Sword Oratoria)",
+          "serie": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka Gaiden: Sword Oratoria",
+          "genero": "Desconocido",
+          "valor": 211,
+          "favorito": false,
+          "id": "tiona_hiryute_dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka_gaiden_sword_oratoria",
+          "tag": "tiona_hiryute_(dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka_gaiden:_sword_oratoria)"
+        },
+        {
+          "nombre": "Kaede Enjou",
+          "serie": "Kara no Kyoukai: Mujun Rasen",
+          "genero": "Mujer",
+          "valor": 100,
+          "favorito": false,
+          "id": "kaede_enjou_kara_no_kyoukai_mujun_rasen",
+          "tag": "kaede_enjou"
+        },
+        {
+          "nombre": "Natsumi Kyouno",
+          "serie": "Date A Live",
+          "genero": "Mujer",
+          "valor": 8051,
+          "favorito": false,
+          "id": "natsumi_kyouno",
+          "tag": "kyouno_natsumi_date_a_live"
+        },
+        {
+          "nombre": "Himeko Oogami",
+          "serie": "Shinreigari: Ghost Hound",
+          "genero": "Desconocido",
+          "valor": 100,
+          "favorito": false,
+          "id": "himeko_oogami_shinreigari_ghost_hound",
+          "tag": "himeko_oogami"
+        },
+        {
+          "nombre": "Mordred Pendragon (Fate/Apocrypha)",
+          "serie": "Fate/Apocrypha",
+          "genero": "Mujer",
+          "valor": 771,
+          "favorito": false,
+          "id": "mordred_pendragon_fate_apocrypha",
+          "tag": "mordred_pendragon_(fateapocrypha)"
+        },
+        {
+          "nombre": "Utsu-tsu Miya",
+          "serie": "Gatchaman Crowds",
+          "genero": "Mujer",
+          "valor": 137,
+          "favorito": false,
+          "id": "utsu_tsu_miya_gatchaman_crowds",
+          "tag": "utsu_tsu_miya"
+        },
+        {
+          "nombre": "Anya",
+          "serie": "Spy x Family",
+          "genero": "Mujer",
+          "valor": 950,
+          "favorito": false,
+          "id": "anya_forger",
+          "tag": "anya_forger"
+        },
+        {
+          "nombre": "Ryuu  Lion (Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka IV: Shin Shou Yakusai-hen)",
+          "serie": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka IV: Shin Shou Yakusai-hen",
+          "genero": "Mujer",
+          "valor": 1081,
+          "favorito": false,
+          "id": "ryuu_lion_dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka_iv_shin_shou_yakusai_hen",
+          "tag": "ryuu_lion_(dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka_iv:_shin_shou_yakusaihen)"
+        },
+        {
+          "nombre": "Almaria Duffner",
+          "serie": "Shuumatsu Nani Shitemasu ka? Isogashii desu ka? Sukutte Moratte Ii desu ka?",
+          "genero": "Mujer",
+          "valor": 102,
+          "favorito": false,
+          "id": "almaria_duffner_shuumatsu_nani_shitemasu_ka_isogashii_desu_ka_sukutte_moratte_ii_desu_ka",
+          "tag": "almaria_duffner"
+        },
+        {
+          "nombre": "Minori Kushieda (Ookami-san to Shichinin no Nakama-tachi)",
+          "serie": "Ookami-san to Shichinin no Nakama-tachi",
+          "genero": "Mujer",
+          "valor": 815,
+          "favorito": false,
+          "id": "minori_kushieda_ookami_san_to_shichinin_no_nakama_tachi",
+          "tag": "minori_kushieda_(ookamisan_to_shichinin_no_nakamatachi)"
+        },
+        {
+          "nombre": "Kako Natsume",
+          "serie": "Magia Record: Mahou Shoujo Madoka☆Magica Gaiden",
+          "genero": "Mujer",
+          "valor": 103,
+          "favorito": false,
+          "id": "kako_natsume_magia_record_mahou_shoujo_madoka_magica_gaiden",
+          "tag": "kako_natsume"
+        },
+        {
+          "nombre": "Hisui",
+          "serie": "Tsukihime",
+          "genero": "Mujer",
+          "valor": 1300,
+          "favorito": false,
+          "id": "hisui_tsukihime",
+          "tag": "hisui_(tsukihime)"
+        },
+        {
+          "nombre": "Akane Ousaki",
+          "serie": "Akane-banashi",
+          "genero": "Mujer",
+          "valor": 414,
+          "favorito": false,
+          "id": "akane_ousaki_akane_banashi",
+          "tag": "akane_ousaki"
+        },
+        {
+          "nombre": "Hikari Hazakura",
+          "serie": "Nande Koko ni Sensei ga!?",
+          "genero": "Mujer",
+          "valor": 189,
+          "favorito": false,
+          "id": "hikari_hazakura_nande_koko_ni_sensei_ga",
+          "tag": "hikari_hazakura"
+        },
+        {
+          "nombre": "Raynare",
+          "serie": "High School DXD",
+          "genero": "Mujer",
+          "valor": 1081,
+          "favorito": false,
+          "id": "raynare_high_school_dxd",
+          "tag": "raynare"
+        },
+        {
+          "nombre": "Yomi Isayama (Tokyo ESP)",
+          "serie": "Tokyo ESP",
+          "genero": "Mujer",
+          "valor": 889,
+          "favorito": false,
+          "id": "yomi_isayama_tokyo_esp",
+          "tag": "yomi_isayama_(tokyo_esp)"
+        },
+        {
+          "nombre": "Yunyun (Kono Subarashii Sekai ni Shukufuku wo! Kurenai Densetsu)",
+          "serie": "Kono Subarashii Sekai ni Shukufuku wo! Kurenai Densetsu",
+          "genero": "Mujer",
+          "valor": 909,
+          "favorito": false,
+          "id": "yunyun_kono_subarashii_sekai_ni_shukufuku_wo_kurenai_densetsu",
+          "tag": "yunyun_(kono_subarashii_sekai_ni_shukufuku_wo_kurenai_densetsu)"
+        },
+        {
+          "nombre": "Semaria",
+          "serie": "Jishou Akuyaku Reijou na Konyakusha no Kansatsu Kiroku.",
+          "genero": "Mujer",
+          "valor": 100,
+          "favorito": false,
+          "id": "semaria_jishou_akuyaku_reijou_na_konyakusha_no_kansatsu_kiroku",
+          "tag": "semaria"
+        },
+        {
+          "nombre": "Chizuru Tachibana",
+          "serie": "Grisaia no Kajitsu",
+          "genero": "Mujer",
+          "valor": 115,
+          "favorito": false,
+          "id": "chizuru_tachibana_grisaia_no_kajitsu",
+          "tag": "chizuru_tachibana"
+        },
+        {
+          "nombre": "Shirayuki (Akagami no Shirayuki-hime)",
+          "serie": "Akagami no Shirayuki-hime",
+          "genero": "Mujer",
+          "valor": 891,
+          "favorito": false,
+          "id": "shirayuki_akagami_no_shirayuki_hime",
+          "tag": "shirayuki"
+        },
+        {
+          "nombre": "Kazumi Asakura",
+          "serie": "Mahou Sensei Negima!",
+          "genero": "Mujer",
+          "valor": 103,
+          "favorito": false,
+          "id": "kazumi_asakura_mahou_sensei_negima",
+          "tag": "kazumi_asakura"
+        },
+        {
+          "id": "rika_shinozaki_sword_art_online",
+          "nombre": "Rika Shinozaki",
+          "valor": 934
+        },
+        {
+          "id": "mami_tomoe_mahou_shoujo_madoka_magica_walpurgis_no_kaiten",
+          "nombre": "Mami Tomoe (Mahou Shoujo Madoka☆Magica: Walpurgis no Kaiten)",
+          "valor": 715
+        },
+        {
+          "nombre": "Akki",
+          "serie": "Shinsekai yori",
+          "genero": "Mujer",
+          "valor": 108,
+          "favorito": false,
+          "id": "akki_shinsekai_yori",
+          "tag": "akki"
+        },
+        {
+          "nombre": "Manami Uname",
+          "serie": "Kaii to Otome to Kamikakushi",
+          "genero": "Mujer",
+          "valor": 111,
+          "favorito": false,
+          "id": "manami_uname_kaii_to_otome_to_kamikakushi",
+          "tag": "manami_uname"
+        },
+        {
+          "nombre": "Naria",
+          "serie": "Tenkuu no Escaflowne",
+          "genero": "Mujer",
+          "valor": 101,
+          "favorito": false,
+          "id": "naria_tenkuu_no_escaflowne",
+          "tag": "naria"
+        },
+        {
+          "nombre": "Charlotte",
+          "serie": "Black Clover",
+          "genero": "Mujer",
+          "valor": 950,
+          "favorito": false,
+          "id": "charlotte_roselei",
+          "tag": "charlotte_roselei"
+        },
+        {
+          "nombre": "Shion (Tensei Shitara Slime Datta Ken 4th Season)",
+          "serie": "Tensei Shitara Slime Datta Ken 4th Season",
+          "genero": "Mujer",
+          "valor": 948,
+          "favorito": false,
+          "id": "shion_tensei_shitara_slime_datta_ken_4th_season",
+          "tag": "shion_(tensei_shitara_slime_datta_ken_4th_season)"
+        },
+        {
+          "nombre": "Naoka Ueno",
+          "serie": "Koe no Katachi",
+          "genero": "Mujer",
+          "valor": 1443,
+          "favorito": false,
+          "id": "naoka_ueno_koe_no_katachi",
+          "tag": "naoka_ueno"
+        },
+        {
+          "nombre": "Tooru Honda",
+          "serie": "Fruits Basket: 1st Season",
+          "genero": "Mujer",
+          "valor": 3204,
+          "favorito": false,
+          "id": "tooru_honda_fruits_basket_1st_season",
+          "tag": "tooru_honda"
+        },
+        {
+          "nombre": "Akane Tsunemori (PSYCHO-PASS Sinners of the System Case 1: Tsumi to Batsu)",
+          "serie": "PSYCHO-PASS Sinners of the System Case 1: Tsumi to Batsu",
+          "genero": "Mujer",
+          "valor": 1119,
+          "favorito": false,
+          "id": "akane_tsunemori_psycho_pass_sinners_of_the_system_case_1_tsumi_to_batsu",
+          "tag": "akane_tsunemori_(psychopass_sinners_of_the_system_case_1:_tsumi_to_batsu)"
+        },
+        {
+          "nombre": "Alwida",
+          "serie": "Shichisei no Subaru",
+          "genero": "Mujer",
+          "valor": 101,
+          "favorito": false,
+          "id": "alwida_shichisei_no_subaru",
+          "tag": "alwida"
+        },
+        {
+          "nombre": "Erika Shibasaki",
+          "serie": "Tsurezure Children",
+          "genero": "Mujer",
+          "valor": 108,
+          "favorito": false,
+          "id": "erika_shibasaki_tsurezure_children",
+          "tag": "erika_shibasaki"
+        },
+        {
+          "nombre": "Carol (Buddy Daddies)",
+          "serie": "Buddy Daddies",
+          "genero": "Mujer",
+          "valor": 103,
+          "favorito": false,
+          "id": "carol_buddy_daddies",
+          "tag": "carol_(buddy_daddies)"
+        },
+        {
+          "nombre": "Yukari Yukino (Kotonoha no Niwa)",
+          "serie": "Kotonoha no Niwa",
+          "genero": "Mujer",
+          "valor": 251,
+          "favorito": false,
+          "id": "yukari_yukino_kotonoha_no_niwa",
+          "tag": "yukari_yukino_(kotonoha_no_niwa)"
+        },
+        {
+          "nombre": "Dorothy (Princess Principal)",
+          "serie": "Princess Principal",
+          "genero": "Mujer",
+          "valor": 466,
+          "favorito": false,
+          "id": "dorothy_princess_principal",
+          "tag": "dorothy_(princess_principal)"
+        },
+        {
+          "nombre": "Carol (Rekishi ni Nokoru Akujo ni Naruzo)",
+          "serie": "Rekishi ni Nokoru Akujo ni Naruzo",
+          "genero": "Mujer",
+          "valor": 100,
+          "favorito": false,
+          "id": "carol_rekishi_ni_nokoru_akujo_ni_naruzo",
+          "tag": "carol_(rekishi_ni_nokoru_akujo_ni_naruzo)"
+        },
+        {
+          "nombre": "Kohaku",
+          "serie": "Dr. Stone",
+          "genero": "Mujer",
+          "valor": 1000,
+          "favorito": false,
+          "id": "kohaku_dr_stone",
+          "tag": "kohaku_(dr._stone)"
+        },
+        {
+          "nombre": "Itsuka Yukihira",
+          "serie": "Deaimon",
+          "genero": "Mujer",
+          "valor": 128,
+          "favorito": false,
+          "id": "itsuka_yukihira_deaimon",
+          "tag": "itsuka_yukihira"
+        },
+        {
+          "nombre": "Ryou",
+          "serie": "Bocchi the Rock!",
+          "genero": "Mujer",
+          "valor": 950,
+          "favorito": false,
+          "id": "yamada_ryou",
+          "tag": "yamada_ryou"
         }
       ],
       "120363411494621773@g.us": [],
@@ -2677,28 +3083,29 @@
     "lastRollGroupId": null,
     "contadores": {
       "robosExitosos": 7,
-      "combates": 208,
+      "combates": 220,
       "derrotas": 118,
-      "victorias": 90,
-      "crimenesOK": 4,
-      "trabajos": 7,
-      "diarios": 5,
+      "victorias": 102,
+      "crimenesOK": 5,
+      "trabajos": 9,
+      "diarios": 6,
       "misionesOK": 1,
       "victoriasBJ": 18,
-      "inversiones": 4,
+      "inversiones": 6,
       "ganadosAhorcado": 3,
-      "pescados": 3,
+      "pescados": 4,
       "ganadosTrivia": 10,
       "clanFundado": true,
       "prestamosOK": 4,
-      "entrenamientos": 50,
-      "slotsJugados": 21,
+      "entrenamientos": 57,
+      "slotsJugados": 22,
       "guerrasJugadas": 3,
       "apuestasGanadas": 1,
       "ruletasGanadas": 1,
       "mazmorrasOK": 1,
       "aventurasOK": 1,
-      "prestamosImpagos": 2
+      "prestamosImpagos": 2,
+      "minados": 1
     },
     "logros": [
       "primer_saldo",
@@ -2726,13 +3133,15 @@
       "leyenda",
       "apostador",
       "sabio",
-      "gladiador"
+      "gladiador",
+      "inversor_pro",
+      "dios_guerra"
     ],
     "stats": {
       "fuerza": 34,
       "defensa": 34,
       "suerte": 22,
-      "xp": 8,
+      "xp": 1156,
       "nivel": 22
     },
     "itemsActivos": {
@@ -2768,11 +3177,11 @@
         "slotsJugados": 18
       }
     },
-    "ultimoCrimen": 1798063810828,
-    "dailyStreak": 1,
+    "ultimoCrimen": 1798802374773,
+    "dailyStreak": 2,
     "inversion": {
-      "cantidad": 0,
-      "fecha": 0
+      "cantidad": 1,
+      "fecha": 1798778917644
     },
     "reputacion": 17,
     "misionesSemanales": {
@@ -2800,7 +3209,7 @@
     },
     "rachaMax": 3,
     "ultimaMazmorra": 1783646280566,
-    "ultimoFish": 1781471560811,
+    "ultimoFish": 1798679296795,
     "prestamo": {
       "cantidad": 0,
       "deuda": 0,
@@ -2838,7 +3247,7 @@
     "claimMsgGrupo": {},
     "ultimoSlut": 1783646274137,
     "ultimoAdventure": 1783646312982,
-    "ultimoMensaje": 1798637760289,
+    "ultimoMensaje": 1798824500146,
     "luchadores": {
       "120363426185401970@g.us": {
         "activo": "roxy_migurdia",
@@ -2849,16 +3258,18 @@
             "defensa": 1,
             "vida": 0,
             "progreso": {
-              "ataque": 1
-            }
+              "ataque": 3
+            },
+            "serie": "Mushoku Tensei"
           }
         },
-        "ultimoEntreno": 1798636957165,
+        "ultimoEntreno": 1798678114747,
         "dia": "2026-12-30",
         "pagadas": 3,
-        "ultimoGolpe": 1798637762056
+        "ultimoGolpe": 1798656388494
       }
-    }
+    },
+    "ultimoMinar": 1798752840422
   },
   "573237069673@s.whatsapp.net": {
     "nombre": "573237069673",
@@ -2962,14 +3373,14 @@
     "claimMsgGrupo": {}
   },
   "573042894652@s.whatsapp.net": {
-    "monedas": 5824793,
+    "monedas": 3667406,
     "harem": [],
     "cooldowns": {
-      "rw": 1798640685620,
+      "rw": 1798824726783,
       "steal": 1798580129014,
-      "train": 1798605246001,
-      "fight": 1798605242000,
-      "claim": 1798639606369
+      "train": 1798823269976,
+      "fight": 1798823938550,
+      "claim": 1798823429285
     },
     "claimMsg": "{nombre} acepto ir con {usuario}",
     "ventas": [],
@@ -6080,6 +6491,474 @@
           "favorito": false,
           "id": "nephrites_lomka",
           "tag": "nephrites_lomka"
+        },
+        {
+          "nombre": "Lady Annalie",
+          "serie": "My Dystopian Robot Girlfriend",
+          "genero": "Mujer",
+          "valor": 950,
+          "favorito": false,
+          "id": "mdrg_annalie",
+          "tag": "annalie_(my_dystopian_robot_girlfriend)"
+        },
+        {
+          "nombre": "Shuko",
+          "serie": "So Ra No Wo To",
+          "genero": "Mujer",
+          "valor": 102,
+          "favorito": false,
+          "id": "shuko_so_ra_no_wo_to",
+          "tag": "shuko"
+        },
+        {
+          "nombre": "Sara (Mushoku Tensei II: Isekai Ittara Honki Dasu)",
+          "serie": "Mushoku Tensei II: Isekai Ittara Honki Dasu",
+          "genero": "Mujer",
+          "valor": 958,
+          "favorito": false,
+          "id": "sara_mushoku_tensei_ii_isekai_ittara_honki_dasu",
+          "tag": "sara_(mushoku_tensei_ii:_isekai_ittara_honki_dasu)"
+        },
+        {
+          "nombre": "Kuroha Shiratori",
+          "serie": "Higashi no Eden",
+          "genero": "Mujer",
+          "valor": 112,
+          "favorito": false,
+          "id": "kuroha_shiratori_higashi_no_eden",
+          "tag": "kuroha_shiratori"
+        },
+        {
+          "nombre": "Kanami Mashita",
+          "serie": "Persona 4 the Animation",
+          "genero": "Desconocido",
+          "valor": 104,
+          "favorito": false,
+          "id": "kanami_mashita_persona_4_the_animation",
+          "tag": "kanami_mashita"
+        },
+        {
+          "nombre": "Niva Lada",
+          "serie": "Hitsugi no Chaika: AVENGING BATTLE",
+          "genero": "Desconocido",
+          "valor": 102,
+          "favorito": false,
+          "id": "niva_lada_hitsugi_no_chaika_avenging_battle",
+          "tag": "niva_lada"
+        },
+        {
+          "nombre": "Tsugumi Aoba",
+          "serie": "Kannagi",
+          "genero": "Mujer",
+          "valor": 110,
+          "favorito": false,
+          "id": "tsugumi_aoba_kannagi",
+          "tag": "tsugumi_aoba"
+        },
+        {
+          "nombre": "Umi",
+          "serie": "Love Live",
+          "genero": "Mujer",
+          "valor": 950,
+          "favorito": false,
+          "id": "sonoda_umi",
+          "tag": "sonoda_umi"
+        },
+        {
+          "nombre": "Aoi Hinata",
+          "serie": "Ore wo Suki nano wa Omae dake ka yo",
+          "genero": "Mujer",
+          "valor": 148,
+          "favorito": false,
+          "id": "aoi_hinata_ore_wo_suki_nano_wa_omae_dake_ka_yo",
+          "tag": "aoi_hinata"
+        },
+        {
+          "nombre": "Kasumi Saegusa",
+          "serie": "Mahouka Koukou no Rettousei 3rd Season",
+          "genero": "Mujer",
+          "valor": 105,
+          "favorito": false,
+          "id": "kasumi_saegusa_mahouka_koukou_no_rettousei_3rd_season",
+          "tag": "kasumi_saegusa"
+        },
+        {
+          "nombre": "Oguri Cap",
+          "serie": "Uma Musume: Pretty Derby",
+          "genero": "Mujer",
+          "valor": 1350,
+          "favorito": false,
+          "id": "oguri_cap",
+          "tag": "oguri_cap_(umamusume)"
+        },
+        {
+          "nombre": "Camie",
+          "serie": "My Hero Academia",
+          "genero": "Mujer",
+          "valor": 700,
+          "favorito": false,
+          "id": "utsushimi_camie",
+          "tag": "utsushimi_camie"
+        },
+        {
+          "nombre": "Chihiro Ogino",
+          "serie": "Sen to Chihiro no Kamikakushi",
+          "genero": "Mujer",
+          "valor": 774,
+          "favorito": false,
+          "id": "chihiro_ogino_sen_to_chihiro_no_kamikakushi",
+          "tag": "chihiro_ogino"
+        },
+        {
+          "nombre": "Joshi Seito (Dark Gathering)",
+          "serie": "Dark Gathering",
+          "genero": "Mujer",
+          "valor": 100,
+          "favorito": false,
+          "id": "joshi_seito_dark_gathering",
+          "tag": "joshi_seito_(dark_gathering)"
+        },
+        {
+          "nombre": "Ami Kawashima",
+          "serie": "Toradora!",
+          "genero": "Mujer",
+          "valor": 879,
+          "favorito": false,
+          "id": "ami_kawashima_toradora",
+          "tag": "ami_kawashima"
+        },
+        {
+          "nombre": "I-No",
+          "serie": "Onii-chan wa Oshimai!",
+          "genero": "Mujer",
+          "valor": 110,
+          "favorito": false,
+          "id": "i_no_onii_chan_wa_oshimai",
+          "tag": "i_no"
+        },
+        {
+          "nombre": "Seras Victoria",
+          "serie": "HELLSING OVA",
+          "genero": "Mujer",
+          "valor": 762,
+          "favorito": false,
+          "id": "seras_victoria_hellsing_ova",
+          "tag": "seras_victoria"
+        },
+        {
+          "nombre": "Ariel Asura",
+          "serie": "Mushoku Tensei: Isekai Ittara Honki Dasu Part 2",
+          "genero": "Mujer",
+          "valor": 160,
+          "favorito": false,
+          "id": "ariel_asura_mushoku_tensei_isekai_ittara_honki_dasu_part_2",
+          "tag": "ariel_asura"
+        },
+        {
+          "nombre": "Majolica le Fay",
+          "serie": "Ookami-san to Shichinin no Nakama-tachi",
+          "genero": "Mujer",
+          "valor": 104,
+          "favorito": false,
+          "id": "majolica_le_fay_ookami_san_to_shichinin_no_nakama_tachi",
+          "tag": "majolica_le_fay"
+        },
+        {
+          "nombre": "Hyojin",
+          "serie": "Spy Kyoushitsu",
+          "genero": "Mujer",
+          "valor": 144,
+          "favorito": false,
+          "id": "hyojin_spy_kyoushitsu",
+          "tag": "hyojin"
+        },
+        {
+          "nombre": "Jahy (Saikin Yatotta Maid ga Ayashii)",
+          "serie": "Saikin Yatotta Maid ga Ayashii",
+          "genero": "Mujer",
+          "valor": 533,
+          "favorito": false,
+          "id": "jahy_saikin_yatotta_maid_ga_ayashii",
+          "tag": "jahy_(saikin_yatotta_maid_ga_ayashii)"
+        },
+        {
+          "nombre": "Gertrud Barkhorn",
+          "serie": "Strike Witches",
+          "genero": "Mujer",
+          "valor": 127,
+          "favorito": false,
+          "id": "gertrud_barkhorn_strike_witches",
+          "tag": "gertrud_barkhorn"
+        },
+        {
+          "nombre": "Hyoizaburoo (Kono Subarashii Sekai ni Shukufuku wo! Kurenai Densetsu)",
+          "serie": "Kono Subarashii Sekai ni Shukufuku wo! Kurenai Densetsu",
+          "genero": "Hombre",
+          "valor": 105,
+          "favorito": false,
+          "id": "hyoizaburoo_kono_subarashii_sekai_ni_shukufuku_wo_kurenai_densetsu",
+          "tag": "hyoizaburoo_(kono_subarashii_sekai_ni_shukufuku_wo_kurenai_densetsu)"
+        },
+        {
+          "nombre": "Momoka Kirishima",
+          "serie": "Vivy: Fluorite Eye’s Song",
+          "genero": "Mujer",
+          "valor": 107,
+          "favorito": false,
+          "id": "momoka_kirishima_vivy_fluorite_eye_s_song",
+          "tag": "momoka_kirishima"
+        },
+        {
+          "nombre": "Alisa Kujou",
+          "serie": "Tokidoki Bosotto Rossiya-go de Dereru Tonari no Alya-san",
+          "genero": "Mujer",
+          "valor": 1259,
+          "favorito": false,
+          "id": "alisa_kujou_tokidoki_bosotto_rossiya_go_de_dereru_tonari_no_alya_san",
+          "tag": "alisa_kujou"
+        },
+        {
+          "nombre": "Honoka Maki",
+          "serie": "Kiznaiver",
+          "genero": "Mujer",
+          "valor": 178,
+          "favorito": false,
+          "id": "honoka_maki_kiznaiver",
+          "tag": "honoka_maki"
+        },
+        {
+          "nombre": "Senna",
+          "serie": "Isekai Nonbiri Nouka",
+          "genero": "Mujer",
+          "valor": 143,
+          "favorito": false,
+          "id": "senna_isekai_nonbiri_nouka",
+          "tag": "senna"
+        },
+        {
+          "nombre": "Tanaka",
+          "serie": "Kuroshitsuji",
+          "genero": "Desconocido",
+          "valor": 185,
+          "favorito": false,
+          "id": "tanaka_kuroshitsuji",
+          "tag": "tanaka"
+        },
+        {
+          "nombre": "Kitasan Black",
+          "serie": "Uma Musume: Pretty Derby",
+          "genero": "Mujer",
+          "valor": 1700,
+          "favorito": false,
+          "id": "kitasan_black",
+          "tag": "kitasan_black_(umamusume)"
+        },
+        {
+          "nombre": "Kei Narutani",
+          "serie": "Girly Air Force",
+          "genero": "Desconocido",
+          "valor": 103,
+          "favorito": false,
+          "id": "kei_narutani_girly_air_force",
+          "tag": "kei_narutani"
+        },
+        {
+          "nombre": "Mayano Top Gun",
+          "serie": "Uma Musume: Pretty Derby",
+          "genero": "Mujer",
+          "valor": 1200,
+          "favorito": false,
+          "id": "mayano_top_gun",
+          "tag": "mayano_top_gun_(umamusume)"
+        },
+        {
+          "nombre": "Announcer (Ruri no Houseki)",
+          "serie": "Ruri no Houseki",
+          "genero": "Desconocido",
+          "valor": 100,
+          "favorito": false,
+          "id": "announcer_ruri_no_houseki",
+          "tag": "announcer_(ruri_no_houseki)"
+        },
+        {
+          "nombre": "Koneko Toujou (High School DxD NEW)",
+          "serie": "High School DxD NEW",
+          "genero": "Mujer",
+          "valor": 901,
+          "favorito": false,
+          "id": "koneko_toujou_high_school_dxd_new",
+          "tag": "koneko_toujou"
+        },
+        {
+          "nombre": "Sanae Kouzuki",
+          "serie": "Sakura Quest",
+          "genero": "Mujer",
+          "valor": 112,
+          "favorito": false,
+          "id": "sanae_kouzuki_sakura_quest",
+          "tag": "sanae_kouzuki"
+        },
+        {
+          "nombre": "Ningguang",
+          "serie": "Genshin Impact",
+          "genero": "Mujer",
+          "valor": 900,
+          "favorito": false,
+          "id": "ningguang_genshin_impact",
+          "tag": "ningguang_(genshin_impact)"
+        },
+        {
+          "nombre": "Rin Shima (Heya Camp△)",
+          "serie": "Heya Camp△",
+          "genero": "Mujer",
+          "valor": 1759,
+          "favorito": false,
+          "id": "rin_shima_heya_camp",
+          "tag": "rin_shima_(heya_camp)"
+        },
+        {
+          "nombre": "Sonoka Kaneko (Masamune-kun no Revenge R)",
+          "serie": "Masamune-kun no Revenge R",
+          "genero": "Mujer",
+          "valor": 111,
+          "favorito": false,
+          "id": "sonoka_kaneko_masamune_kun_no_revenge_r",
+          "tag": "sonoka_kaneko_(masamunekun_no_revenge_r)"
+        },
+        {
+          "nombre": "Shiori Shiomiya",
+          "serie": "Kami nomi zo Shiru Sekai",
+          "genero": "Mujer",
+          "valor": 194,
+          "favorito": false,
+          "id": "shiori_shiomiya_kami_nomi_zo_shiru_sekai",
+          "tag": "shiori_shiomiya"
+        },
+        {
+          "nombre": "Ryuu  Lion (Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka II: Mujintou ni Yakusou wo Motomeru no wa Machigatteiru Darou ka)",
+          "serie": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka II: Mujintou ni Yakusou wo Motomeru no wa Machigatteiru Darou ka",
+          "genero": "Mujer",
+          "valor": 1081,
+          "favorito": false,
+          "id": "ryuu_lion_dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka_ii_mujintou_ni_yakusou_wo_motomeru_no_wa_machigatteiru_darou_ka",
+          "tag": "ryuu_lion_(dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka_ii:_mujintou_ni_yakusou_wo_motomeru_no_wa_machigatteiru_darou_ka)"
+        },
+        {
+          "nombre": "Nora (Undead Girl Murder Farce)",
+          "serie": "Undead Girl Murder Farce",
+          "genero": "Mujer",
+          "valor": 104,
+          "favorito": false,
+          "id": "nora_undead_girl_murder_farce",
+          "tag": "nora_(undead_girl_murder_farce)"
+        },
+        {
+          "nombre": "Kabae",
+          "serie": "Aggressive Retsuko",
+          "genero": "Mujer",
+          "valor": 115,
+          "favorito": false,
+          "id": "kabae_aggressive_retsuko",
+          "tag": "kabae"
+        },
+        {
+          "nombre": "Polga",
+          "serie": "Kaiko sareta Ankoku Heishi (30-dai) no Slow na Second Life",
+          "genero": "Desconocido",
+          "valor": 100,
+          "favorito": false,
+          "id": "polga_kaiko_sareta_ankoku_heishi_30_dai_no_slow_na_second_life",
+          "tag": "polga"
+        },
+        {
+          "nombre": "Tsuukounin",
+          "serie": "Watashi no Yuri wa Oshigoto desu!",
+          "genero": "Desconocido",
+          "valor": 100,
+          "favorito": false,
+          "id": "tsuukounin_watashi_no_yuri_wa_oshigoto_desu",
+          "tag": "tsuukounin"
+        },
+        {
+          "nombre": "Dark Elf",
+          "serie": "BIKINI WARRIORS",
+          "genero": "Mujer",
+          "valor": 111,
+          "favorito": false,
+          "id": "dark_elf_bikini_warriors",
+          "tag": "dark_elf"
+        },
+        {
+          "nombre": "Retia",
+          "serie": "Tensei Kizoku no Isekai Boukenroku: Jichou wo Shiranai Kamigami no Shito",
+          "genero": "Mujer",
+          "valor": 104,
+          "favorito": false,
+          "id": "retia_tensei_kizoku_no_isekai_boukenroku_jichou_wo_shiranai_kamigami_no_shito",
+          "tag": "retia"
+        },
+        {
+          "nombre": "Ais",
+          "serie": "DanMachi",
+          "genero": "Mujer",
+          "valor": 1200,
+          "favorito": false,
+          "id": "ais_wallenstein",
+          "tag": "ais_wallenstein"
+        },
+        {
+          "nombre": "Chloe Sicilia",
+          "serie": "Academy Sashimi Sword Master",
+          "genero": "Mujer",
+          "valor": 1097,
+          "favorito": false,
+          "id": "chloe_sicilia",
+          "tag": "sicilia_chloe"
+        },
+        {
+          "nombre": "Mina Ashiro",
+          "serie": "Kaiju No. 8",
+          "genero": "Mujer",
+          "valor": 1100,
+          "favorito": false,
+          "id": "ashiro_mina_kaiju8",
+          "tag": "ashiro_mina"
+        },
+        {
+          "nombre": "Orle",
+          "serie": "Salaryman ga Isekai ni Ittara Shitennou ni Natta Hanashi",
+          "genero": "Mujer",
+          "valor": 111,
+          "favorito": false,
+          "id": "orle_salaryman_ga_isekai_ni_ittara_shitennou_ni_natta_hanashi",
+          "tag": "orle"
+        },
+        {
+          "nombre": "Amate Yuzuriha",
+          "serie": "Kidou Senshi Gundam GQuuuuuuX",
+          "genero": "Mujer",
+          "valor": 163,
+          "favorito": false,
+          "id": "amate_yuzuriha_kidou_senshi_gundam_gquuuuuux",
+          "tag": "amate_yuzuriha"
+        },
+        {
+          "nombre": "Karen Araragi (Nekomonogatari (Kuro))",
+          "serie": "Nekomonogatari (Kuro)",
+          "genero": "Mujer",
+          "valor": 674,
+          "favorito": false,
+          "id": "karen_araragi_nekomonogatari_kuro",
+          "tag": "karen_araragi_(nekomonogatari_(kuro))"
+        },
+        {
+          "nombre": "Navia",
+          "serie": "Genshin Impact",
+          "genero": "Mujer",
+          "valor": 800,
+          "favorito": false,
+          "id": "navia_genshin_impact",
+          "tag": "navia_(genshin_impact)"
         }
       ],
       "120363411494621773@g.us": [],
@@ -6353,18 +7232,18 @@
       "120363426185401970@g.us": []
     },
     "banco": 0,
-    "ultimoTrabajo": 1798599805303,
-    "mensajes": 17816,
+    "ultimoTrabajo": 1798744975424,
+    "mensajes": 18617,
     "pareja": "573157682235@s.whatsapp.net",
     "parejaNombre": "عزّام",
-    "pushName": ".?",
+    "pushName": "Rxzi๑",
     "cumpleanos": "23/08/2008",
     "genero": "hombre",
     "descripcion": "Soy fiel a nexus 🗣️🔥",
     "advertencias": 0,
-    "experiencia": 2272,
+    "experiencia": 6477,
     "nivel": 66,
-    "mensajesSemana": 3271,
+    "mensajesSemana": 4072,
     "logros": [
       "primer_saldo",
       "rico",
@@ -6417,14 +7296,14 @@
       "criminal_pro"
     ],
     "contadores": {
-      "trabajos": 57,
+      "trabajos": 59,
       "apuestasGanadas": 38,
       "coinflipGanados": 19,
-      "entrenamientos": 84,
-      "combates": 267,
-      "derrotas": 32,
-      "diarios": 24,
-      "victorias": 235,
+      "entrenamientos": 87,
+      "combates": 274,
+      "derrotas": 35,
+      "diarios": 26,
+      "victorias": 239,
       "robosExitosos": 33,
       "slotsJugados": 11,
       "ruletasGanadas": 19,
@@ -6433,15 +7312,15 @@
       "ganadosTrivia": 24,
       "minados": 22,
       "aventurasOK": 11,
-      "pescados": 17,
+      "pescados": 19,
       "cazados": 16,
-      "mazmorrasOK": 11,
+      "mazmorrasOK": 12,
       "clanFundado": true,
-      "crimenesOK": 25,
+      "crimenesOK": 26,
       "ganadosMath": 13,
       "victoriasBJ": 3,
-      "guerrasJugadas": 19,
-      "inversiones": 13,
+      "guerrasJugadas": 20,
+      "inversiones": 15,
       "prestamosOK": 2,
       "mensuales": 1,
       "semanales": 1
@@ -6477,11 +7356,11 @@
       }
     },
     "stats": {
-      "fuerza": 48,
-      "defensa": 48,
-      "suerte": 29,
-      "xp": 2040,
-      "nivel": 21
+      "fuerza": 50,
+      "defensa": 50,
+      "suerte": 30,
+      "xp": 334,
+      "nivel": 22
     },
     "itemsActivos": {
       "lobo_guardian": 1798691258285
@@ -6490,45 +7369,41 @@
       "pocion_exp": 0,
       "lobo_guardian": 0
     },
-    "ultimoDiario": 1798599825954,
-    "dailyStreak": 10,
+    "ultimoDiario": 1798790489002,
+    "dailyStreak": 12,
     "_combateLvlUp": 21,
     "misionesSemanales": {
-      "semana": 2973,
+      "semana": 2974,
       "lista": [
-        "sw_work15",
-        "sw_rob8",
-        "sw_fight10"
+        "sw_bj5",
+        "sw_bet15",
+        "sw_train10"
       ],
-      "reclamadas": [
-        "sw_fight10",
-        "sw_rob8",
-        "sw_work15"
-      ],
+      "reclamadas": [],
       "snapshot": {
-        "trabajos": 27,
-        "robosExitosos": 17,
-        "apuestasGanadas": 28,
-        "victorias": 135,
-        "crimenesOK": 11,
-        "ganadosTrivia": 18,
-        "diarios": 18,
-        "entrenamientos": 40,
+        "trabajos": 58,
+        "robosExitosos": 33,
+        "apuestasGanadas": 38,
+        "victorias": 235,
+        "crimenesOK": 25,
+        "ganadosTrivia": 24,
+        "diarios": 25,
+        "entrenamientos": 85,
         "victoriasBJ": 3,
-        "slotsJugados": 7,
-        "coinflipGanados": 9,
+        "slotsJugados": 11,
+        "coinflipGanados": 19,
         "repRecibida": 0
       }
     },
     "racha": 0,
     "rachaMax": 8,
-    "ultimoCrimen": 1798599809783,
+    "ultimoCrimen": 1798709398585,
     "ultimoSlut": 1798491611419,
     "ultimoMinar": 1798491614927,
     "ultimoAdventure": 1798489145881,
-    "ultimoFish": 1798491619104,
+    "ultimoFish": 1798713984161,
     "ultimoCazar": 1798489183355,
-    "ultimaMazmorra": 1798489151009,
+    "ultimaMazmorra": 1798816900244,
     "ultimoAdoptar": 1781046296990,
     "mascota": {
       "nombre": "Charmeleon",
@@ -6575,7 +7450,7 @@
     },
     "inversion": {
       "cantidad": 5000000,
-      "fecha": 1798594837665
+      "fecha": 1798770912903
     },
     "prestamo": {
       "cantidad": 0,
@@ -6584,7 +7459,7 @@
     },
     "favorito": "Rem y Ram",
     "claimMsgGrupo": {},
-    "ultimoMensaje": 1798640772753,
+    "ultimoMensaje": 1798825148032,
     "inventarioTienda": [
       {
         "id": 1,
@@ -6601,8 +7476,25 @@
     "encarcelado": 1798334448230,
     "luchadores": {
       "120363426185401970@g.us": {
-        "activo": null,
-        "personajes": {}
+        "activo": "nakano_miku",
+        "personajes": {
+          "nakano_miku": {
+            "nombre": "Miku Nakano",
+            "ataque": 5,
+            "defensa": 2,
+            "vida": 3,
+            "progreso": {
+              "ataque": 3,
+              "vida": 2,
+              "defensa": 2
+            },
+            "serie": "The Quintessential Quintuplets"
+          }
+        },
+        "dia": "2027-01-01",
+        "pagadas": 3,
+        "ultimoGolpe": 1798816919840,
+        "ultimoEntreno": 1798817612454
       }
     }
   },
@@ -6732,7 +7624,7 @@
   "573242239047@s.whatsapp.net": {
     "nombre": "27784898465966",
     "pushName": "Jeismy",
-    "monedas": 0,
+    "monedas": 350,
     "banco": 0,
     "ultimoDiario": 1781126072509,
     "ultimoTrabajo": null,
@@ -7478,7 +8370,7 @@
       "robosExitosos": 2,
       "diarios": 1,
       "ganadosTrivia": 2,
-      "guerrasJugadas": 17
+      "guerrasJugadas": 18
     },
     "lastRoll": null,
     "lastRollTime": null,
@@ -7611,37 +8503,37 @@
   "5219971043023@s.whatsapp.net": {
     "nombre": "107361817653361",
     "pushName": "Chris",
-    "monedas": 1542792,
-    "banco": 0,
-    "ultimoDiario": 1798507081482,
-    "ultimoTrabajo": 1798514939322,
+    "monedas": 2191717,
+    "banco": 1000000,
+    "ultimoDiario": 1798823668829,
+    "ultimoTrabajo": 1798735272160,
     "inventario": {
       "caja_misteriosa": 0,
       "escudo": 0
     },
     "nivel": 23,
-    "experiencia": 820,
-    "mensajes": 5224,
+    "experiencia": 1935,
+    "mensajes": 5415,
     "pareja": "5219611163599@s.whatsapp.net",
     "parejaNombre": "𝕸𝖗_𝖙𝖔𝖇𝖞",
     "cumpleanos": null,
     "genero": "hombre",
     "descripcion": "\nPuedo hacer cualquier cosa; mientras sea algo divertido... ¿Yo? ¿Te preguntas quién soy yo? ¿No deberías preocuparte por ti primero?",
     "advertencias": 0,
-    "mensajesSemana": 772,
+    "mensajesSemana": 963,
     "contadores": {
-      "trabajos": 92,
-      "minados": 127,
-      "pescados": 126,
-      "cazados": 123,
-      "mazmorrasOK": 43,
+      "trabajos": 93,
+      "minados": 129,
+      "pescados": 127,
+      "cazados": 124,
+      "mazmorrasOK": 44,
       "aventurasOK": 56,
-      "entrenamientos": 97,
+      "entrenamientos": 99,
       "crimenesOK": 57,
-      "combates": 116,
-      "victorias": 84,
-      "derrotas": 32,
-      "diarios": 31,
+      "combates": 118,
+      "victorias": 85,
+      "derrotas": 33,
+      "diarios": 33,
       "slotsJugados": 17,
       "misionesSemanalesOK": 5,
       "ganadosTrivia": 12,
@@ -7650,10 +8542,10 @@
       "misionesOK": 30,
       "victoriasBJ": 4,
       "robosExitosos": 22,
-      "guerrasJugadas": 19,
+      "guerrasJugadas": 20,
       "prestamosOK": 1,
       "ganadosMath": 3,
-      "inversiones": 6,
+      "inversiones": 8,
       "semanales": 1,
       "mensuales": 1
     },
@@ -9224,6 +10116,168 @@
           "favorito": false,
           "id": "arlecchino_genshin_impact",
           "tag": "arlecchino_(genshin_impact)"
+        },
+        {
+          "nombre": "Nezuko",
+          "serie": "Demon Slayer",
+          "genero": "Mujer",
+          "valor": 1010,
+          "favorito": false,
+          "id": "kamado_nezuko",
+          "tag": "kamado_nezuko"
+        },
+        {
+          "nombre": "Oicho (NOMAD: Megalo Box 2)",
+          "serie": "NOMAD: Megalo Box 2",
+          "genero": "Mujer",
+          "valor": 104,
+          "favorito": false,
+          "id": "oicho_nomad_megalo_box_2",
+          "tag": "oicho_(nomad:_megalo_box_2)"
+        },
+        {
+          "nombre": "Lea",
+          "serie": "Sayonara Lara",
+          "genero": "Mujer",
+          "valor": 100,
+          "favorito": false,
+          "id": "lea_sayonara_lara",
+          "tag": "lea"
+        },
+        {
+          "nombre": "Yoshie",
+          "serie": "Gake no Ue no Ponyo",
+          "genero": "Mujer",
+          "valor": 105,
+          "favorito": false,
+          "id": "yoshie_gake_no_ue_no_ponyo",
+          "tag": "yoshie"
+        },
+        {
+          "nombre": "Viktor Licht",
+          "serie": "Enen no Shouboutai",
+          "genero": "Hombre",
+          "valor": 271,
+          "favorito": false,
+          "id": "viktor_licht_enen_no_shouboutai",
+          "tag": "viktor_licht"
+        },
+        {
+          "nombre": "Rias",
+          "serie": "Highschool DxD",
+          "genero": "Mujer",
+          "valor": 1200,
+          "favorito": false,
+          "id": "rias_gremory",
+          "tag": "rias_gremory"
+        },
+        {
+          "nombre": "Doula",
+          "serie": "Nihon e Youkoso Elf-san.",
+          "genero": "Mujer",
+          "valor": 101,
+          "favorito": false,
+          "id": "doula_nihon_e_youkoso_elf_san",
+          "tag": "doula"
+        },
+        {
+          "nombre": "Kenja Sion",
+          "serie": "Sokushi Cheat ga Saikyou Sugite, Isekai no Yatsura ga Marude Aite ni Naranai n desu ga.",
+          "genero": "Mujer",
+          "valor": 108,
+          "favorito": false,
+          "id": "kenja_sion_sokushi_cheat_ga_saikyou_sugite_isekai_no_yatsura_ga_marude_aite_ni_naranai_n_desu_ga",
+          "tag": "kenja_sion"
+        },
+        {
+          "nombre": "Shiori Terashima (Senki Zesshou Symphogear G)",
+          "serie": "Senki Zesshou Symphogear G",
+          "genero": "Desconocido",
+          "valor": 102,
+          "favorito": false,
+          "id": "shiori_terashima_senki_zesshou_symphogear_g",
+          "tag": "shiori_terashima_(senki_zesshou_symphogear_g)"
+        },
+        {
+          "nombre": "Mirajane Strauss (FAIRY TAIL (2014))",
+          "serie": "FAIRY TAIL (2014)",
+          "genero": "Mujer",
+          "valor": 650,
+          "favorito": false,
+          "id": "mirajane_strauss_fairy_tail_2014",
+          "tag": "mirajane_strauss_(fairy_tail_(2014))"
+        },
+        {
+          "nombre": "Satoko Kusagakure",
+          "serie": "Ninja to Koroshiya no Futarigurashi",
+          "genero": "Mujer",
+          "valor": 161,
+          "favorito": false,
+          "id": "satoko_kusagakure_ninja_to_koroshiya_no_futarigurashi",
+          "tag": "satoko_kusagakure"
+        },
+        {
+          "nombre": "Shio Hikawa (Strike the Blood III)",
+          "serie": "Strike the Blood III",
+          "genero": "Desconocido",
+          "valor": 104,
+          "favorito": false,
+          "id": "shio_hikawa_strike_the_blood_iii",
+          "tag": "shio_hikawa_(strike_the_blood_iii)"
+        },
+        {
+          "nombre": "Misaki Nakahara",
+          "serie": "NHK ni Youkoso!",
+          "genero": "Mujer",
+          "valor": 1047,
+          "favorito": false,
+          "id": "misaki_nakahara_nhk_ni_youkoso",
+          "tag": "misaki_nakahara"
+        },
+        {
+          "nombre": "Ayumu Kasuga",
+          "serie": "Azumanga Daiou THE ANIMATION",
+          "genero": "Mujer",
+          "valor": 1237,
+          "favorito": false,
+          "id": "ayumu_kasuga_azumanga_daiou_the_animation",
+          "tag": "ayumu_kasuga"
+        },
+        {
+          "nombre": "Momo Deviluke (To LOVE-Ru OVA)",
+          "serie": "To LOVE-Ru OVA",
+          "genero": "Mujer",
+          "valor": 767,
+          "favorito": false,
+          "id": "momo_deviluke_to_love_ru_ova",
+          "tag": "momo_deviluke_(to_loveru_ova)"
+        },
+        {
+          "nombre": "Megumi Tadokoro",
+          "serie": "Shokugeki no Soma",
+          "genero": "Mujer",
+          "valor": 900,
+          "favorito": false,
+          "id": "tadokoro_megumi",
+          "tag": "tadokoro_megumi"
+        },
+        {
+          "nombre": "Annei",
+          "serie": "Jishou Akuyaku Reijou na Konyakusha no Kansatsu Kiroku.",
+          "genero": "Mujer",
+          "valor": 100,
+          "favorito": false,
+          "id": "annei_jishou_akuyaku_reijou_na_konyakusha_no_kansatsu_kiroku",
+          "tag": "annei"
+        },
+        {
+          "nombre": "Doujin",
+          "serie": "Juubee Ninpuuchou",
+          "genero": "Desconocido",
+          "valor": 100,
+          "favorito": false,
+          "id": "doujin_juubee_ninpuuchou",
+          "tag": "doujin"
         }
       ],
       "120363411494621773@g.us": [],
@@ -9239,23 +10293,23 @@
       "120363428264059922@g.us": [],
       "120363431776129654@g.us": []
     },
-    "ultimoMinar": 1798514896450,
-    "ultimoFish": 1798514905453,
-    "ultimoCazar": 1798514909610,
-    "ultimaMazmorra": 1798514955134,
-    "ultimoAdventure": 1798514950948,
+    "ultimoMinar": 1798741206714,
+    "ultimoFish": 1798735228686,
+    "ultimoCazar": 1798735233799,
+    "ultimaMazmorra": 1798735258741,
+    "ultimoAdventure": 1798735263420,
     "cooldowns": {
-      "train": 1798581416468,
-      "rw": 1798583776927,
-      "claim": 1798580595163,
-      "fight": 1798514922828,
+      "train": 1798735239263,
+      "rw": 1798823835513,
+      "claim": 1798777434036,
+      "fight": 1798735244839,
       "steal": 1798580178699
     },
     "stats": {
       "fuerza": 36,
       "defensa": 36,
       "suerte": 23,
-      "xp": 701,
+      "xp": 868,
       "nivel": 14
     },
     "harem": [],
@@ -9266,7 +10320,7 @@
     "lastRoll": null,
     "lastRollTime": null,
     "lastRollGroupId": null,
-    "ultimoSlut": 1798514943252,
+    "ultimoSlut": 1798735275799,
     "ultimoCrimen": 1798494634132,
     "itemsActivos": {
       "escudo": true
@@ -9297,7 +10351,7 @@
         "repRecibida": 0
       }
     },
-    "dailyStreak": 7,
+    "dailyStreak": 2,
     "racha": 0,
     "rachaMax": 2,
     "ultimoAdoptar": 1781046443165,
@@ -9345,9 +10399,9 @@
     "claimMsgGrupo": {},
     "inversion": {
       "cantidad": 5000000,
-      "fecha": 1798580353016
+      "fecha": 1798769720159
     },
-    "ultimoMensaje": 1798594226422,
+    "ultimoMensaje": 1798823900248,
     "ultimoSemanal": 1798232511036,
     "weeklyStreak": 1,
     "ultimoSemanRac": 1798232511036,
@@ -9358,14 +10412,14 @@
   "5214442873429@s.whatsapp.net": {
     "nombre": "33888114102302",
     "pushName": "Zory",
-    "monedas": 16422172,
+    "monedas": 16422522,
     "banco": 0,
     "ultimoDiario": 1783800131724,
     "ultimoTrabajo": 1784172793601,
     "inventario": [],
     "nivel": 21,
-    "experiencia": 0,
-    "mensajes": 4200,
+    "experiencia": 195,
+    "mensajes": 4239,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
@@ -10124,7 +11178,7 @@
       "120363428264059922@g.us": [],
       "120363431776129654@g.us": []
     },
-    "mensajesSemana": 135,
+    "mensajesSemana": 174,
     "stats": {
       "fuerza": 30,
       "defensa": 30,
@@ -10154,7 +11208,7 @@
       "misionesSemanalesOK": 8,
       "ganadosTrivia": 19,
       "slotsJugados": 6,
-      "guerrasJugadas": 4,
+      "guerrasJugadas": 5,
       "robosExitosos": 1
     },
     "misiones": {
@@ -10291,7 +11345,7 @@
     "racha": 1,
     "rachaMax": 9,
     "claimMsgGrupo": {},
-    "ultimoMensaje": 1798607154744
+    "ultimoMensaje": 1798822912634
   },
   "5219971210742@s.whatsapp.net": {
     "nombre": "139148988047586",
@@ -10830,8 +11884,8 @@
     "ultimoTrabajo": null,
     "inventario": [],
     "nivel": 3,
-    "experiencia": 130,
-    "mensajes": 86,
+    "experiencia": 245,
+    "mensajes": 109,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
@@ -10853,8 +11907,8 @@
       "120363428264059922@g.us": [],
       "120363431776129654@g.us": []
     },
-    "mensajesSemana": 79,
-    "ultimoMensaje": 1798599610162,
+    "mensajesSemana": 102,
+    "ultimoMensaje": 1798779617754,
     "stats": {
       "fuerza": 10,
       "defensa": 10,
@@ -10878,47 +11932,47 @@
   "573208294851@s.whatsapp.net": {
     "nombre": "40751287291917",
     "pushName": "√Ω",
-    "monedas": 200000,
-    "banco": 18001410,
-    "ultimoDiario": 1798434250271,
-    "ultimoTrabajo": 1798434289852,
+    "monedas": 0,
+    "banco": 18356260,
+    "ultimoDiario": 1798758966621,
+    "ultimoTrabajo": 1798701212184,
     "inventario": {
       "pocion_exp": 0
     },
     "nivel": 27,
-    "experiencia": 275,
-    "mensajes": 7075,
+    "experiencia": 2070,
+    "mensajes": 7434,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
     "genero": null,
     "descripcion": null,
     "advertencias": 0,
-    "mensajesSemana": 309,
+    "mensajesSemana": 668,
     "contadores": {
-      "trabajos": 55,
-      "pescados": 62,
-      "cazados": 55,
+      "trabajos": 56,
+      "pescados": 63,
+      "cazados": 56,
       "mazmorrasOK": 24,
       "robosExitosos": 24,
-      "combates": 170,
-      "victorias": 137,
+      "combates": 172,
+      "victorias": 139,
       "victoriasBJ": 59,
-      "entrenamientos": 37,
-      "minados": 53,
-      "diarios": 10,
+      "entrenamientos": 39,
+      "minados": 55,
+      "diarios": 11,
       "derrotas": 33,
-      "inversiones": 27,
-      "aventurasOK": 25,
+      "inversiones": 29,
+      "aventurasOK": 27,
       "misionesOK": 19,
       "apuestasGanadas": 39,
       "coinflipGanados": 36,
       "misionesSemanalesOK": 6,
-      "crimenesOK": 23,
+      "crimenesOK": 24,
       "slotsJugados": 66,
       "ruletasGanadas": 3,
       "ganadosMath": 4,
-      "guerrasJugadas": 19,
+      "guerrasJugadas": 20,
       "ganadosTrivia": 11
     },
     "logros": [
@@ -10969,7 +12023,7 @@
       "trabajador_nato",
       "inversor_master"
     ],
-    "ultimoFish": 1798509034409,
+    "ultimoFish": 1798798201520,
     "haremGrupo": {
       "120363426185401970@g.us": [
         {
@@ -11545,6 +12599,24 @@
           "favorito": false,
           "id": "kitsurubami_flcl",
           "tag": "kitsurubami"
+        },
+        {
+          "nombre": "Narrator (ONE PIECE)",
+          "serie": "ONE PIECE",
+          "genero": "Desconocido",
+          "valor": 852,
+          "favorito": false,
+          "id": "narrator_one_piece",
+          "tag": "narrator_(one_piece)"
+        },
+        {
+          "nombre": "Manami Watanabe",
+          "serie": "Seihantai na Kimi to Boku",
+          "genero": "Mujer",
+          "valor": 127,
+          "favorito": false,
+          "id": "manami_watanabe_seihantai_na_kimi_to_boku",
+          "tag": "manami_watanabe"
         }
       ],
       "120363411494621773@g.us": [],
@@ -11560,17 +12632,17 @@
       "120363428264059922@g.us": [],
       "120363431776129654@g.us": []
     },
-    "ultimoCazar": 1798434200391,
-    "ultimoSlut": 1798434446884,
-    "ultimoAdventure": 1798509055736,
-    "ultimaMazmorra": 1798509059133,
-    "ultimoCrimen": 1798434451803,
+    "ultimoCazar": 1798798150439,
+    "ultimoSlut": 1798798153818,
+    "ultimoAdventure": 1798798212262,
+    "ultimaMazmorra": 1798798215272,
+    "ultimoCrimen": 1798701255757,
     "cooldowns": {
-      "steal": 1788138475247,
-      "rw": 1798599247310,
-      "fight": 1798509049593,
-      "train": 1798509029781,
-      "claim": 1788139988318
+      "steal": 1798802396203,
+      "rw": 1798798116249,
+      "fight": 1798701261765,
+      "train": 1798701272509,
+      "claim": 1798798125195
     },
     "harem": [],
     "claimMsg": null,
@@ -11604,16 +12676,16 @@
       "fuerza": 40,
       "defensa": 40,
       "suerte": 25,
-      "xp": 1212,
+      "xp": 1414,
       "nivel": 16
     },
     "itemsActivos": {},
-    "ultimoMinar": 1798509036787,
+    "ultimoMinar": 1798798147663,
     "dailyStreak": 1,
     "_combateLvlUp": 16,
     "inversion": {
       "cantidad": 5000000,
-      "fecha": 1798493761157
+      "fecha": 1798755916028
     },
     "misiones": {
       "dia": 20632,
@@ -11679,7 +12751,7 @@
     },
     "reputacion": 3,
     "claimMsgGrupo": {},
-    "ultimoMensaje": 1798603718559
+    "ultimoMensaje": 1798822039417
   },
   "51974261945@s.whatsapp.net": {
     "nombre": "36271669956849",
@@ -12195,8 +13267,8 @@
     "ultimoTrabajo": null,
     "inventario": [],
     "nivel": 8,
-    "experiencia": 335,
-    "mensajes": 627,
+    "experiencia": 350,
+    "mensajes": 630,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
@@ -12218,8 +13290,8 @@
       "120363428264059922@g.us": [],
       "120363431776129654@g.us": []
     },
-    "mensajesSemana": 73,
-    "ultimoMensaje": 1798528324467
+    "mensajesSemana": 76,
+    "ultimoMensaje": 1798790573005
   },
   "51993017848@s.whatsapp.net": {
     "nombre": "196881955192957",
@@ -12446,15 +13518,15 @@
     "ultimoTrabajo": null,
     "inventario": [],
     "nivel": 5,
-    "experiencia": 225,
-    "mensajes": 245,
+    "experiencia": 240,
+    "mensajes": 248,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
     "genero": null,
     "descripcion": null,
     "advertencias": 0,
-    "mensajesSemana": 61,
+    "mensajesSemana": 64,
     "haremGrupo": {
       "120363426185401970@g.us": [],
       "120363409460222487@g.us": [],
@@ -12470,7 +13542,7 @@
       "120363428264059922@g.us": [],
       "120363431776129654@g.us": []
     },
-    "ultimoMensaje": 1798607250771,
+    "ultimoMensaje": 1798773098381,
     "stats": {
       "fuerza": 10,
       "defensa": 10,
@@ -18250,18 +19322,7 @@
     "advertencias": 0,
     "haremGrupo": {
       "120363409460222487@g.us": [],
-      "120363426185401970@g.us": [
-        {
-          "id": "rika_shinozaki_sword_art_online",
-          "nombre": "Rika Shinozaki",
-          "valor": 934
-        },
-        {
-          "id": "mami_tomoe_mahou_shoujo_madoka_magica_walpurgis_no_kaiten",
-          "nombre": "Mami Tomoe (Mahou Shoujo Madoka☆Magica: Walpurgis no Kaiten)",
-          "valor": 715
-        }
-      ],
+      "120363426185401970@g.us": [],
       "dm": [],
       "120363427480466369@g.us": [],
       "120363424838963525@g.us": [],
@@ -18284,13 +19345,13 @@
     },
     "itemsActivos": {},
     "contadores": {
-      "combates": 51,
-      "derrotas": 51
+      "combates": 63,
+      "derrotas": 63
     },
     "harem": [],
     "cooldowns": {
-      "rw": 1798508967021,
-      "claim": 1788148411230
+      "rw": 1798776611782,
+      "claim": 1798776618309
     },
     "claimMsg": null,
     "claimMsgGrupo": {},
@@ -18578,14 +19639,14 @@
   "5493773594301@s.whatsapp.net": {
     "nombre": "5493773594301",
     "pushName": "Cαɳƈιʅʅҽɾ 🦇🌸",
-    "monedas": 0,
-    "banco": 160942,
-    "ultimoDiario": 1798588941758,
-    "ultimoTrabajo": 1798594576547,
+    "monedas": 6919,
+    "banco": 128715,
+    "ultimoDiario": 1798741102778,
+    "ultimoTrabajo": 1798824950747,
     "inventario": [],
     "nivel": 10,
-    "experiencia": 600,
-    "mensajes": 1020,
+    "experiencia": 875,
+    "mensajes": 1075,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
@@ -18770,6 +19831,15 @@
           "favorito": false,
           "id": "teruki_hanazawa_mob_psycho_100_ii",
           "tag": "teruki_hanazawa"
+        },
+        {
+          "nombre": "Doppo Kunikida",
+          "serie": "Bungou Stray Dogs",
+          "genero": "Hombre",
+          "valor": 753,
+          "favorito": false,
+          "id": "doppo_kunikida_bungou_stray_dogs",
+          "tag": "doppo_kunikida"
         }
       ],
       "dm": [],
@@ -18784,26 +19854,26 @@
       "120363428264059922@g.us": [],
       "120363431776129654@g.us": []
     },
-    "mensajesSemana": 948,
-    "ultimoMensaje": 1798618268495,
+    "mensajesSemana": 1003,
+    "ultimoMensaje": 1798825066536,
     "contadores": {
-      "trabajos": 27,
-      "diarios": 7,
+      "trabajos": 29,
+      "diarios": 8,
       "semanales": 2,
       "mensuales": 1,
-      "crimenesOK": 12,
+      "crimenesOK": 13,
       "ganadosTrivia": 1,
-      "combates": 24,
-      "derrotas": 18,
-      "inversiones": 6,
-      "pescados": 23,
-      "cazados": 24,
-      "minados": 23,
+      "combates": 25,
+      "derrotas": 19,
+      "inversiones": 7,
+      "pescados": 25,
+      "cazados": 26,
+      "minados": 25,
       "entrenamientos": 10,
-      "aventurasOK": 12,
-      "mazmorrasOK": 10,
+      "aventurasOK": 14,
+      "mazmorrasOK": 12,
       "victorias": 6,
-      "guerrasJugadas": 1,
+      "guerrasJugadas": 2,
       "misionesOK": 3,
       "ganadosMath": 3
     },
@@ -18830,20 +19900,23 @@
       "inversor_pro",
       "empleado_mes",
       "campeon",
-      "racha_diaria"
+      "racha_diaria",
+      "maestro_cazador",
+      "maestro_minero",
+      "master_pescador"
     ],
-    "dailyStreak": 7,
+    "dailyStreak": 8,
     "ultimoSemanal": 1798588789671,
     "weeklyStreak": 2,
     "ultimoSemanRac": 1798588789671,
     "ultimoMensual": 1797977651196,
     "monthlyStreak": 1,
     "ultimoMensRac": 1797977651196,
-    "ultimoCrimen": 1798594656886,
+    "ultimoCrimen": 1798787939816,
     "harem": [],
     "cooldowns": {
-      "rw": 1798594694960,
-      "claim": 1798594817576,
+      "rw": 1798787966514,
+      "claim": 1798753621549,
       "fight": 1798589217874,
       "steal": 1798149878732,
       "train": 1798589227259
@@ -18872,7 +19945,7 @@
     "lastRoll": null,
     "lastRollTime": null,
     "lastRollGroupId": null,
-    "ultimoSlut": 1798594665298,
+    "ultimoSlut": 1798741277874,
     "racha": 3,
     "rachaMax": 3,
     "stats": {
@@ -18884,14 +19957,14 @@
     },
     "itemsActivos": {},
     "inversion": {
-      "cantidad": 450000,
-      "fecha": 1798521510493
+      "cantidad": 600000,
+      "fecha": 1798741313227
     },
-    "ultimoFish": 1798594601809,
-    "ultimoCazar": 1798594593951,
-    "ultimoMinar": 1798594588091,
-    "ultimaMazmorra": 1798594638493,
-    "ultimoAdventure": 1798594621269,
+    "ultimoFish": 1798825001842,
+    "ultimoCazar": 1798824974271,
+    "ultimoMinar": 1798824966099,
+    "ultimaMazmorra": 1798825039198,
+    "ultimoAdventure": 1798825068136,
     "ultimoAdoptar": 1798317743139,
     "mascota": {
       "nombre": "Runerigus",
@@ -19974,15 +21047,15 @@
     "ultimoTrabajo": 1798518000489,
     "inventario": {},
     "nivel": 6,
-    "experiencia": 125,
-    "mensajes": 325,
+    "experiencia": 200,
+    "mensajes": 340,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
     "genero": null,
     "descripcion": null,
     "advertencias": 0,
-    "mensajesSemana": 178,
+    "mensajesSemana": 193,
     "haremGrupo": {
       "120363426185401970@g.us": [
         {
@@ -20012,7 +21085,7 @@
       "120363428264059922@g.us": [],
       "120363431776129654@g.us": []
     },
-    "ultimoMensaje": 1798600405207,
+    "ultimoMensaje": 1798784204565,
     "harem": [],
     "cooldowns": {
       "rw": 1798517890208,
@@ -26883,7 +27956,7 @@
   },
   "225512089759767@lid": {
     "nombre": "225512089759767",
-    "pushName": null,
+    "pushName": "🦝",
     "monedas": 200,
     "banco": 0,
     "ultimoDiario": null,
@@ -26904,7 +27977,8 @@
       "120363431776129654@g.us": [],
       "120363409356516307@g.us": [],
       "120363424838963525@g.us": []
-    }
+    },
+    "ultimoMensaje": null
   },
   "50444827103446@lid": {
     "nombre": "50444827103446",
@@ -47114,17 +48188,17 @@
     "ultimoDiario": null,
     "ultimoTrabajo": null,
     "inventario": [],
-    "nivel": 18,
-    "experiencia": 1660,
-    "mensajes": 3392,
-    "ultimoMensaje": 1798640772938,
+    "nivel": 21,
+    "experiencia": 1780,
+    "mensajes": 4508,
+    "ultimoMensaje": 1798825129718,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
     "genero": null,
     "descripcion": null,
     "advertencias": 0,
-    "mensajesSemana": 3213,
+    "mensajesSemana": 4329,
     "haremGrupo": {
       "120363409356516307@g.us": [],
       "120363426185401970@g.us": [],
@@ -47145,7 +48219,7 @@
     },
     "harem": [],
     "cooldowns": {
-      "rw": 1798559037042
+      "rw": 1798640784875
     },
     "claimMsg": null,
     "claimMsgGrupo": {},
@@ -47164,54 +48238,26 @@
     "ultimoDiario": 1798584978083,
     "ultimoTrabajo": null,
     "inventario": [],
-    "nivel": 7,
-    "experiencia": 385,
-    "mensajes": 497,
-    "ultimoMensaje": 1798604346496,
+    "nivel": 8,
+    "experiencia": 750,
+    "mensajes": 700,
+    "ultimoMensaje": 1798825148704,
     "pareja": null,
     "parejaNombre": ".?",
     "cumpleanos": null,
     "genero": null,
     "descripcion": null,
     "advertencias": 0,
-    "mensajesSemana": 490,
+    "mensajesSemana": 693,
     "haremGrupo": {
       "120363409356516307@g.us": [],
-      "120363426185401970@g.us": [
-        {
-          "nombre": "Aoi Hinata",
-          "serie": "Ore wo Suki nano wa Omae dake ka yo",
-          "genero": "Mujer",
-          "valor": 148,
-          "favorito": false,
-          "id": "aoi_hinata_ore_wo_suki_nano_wa_omae_dake_ka_yo",
-          "tag": "aoi_hinata"
-        },
-        {
-          "nombre": "Kasumi Saegusa",
-          "serie": "Mahouka Koukou no Rettousei 3rd Season",
-          "genero": "Mujer",
-          "valor": 105,
-          "favorito": false,
-          "id": "kasumi_saegusa_mahouka_koukou_no_rettousei_3rd_season",
-          "tag": "kasumi_saegusa"
-        },
-        {
-          "nombre": "Oguri Cap",
-          "serie": "Uma Musume: Pretty Derby",
-          "genero": "Mujer",
-          "valor": 1350,
-          "favorito": false,
-          "id": "oguri_cap",
-          "tag": "oguri_cap_(umamusume)"
-        }
-      ],
+      "120363426185401970@g.us": [],
       "120363424838963525@g.us": []
     },
     "cooldowns": {
       "steal": 1797977921982,
-      "fight": 1798337467804,
-      "rw": 1798584888629,
+      "fight": 1798711157539,
+      "rw": 1798711205662,
       "claim": 1798584807610
     },
     "logros": [
@@ -47222,11 +48268,13 @@
       "comunicador",
       "aprendiz",
       "primer_logro",
-      "millonario"
+      "millonario",
+      "charlatan",
+      "madrugador"
     ],
     "contadores": {
-      "combates": 1,
-      "derrotas": 1,
+      "combates": 2,
+      "derrotas": 2,
       "mensuales": 1,
       "semanales": 1,
       "diarios": 1
@@ -47372,17 +48420,17 @@
     "ultimoDiario": null,
     "ultimoTrabajo": null,
     "inventario": [],
-    "nivel": 2,
-    "experiencia": 180,
-    "mensajes": 56,
-    "ultimoMensaje": 1798525108516,
+    "nivel": 3,
+    "experiencia": 20,
+    "mensajes": 64,
+    "ultimoMensaje": 1798805235623,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
     "genero": null,
     "descripcion": null,
     "advertencias": 0,
-    "mensajesSemana": 53,
+    "mensajesSemana": 61,
     "haremGrupo": {
       "120363409356516307@g.us": [],
       "120363426185401970@g.us": [],
@@ -47467,15 +48515,15 @@
   "5219611163599@s.whatsapp.net": {
     "nombre": "5219611163599",
     "pushName": "𝔈𝔰𝔱𝔢𝔣𝔞𝔫𝔦𝔞",
-    "monedas": 106457,
+    "monedas": 642327,
     "banco": 0,
     "ultimoDiario": 1798599841479,
-    "ultimoTrabajo": 1798576433046,
+    "ultimoTrabajo": 1798823239576,
     "inventario": [],
-    "nivel": 7,
-    "experiencia": 175,
-    "mensajes": 455,
-    "ultimoMensaje": 1798599861327,
+    "nivel": 8,
+    "experiencia": 135,
+    "mensajes": 587,
+    "ultimoMensaje": 1798825003434,
     "pareja": "5219971043023@s.whatsapp.net",
     "parejaNombre": "Chris",
     "cumpleanos": null,
@@ -47692,12 +48740,147 @@
           "favorito": false,
           "id": "ouma_tokita_kengan_ashura_part_2",
           "tag": "ouma_tokita_(kengan_ashura_part_2)"
+        },
+        {
+          "nombre": "Kotono Shiunji",
+          "serie": "Shiunji-ke no Kodomotachi",
+          "genero": "Mujer",
+          "valor": 159,
+          "favorito": false,
+          "id": "kotono_shiunji_shiunji_ke_no_kodomotachi",
+          "tag": "kotono_shiunji"
+        },
+        {
+          "nombre": "Sawako Sera",
+          "serie": "Sagrada Reset",
+          "genero": "Mujer",
+          "valor": 101,
+          "favorito": false,
+          "id": "sawako_sera_sagrada_reset",
+          "tag": "sawako_sera"
+        },
+        {
+          "nombre": "Sumire Kakei",
+          "serie": "Boruto",
+          "genero": "Mujer",
+          "valor": 800,
+          "favorito": false,
+          "id": "kakei_sumire",
+          "tag": "kakei_sumire"
+        },
+        {
+          "nombre": "Kafka Hibino (Kaijuu 8-gou 2nd Season)",
+          "serie": "Kaijuu 8-gou 2nd Season",
+          "genero": "Hombre",
+          "valor": 750,
+          "favorito": false,
+          "id": "kafka_hibino_kaijuu_8_gou_2nd_season",
+          "tag": "kafka_hibino_(kaijuu_8gou_2nd_season)"
+        },
+        {
+          "nombre": "susanoo",
+          "serie": "Akame ga Kill!",
+          "genero": "Hombre",
+          "valor": 800,
+          "favorito": false,
+          "id": "susanoo_akame_ga_kill",
+          "tag": "susanoo_(akame_ga_kill!)"
+        },
+        {
+          "nombre": "Nemu Nemui",
+          "serie": "Kimi No Koto Ga Daidaidaidaidaisuki Na 100-nin No Kanojo",
+          "genero": "Mujer",
+          "valor": 737,
+          "favorito": false,
+          "id": "nemu_nemui_kimi_no_koto_ga_daidaidaidaidaisuki_na_100_nin_no",
+          "tag": "nemui_nemu"
+        },
+        {
+          "nombre": "Kobayashi (Kobayashi-san Chi no Maidragon: Valentine, Soshite Onsen! (Amari Kitai Shinaide Kudasai))",
+          "serie": "Kobayashi-san Chi no Maidragon: Valentine, Soshite Onsen! (Amari Kitai Shinaide Kudasai)",
+          "genero": "Mujer",
+          "valor": 1084,
+          "favorito": false,
+          "id": "kobayashi_kobayashi_san_chi_no_maidragon_valentine_soshite_onsen_amari_kitai_shinaide_kudasai",
+          "tag": "kobayashi_(kobayashisan_chi_no_maidragon:_valentine_soshite_onsen_(amari_kitai_shinaide_kudasai))"
+        },
+        {
+          "nombre": "Tomoe Koga (Seishun Buta Yarou wa Randoseru Girl no Yume wo Minai)",
+          "serie": "Seishun Buta Yarou wa Randoseru Girl no Yume wo Minai",
+          "genero": "Mujer",
+          "valor": 1200,
+          "favorito": false,
+          "id": "tomoe_koga_seishun_buta_yarou_wa_randoseru_girl_no_yume_wo_minai",
+          "tag": "tomoe_koga_(seishun_buta_yarou_wa_randoseru_girl_no_yume_wo_minai)"
+        },
+        {
+          "nombre": "Gin Akutagawa (Bungou Stray Dogs 4th Season)",
+          "serie": "Bungou Stray Dogs 4th Season",
+          "genero": "Mujer",
+          "valor": 387,
+          "favorito": false,
+          "id": "gin_akutagawa_bungou_stray_dogs_4th_season",
+          "tag": "gin_akutagawa_(bungou_stray_dogs_4th_season)"
+        },
+        {
+          "nombre": "Liselotte (Kakumeiki Valvrave)",
+          "serie": "Kakumeiki Valvrave",
+          "genero": "Mujer",
+          "valor": 104,
+          "favorito": false,
+          "id": "liselotte_kakumeiki_valvrave",
+          "tag": "liselotte_(kakumeiki_valvrave)"
+        },
+        {
+          "nombre": "Dracule Mihawk (ONE PIECE FAN LETTER)",
+          "serie": "ONE PIECE FAN LETTER",
+          "genero": "Hombre",
+          "valor": 874,
+          "favorito": false,
+          "id": "dracule_mihawk_one_piece_fan_letter",
+          "tag": "dracule_mihawk_(one_piece_fan_letter)"
+        },
+        {
+          "nombre": "Youmei",
+          "serie": "Kowloon Generic Romance",
+          "genero": "Mujer",
+          "valor": 126,
+          "favorito": false,
+          "id": "youmei_kowloon_generic_romance",
+          "tag": "youmei"
+        },
+        {
+          "nombre": "Narrator (Shangri-La Frontier)",
+          "serie": "Shangri-La Frontier",
+          "genero": "Desconocido",
+          "valor": 852,
+          "favorito": false,
+          "id": "narrator_shangri_la_frontier",
+          "tag": "narrator_(shangrila_frontier)"
+        },
+        {
+          "nombre": "Lingqi Yuan",
+          "serie": "Dawang Raoming",
+          "genero": "Desconocido",
+          "valor": 100,
+          "favorito": false,
+          "id": "lingqi_yuan_dawang_raoming",
+          "tag": "lingqi_yuan"
+        },
+        {
+          "nombre": "Kami (BIKINI WARRIORS)",
+          "serie": "BIKINI WARRIORS",
+          "genero": "Desconocido",
+          "valor": 100,
+          "favorito": false,
+          "id": "kami_bikini_warriors",
+          "tag": "kami_(bikini_warriors)"
         }
       ],
       "120363424838963525@g.us": [],
       "120363409356516307@g.us": []
     },
-    "mensajesSemana": 455,
+    "mensajesSemana": 587,
     "stats": {
       "fuerza": 12,
       "defensa": 12,
@@ -47707,19 +48890,20 @@
     },
     "itemsActivos": {},
     "contadores": {
-      "combates": 16,
-      "derrotas": 15,
+      "combates": 17,
+      "derrotas": 16,
       "robosExitosos": 3,
-      "trabajos": 9,
-      "pescados": 9,
-      "minados": 5,
-      "mazmorrasOK": 10,
-      "cazados": 7,
-      "crimenesOK": 5,
-      "aventurasOK": 5,
+      "trabajos": 13,
+      "pescados": 13,
+      "minados": 9,
+      "mazmorrasOK": 12,
+      "cazados": 11,
+      "crimenesOK": 7,
+      "aventurasOK": 8,
       "victorias": 1,
       "diarios": 2,
-      "entrenamientos": 1
+      "entrenamientos": 1,
+      "inversiones": 1
     },
     "logros": [
       "primer_saldo",
@@ -47737,21 +48921,23 @@
       "cazador",
       "minero",
       "aventurero",
-      "millonario"
+      "millonario",
+      "inversor",
+      "charlatan"
     ],
     "cooldowns": {
       "steal": 1798553534761,
       "fight": 1798489915981,
-      "claim": 1798639592890,
-      "rw": 1798640545557,
+      "claim": 1798822752368,
+      "rw": 1798825114003,
       "train": 1798495112459
     },
-    "ultimoFish": 1798576513682,
-    "ultimoMinar": 1798514901818,
-    "ultimaMazmorra": 1798576571998,
-    "ultimoAdventure": 1798576541134,
-    "ultimoCazar": 1798576469976,
-    "ultimoCrimen": 1798576458920,
+    "ultimoFish": 1798823262577,
+    "ultimoMinar": 1798823257882,
+    "ultimaMazmorra": 1798823300532,
+    "ultimoAdventure": 1798823288607,
+    "ultimoCazar": 1798823273087,
+    "ultimoCrimen": 1798672103200,
     "_combateLvlUp": 2,
     "harem": [],
     "claimMsg": null,
@@ -47763,26 +48949,26 @@
     "lastRollTime": null,
     "lastRollGroupId": null,
     "dailyStreak": 2,
-    "ultimoSlut": 1798552868655,
+    "ultimoSlut": 1798823248141,
     "misiones": {
-      "dia": 20815,
+      "dia": 20819,
       "lista": [
-        "math3",
-        "rob2",
-        "bj1"
+        "train3",
+        "work5",
+        "slots2"
       ],
       "progreso": {},
       "reclamadas": [],
       "snapshot": {
-        "trabajos": 5,
-        "robosExitosos": 2,
+        "trabajos": 13,
+        "robosExitosos": 3,
         "apuestasGanadas": 0,
         "ganadosTrivia": 0,
         "ganadosMath": 0,
         "victorias": 1,
-        "entrenamientos": 0,
-        "crimenesOK": 5,
-        "diarios": 1,
+        "entrenamientos": 1,
+        "crimenesOK": 7,
+        "diarios": 2,
         "victoriasBJ": 0,
         "slotsJugados": 0
       }
@@ -47814,6 +49000,10 @@
       "activo": false,
       "mensaje": "sin razón especificada",
       "desde": 1798567929385
+    },
+    "inversion": {
+      "cantidad": 0,
+      "fecha": 0
     }
   },
   "126766681219170@lid": {
@@ -51003,7 +52193,8 @@
     "advertencias": 0,
     "mensajesSemana": 10,
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     }
   },
   "593981160919@s.whatsapp.net": {
@@ -51026,7 +52217,8 @@
     "advertencias": 0,
     "mensajesSemana": 7,
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     }
   },
   "5215611807352@s.whatsapp.net": {
@@ -51049,7 +52241,8 @@
     "advertencias": 0,
     "mensajesSemana": 1,
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     }
   },
   "573146130071@s.whatsapp.net": {
@@ -51072,7 +52265,8 @@
     "advertencias": 0,
     "mensajesSemana": 2,
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     }
   },
   "5353435547@s.whatsapp.net": {
@@ -51084,18 +52278,19 @@
     "ultimoTrabajo": null,
     "inventario": [],
     "nivel": 2,
-    "experiencia": 110,
-    "mensajes": 42,
-    "ultimoMensaje": 1798610983459,
+    "experiencia": 140,
+    "mensajes": 48,
+    "ultimoMensaje": 1798703712136,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
     "genero": null,
     "descripcion": null,
     "advertencias": 0,
-    "mensajesSemana": 42,
+    "mensajesSemana": 48,
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     },
     "dailyStreak": 1,
     "contadores": {
@@ -51122,7 +52317,8 @@
     "advertencias": 0,
     "mensajesSemana": 3,
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     }
   },
   "5492262599843@s.whatsapp.net": {
@@ -51144,7 +52340,8 @@
     "descripcion": null,
     "advertencias": 0,
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     },
     "mensajesSemana": 1
   },
@@ -51167,13 +52364,14 @@
     "descripcion": null,
     "advertencias": 0,
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     }
   },
   "36271669956849@lid": {
     "nombre": "36271669956849",
     "pushName": null,
-    "monedas": 900,
+    "monedas": 1250,
     "banco": 0,
     "ultimoDiario": null,
     "ultimoTrabajo": null,
@@ -51189,10 +52387,11 @@
     "descripcion": null,
     "advertencias": 0,
     "contadores": {
-      "guerrasJugadas": 2
+      "guerrasJugadas": 3
     },
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     }
   },
   "50360679664@s.whatsapp.net": {
@@ -51215,7 +52414,8 @@
     "advertencias": 0,
     "mensajesSemana": 3,
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     },
     "stats": {
       "fuerza": 10,
@@ -51250,21 +52450,22 @@
     "advertencias": 0,
     "mensajesSemana": 20,
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     }
   },
   "573147608903@s.whatsapp.net": {
     "nombre": "573147608903",
-    "pushName": null,
+    "pushName": "❤️‍🩹😍29/04/2026🩷😻",
     "monedas": 200,
     "banco": 0,
     "ultimoDiario": null,
     "ultimoTrabajo": null,
     "inventario": [],
     "nivel": 1,
-    "experiencia": 0,
-    "mensajes": 0,
-    "ultimoMensaje": null,
+    "experiencia": 15,
+    "mensajes": 1,
+    "ultimoMensaje": 1798730234709,
     "pareja": null,
     "parejaNombre": null,
     "cumpleanos": null,
@@ -51272,8 +52473,10 @@
     "descripcion": null,
     "advertencias": 0,
     "haremGrupo": {
-      "120363426185401970@g.us": []
-    }
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
+    },
+    "mensajesSemana": 1
   },
   "51980806568@s.whatsapp.net": {
     "nombre": "51980806568",
@@ -51294,7 +52497,8 @@
     "descripcion": null,
     "advertencias": 0,
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     }
   },
   "5219221974031@s.whatsapp.net": {
@@ -51317,7 +52521,8 @@
     "advertencias": 0,
     "mensajesSemana": 24,
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     }
   },
   "50661308890@s.whatsapp.net": {
@@ -51339,7 +52544,8 @@
     "descripcion": null,
     "advertencias": 0,
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     }
   },
   "5219191346052@s.whatsapp.net": {
@@ -51362,7 +52568,8 @@
     "advertencias": 0,
     "mensajesSemana": 3,
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     }
   },
   "5351633718@s.whatsapp.net": {
@@ -51385,7 +52592,8 @@
     "advertencias": 0,
     "mensajesSemana": 1,
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     }
   },
   "79323801329799@lid": {
@@ -51408,7 +52616,8 @@
     "advertencias": 0,
     "mensajesSemana": 1,
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     }
   },
   "584246485627@s.whatsapp.net": {
@@ -51431,7 +52640,8 @@
     "advertencias": 0,
     "mensajesSemana": 4,
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     }
   },
   "5217753710824@s.whatsapp.net": {
@@ -51454,12 +52664,1956 @@
     "advertencias": 0,
     "mensajesSemana": 1,
     "haremGrupo": {
-      "120363426185401970@g.us": []
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
     }
   },
   "5493812139726@s.whatsapp.net": {
     "nombre": "5493812139726",
     "pushName": "Juan Fernández",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
+    }
+  },
+  "218730319593638@lid": {
+    "nombre": "218730319593638",
+    "pushName": null,
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 5,
+    "mensajes": 1,
+    "ultimoMensaje": 1798664463930,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "mensajesSemana": 1,
+    "haremGrupo": {
+      "120363426185401970@g.us": [],
+      "120363424838963525@g.us": []
+    }
+  },
+  "573118923838@s.whatsapp.net": {
+    "nombre": "573118923838",
+    "pushName": "Vitemerat",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 2,
+    "experiencia": 25,
+    "mensajes": 25,
+    "ultimoMensaje": 1798778566886,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "mensajesSemana": 25,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "923052039216@s.whatsapp.net": {
+    "nombre": "923052039216",
+    "pushName": "shakarper",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 15,
+    "mensajes": 3,
+    "ultimoMensaje": 1798692065298,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "mensajesSemana": 3,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "573122441735@s.whatsapp.net": {
+    "nombre": "573122441735",
+    "pushName": "312244735",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 10,
+    "mensajes": 2,
+    "ultimoMensaje": 1798711866768,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "mensajesSemana": 2,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5219513123625@s.whatsapp.net": {
+    "nombre": "5219513123625",
+    "pushName": "Jose Carrera",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5214142315554@s.whatsapp.net": {
+    "nombre": "5214142315554",
+    "pushName": "Luis Felipe",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "32495822172@s.whatsapp.net": {
+    "nombre": "32495822172",
+    "pushName": "Yacqub",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5493731448558@s.whatsapp.net": {
+    "nombre": "5493731448558",
+    "pushName": "Agustin",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5218129078451@s.whatsapp.net": {
+    "nombre": "5218129078451",
+    "pushName": "CARLOS GZZ",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "967770003679@s.whatsapp.net": {
+    "nombre": "967770003679",
+    "pushName": "Legend",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5217121596664@s.whatsapp.net": {
+    "nombre": "5217121596664",
+    "pushName": "J",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5214761189234@s.whatsapp.net": {
+    "nombre": "5214761189234",
+    "pushName": "KH",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5215631891626@s.whatsapp.net": {
+    "nombre": "5215631891626",
+    "pushName": "Angy",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5219213061494@s.whatsapp.net": {
+    "nombre": "5219213061494",
+    "pushName": "C.A.T",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "573007564722@s.whatsapp.net": {
+    "nombre": "573007564722",
+    "pushName": "Manuel Ugarte",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5219321102190@s.whatsapp.net": {
+    "nombre": "5219321102190",
+    "pushName": ".",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5218321010093@s.whatsapp.net": {
+    "nombre": "5218321010093",
+    "pushName": "DaviCR",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5212724174790@s.whatsapp.net": {
+    "nombre": "5212724174790",
+    "pushName": ".",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5215666968102@s.whatsapp.net": {
+    "nombre": "5215666968102",
+    "pushName": "Lizbeth",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "249126228094@s.whatsapp.net": {
+    "nombre": "249126228094",
+    "pushName": "Jaaanye",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "2348157618266@s.whatsapp.net": {
+    "nombre": "2348157618266",
+    "pushName": "Taylor smith",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "256916840267998@lid": {
+    "nombre": "256916840267998",
+    "pushName": ".",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "50364213773@s.whatsapp.net": {
+    "nombre": "50364213773",
+    "pushName": "Mendozasجوجڈجیویڈںییڈںعجوہںڈںءڈہونڈ",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "223630407528667@lid": {
+    "nombre": "223630407528667",
+    "pushName": "Wilmer",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "56982377029@s.whatsapp.net": {
+    "nombre": "56982377029",
+    "pushName": "hermandaddelsur spa",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5217251140688@s.whatsapp.net": {
+    "nombre": "5217251140688",
+    "pushName": "Slash",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5354783888@s.whatsapp.net": {
+    "nombre": "5354783888",
+    "pushName": "Luka",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5493412742728@s.whatsapp.net": {
+    "nombre": "5493412742728",
+    "pushName": "Javier",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "573229029525@s.whatsapp.net": {
+    "nombre": "573229029525",
+    "pushName": "~~",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5214781088094@s.whatsapp.net": {
+    "nombre": "5214781088094",
+    "pushName": "Armando",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5213339936604@s.whatsapp.net": {
+    "nombre": "5213339936604",
+    "pushName": "°•°•°•°•",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "2349020885988@s.whatsapp.net": {
+    "nombre": "2349020885988",
+    "pushName": "Jessica",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5213522086670@s.whatsapp.net": {
+    "nombre": "5213522086670",
+    "pushName": "Cris",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "51931573340@s.whatsapp.net": {
+    "nombre": "51931573340",
+    "pushName": "Luis pariona",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "19285103661@s.whatsapp.net": {
+    "nombre": "19285103661",
+    "pushName": "Bernardo",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5217223744369@s.whatsapp.net": {
+    "nombre": "5217223744369",
+    "pushName": "hola",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5219516353239@s.whatsapp.net": {
+    "nombre": "5219516353239",
+    "pushName": "ㅤ",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "59898744136@s.whatsapp.net": {
+    "nombre": "59898744136",
+    "pushName": "Inti Labora",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5213344267544@s.whatsapp.net": {
+    "nombre": "5213344267544",
+    "pushName": "..,...",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5212204899639@s.whatsapp.net": {
+    "nombre": "5212204899639",
+    "pushName": "ra",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5213891196368@s.whatsapp.net": {
+    "nombre": "5213891196368",
+    "pushName": ".",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "2349025822854@s.whatsapp.net": {
+    "nombre": "2349025822854",
+    "pushName": "Mariah",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "212679688893@s.whatsapp.net": {
+    "nombre": "212679688893",
+    "pushName": "naouas",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "19152471039@s.whatsapp.net": {
+    "nombre": "19152471039",
+    "pushName": "CONAN EL BÁRBARO",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "595993418542@s.whatsapp.net": {
+    "nombre": "595993418542",
+    "pushName": "Milagros De Villalba",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "18096635343@s.whatsapp.net": {
+    "nombre": "18096635343",
+    "pushName": ".me",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5219831555804@s.whatsapp.net": {
+    "nombre": "5219831555804",
+    "pushName": ".",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5216641425127@s.whatsapp.net": {
+    "nombre": "5216641425127",
+    "pushName": "Brando😏🫡🙏🏼",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "584248412298@s.whatsapp.net": {
+    "nombre": "584248412298",
+    "pushName": ".j",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "13473395934@s.whatsapp.net": {
+    "nombre": "13473395934",
+    "pushName": "Said",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5216864257191@s.whatsapp.net": {
+    "nombre": "5216864257191",
+    "pushName": "⸸⛧RevLux⛧⸸",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5214791782112@s.whatsapp.net": {
+    "nombre": "5214791782112",
+    "pushName": "…",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "573007564823@s.whatsapp.net": {
+    "nombre": "573007564823",
+    "pushName": "Ronaldo Cr",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "50583668938@s.whatsapp.net": {
+    "nombre": "50583668938",
+    "pushName": "Erick Hernandez",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5216873677415@s.whatsapp.net": {
+    "nombre": "5216873677415",
+    "pushName": "Alejandra 💋💗",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5216182699140@s.whatsapp.net": {
+    "nombre": "5216182699140",
+    "pushName": "Olmeda Lares",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "13024689650@s.whatsapp.net": {
+    "nombre": "13024689650",
+    "pushName": "Fr",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5213330077214@s.whatsapp.net": {
+    "nombre": "5213330077214",
+    "pushName": "Abel Eduardo Chávez Pedroza",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "573209803479@s.whatsapp.net": {
+    "nombre": "573209803479",
+    "pushName": "Eberth Ruiz 😎",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5215653257198@s.whatsapp.net": {
+    "nombre": "5215653257198",
+    "pushName": "Dann",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "59177970965@s.whatsapp.net": {
+    "nombre": "59177970965",
+    "pushName": ".",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "248146097619098@lid": {
+    "nombre": "248146097619098",
+    "pushName": "...",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5219214992073@s.whatsapp.net": {
+    "nombre": "5219214992073",
+    "pushName": "Martin Martinez",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "50366844574@s.whatsapp.net": {
+    "nombre": "50366844574",
+    "pushName": "aca",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "18139977465@s.whatsapp.net": {
+    "nombre": "18139977465",
+    "pushName": "Kevin",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "593994157764@s.whatsapp.net": {
+    "nombre": "593994157764",
+    "pushName": "La BB",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5217731559083@s.whatsapp.net": {
+    "nombre": "5217731559083",
+    "pushName": "Daniel 🚀",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5214432408034@s.whatsapp.net": {
+    "nombre": "5214432408034",
+    "pushName": "Sªmu3l🎠",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "573225828997@s.whatsapp.net": {
+    "nombre": "573225828997",
+    "pushName": "Joyeria Balmot",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "34601154112@s.whatsapp.net": {
+    "nombre": "34601154112",
+    "pushName": "Mike Ott Tormos",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "34658535863@s.whatsapp.net": {
+    "nombre": "34658535863",
+    "pushName": "Tomeu  ensis",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "2348169271005@s.whatsapp.net": {
+    "nombre": "2348169271005",
+    "pushName": "varan",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5493442683585@s.whatsapp.net": {
+    "nombre": "5493442683585",
+    "pushName": "carlos p",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "50663919288@s.whatsapp.net": {
+    "nombre": "50663919288",
+    "pushName": "👀",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5215664973024@s.whatsapp.net": {
+    "nombre": "5215664973024",
+    "pushName": "Manuel garcia y asociados",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5215536792994@s.whatsapp.net": {
+    "nombre": "5215536792994",
+    "pushName": ".",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5213333380519@s.whatsapp.net": {
+    "nombre": "5213333380519",
+    "pushName": "josh",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "555195839512@s.whatsapp.net": {
+    "nombre": "555195839512",
+    "pushName": "Jaison Witcel",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "573332902512@s.whatsapp.net": {
+    "nombre": "573332902512",
+    "pushName": "Johan 👽👽",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 2,
+    "experiencia": 90,
+    "mensajes": 38,
+    "ultimoMensaje": 1798807911321,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    },
+    "mensajesSemana": 38
+  },
+  "50494111897@s.whatsapp.net": {
+    "nombre": "50494111897",
+    "pushName": "~German×Rivera~ :v",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5493446366117@s.whatsapp.net": {
+    "nombre": "5493446366117",
+    "pushName": "Chulu",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5217731069497@s.whatsapp.net": {
+    "nombre": "5217731069497",
+    "pushName": "Franco 😎",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "34633773489@s.whatsapp.net": {
+    "nombre": "34633773489",
+    "pushName": "David",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5214921725703@s.whatsapp.net": {
+    "nombre": "5214921725703",
+    "pushName": "💖lizbeth💖",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "5215652158607@s.whatsapp.net": {
+    "nombre": "5215652158607",
+    "pushName": "Karla ❤️",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "595992175267@s.whatsapp.net": {
+    "nombre": "595992175267",
+    "pushName": "DIEGO👑",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "34651683951@s.whatsapp.net": {
+    "nombre": "34651683951",
+    "pushName": "G&L",
+    "monedas": 200,
+    "banco": 0,
+    "ultimoDiario": null,
+    "ultimoTrabajo": null,
+    "inventario": [],
+    "nivel": 1,
+    "experiencia": 0,
+    "mensajes": 0,
+    "ultimoMensaje": null,
+    "pareja": null,
+    "parejaNombre": null,
+    "cumpleanos": null,
+    "genero": null,
+    "descripcion": null,
+    "advertencias": 0,
+    "haremGrupo": {
+      "120363426185401970@g.us": []
+    }
+  },
+  "19194217054@s.whatsapp.net": {
+    "nombre": "19194217054",
+    "pushName": "Kriss M_sT",
     "monedas": 200,
     "banco": 0,
     "ultimoDiario": null,

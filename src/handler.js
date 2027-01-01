@@ -289,55 +289,43 @@ const pinMap = new Map();
 
 // ── Descarga directa de un pin por URL ────────────────────────────────────
 // Intenta primero con cheerio (YotsubaBot approach), luego cae al método legacy
-async function _manejarDescargaPin(sock, from, url) {
-    // Intento 1: cheerio scraping (sin deps de OAuth)
-    try {
-        const { tipo, url: mediaUrl, titulo } = await _descargarPinCheerio(url);
-        const caption = `◈ *Pinterest*${titulo ? `\
-// ── Helper: re-codificar video para que WhatsApp lo acepte (Termux) ──────
-const { execFile } = require('child_process');
-const { promisify } = require('util');
-const execFileAsync = promisify(execFile);
-const path = require('path');
-const fs = require('fs-extra');
-const os = require('os');
 
+// PIN_HELPER: deja el video en un formato que WhatsApp reproduce
 async function _fixVideoForWhatsApp(buffer) {
-    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'pinvid-'));
-    const inPath  = path.join(tmpDir, 'in.mp4');
-    const outPath = path.join(tmpDir, 'out.mp4');
+    const fsx = require('fs-extra');
+    const ruta = require('path');
+    const run = require('util').promisify(require('child_process').execFile);
+    const dir = await fsx.mkdtemp(ruta.join(require('os').tmpdir(), 'pinvid-'));
+    const entrada = ruta.join(dir, 'in.mp4');
+    const salida = ruta.join(dir, 'out.mp4');
     try {
-        await fs.writeFile(inPath, buffer);
-        try {
-            await execFileAsync('ffmpeg', [
-                '-y', '-i', inPath,
-                '-c', 'copy',
-                '-movflags', '+faststart',
-                outPath
-            ], { timeout: 30000 });
-            const remuxed = await fs.readFile(outPath);
-            if (remuxed.length > 1000) return remuxed;
-        } catch {}
-        await execFileAsync('ffmpeg', [
-            '-y', '-i', inPath,
-            '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '28',
-            '-c:a', 'aac', '-b:a', '96k',
-            '-movflags', '+faststart',
-            '-pix_fmt', 'yuv420p',
+        await fsx.writeFile(entrada, buffer);
+        await run('ffmpeg', ['-y', '-i', entrada,
+            '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '28', '-pix_fmt', 'yuv420p',
             '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2',
-            outPath
-        ], { timeout: 180000 });
-        const fixed = await fs.readFile(outPath);
-        return fixed.length > 1000 ? fixed : buffer;
+            '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', salida], { timeout: 180000 });
+        return await fsx.readFile(salida);
     } catch (e) {
-        console.error('[PIN-VIDEO] ffmpeg falló:', e.message);
+        console.error('[PIN-VIDEO] ffmpeg falló:', e.message.split('\n')[0]);
         return buffer;
     } finally {
-        try { await fs.remove(tmpDir); } catch {}
+        await fsx.remove(dir).catch(() => {});
     }
 }
 
-n◇ ${titulo}` : ''}`;
+async function _manejarDescargaPin(sock, from, url) {
+    // Intento 1: cheerio scraping (sin deps de OAuth)
+    try {
+        const { tipo, url: mediaUrl, extra } = await _descargarPinCheerio(url);
+        if (tipo !== 'video') throw new Error('sin video, se revisa con el otro método');
+        const { resolverPinIt, fetchPinInfo } = require('./pinterest');
+        const id = String(await resolverPinIt(url)).match(/\/pin\/(\d+)/)?.[1];
+        const detalle = id ? await fetchPinInfo(id) : null;
+        const datos = { ...extra };
+        for (const [k, v] of Object.entries(detalle || {})) {
+            if (v && k !== 'tipo') datos[k] = v;
+        }
+        const caption = require('./pin_info').captionPin(datos);
         if (tipo === 'video') {
             let buf = await _descargarImgBuffer(mediaUrl);
             buf = await _fixVideoForWhatsApp(buf);
@@ -400,15 +388,7 @@ async function _descargarImgBuffer(url) {
 }
 
 function _buildPinCaption(query, item) {
-    const lineas = [];
-    lineas.push('ֺ ˳ּ𑁍 ׁ🍧 〫\u200b〇ׁ┄ *PIN DE PINTEREST*┄〇ׁ🍧˳ּ𑁍 ׁ ׅ');
-    lineas.push('━ׁ┉ׅ─ׁ┉ׅ─ׁ─ׁ─ׁ┉ׅ─ׁ─ׁ┉ׅ─˳ּ𑁍 ┉ׁ─ׅ─ׁ┉ׅ─ׁ─ׁ┉ׅ─ׁ─ׅ┉ׁ━ִ');
-    lineas.push('');
-    lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Búsqueda: *${query}*`);
-    if (item.titulo) lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Título: *${item.titulo}*`);
-    if (item.descripcion) lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Descripción: *${item.descripcion}*`);
-    if (item.autor) lineas.push(`> ׄㅤ⏤͟͟͞͞✩ Autor: *${item.autor}*`);
-    return lineas.join('\n');
+    return require('./pin_info').captionPin(item, query);
 }
 
 async function _obtenerPoolPins(query) {
@@ -442,7 +422,10 @@ async function _descargarPinCheerio(url) {
     const videoTag = $('script[data-test-id="video-snippet"]');
     if (videoTag.length) {
         const result = JSON.parse(videoTag.text());
-        return { tipo: 'video', url: result.contentUrl, titulo: result.name || '' };
+        return { tipo: 'video', url: result.contentUrl, titulo: result.name || '', extra: {
+            tipo: 'video', titulo: result.name, descripcion: result.description,
+            autor: result.creator?.name, fecha: result.uploadDate,
+        } };
     }
     const relayScript = $("script[data-relay-response='true']").eq(0).text();
     if (relayScript) {
@@ -2272,6 +2255,8 @@ async function manejarMensaje(sock, msg, groupMetadata) {
                 await cmdTwitter(sockR, jid, args); break;
             case 'instagram': case 'ig': case 'reel':
                 await cmdInstagram(sockR, jid, args); break;
+            case 'pinvideo':
+                await require('./pinvideo').cmdPinVideo(sockR, jid, [].concat(args || []).join(' ').trim()); break;
             case 'pin': case 'pinterest':
                 await manejarPin(sockR, msg); break;
             case 'pines':

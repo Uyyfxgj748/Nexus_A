@@ -3474,14 +3474,6 @@
       "id": "unohana_retsu"
     },
     {
-      "nombre": "Hirako Shinji",
-      "genero": "Hombre",
-      "serie": "Bleach",
-      "valor": 1200,
-      "tag": "hirako_shinji",
-      "id": "hirako_shinji"
-    },
-    {
       "nombre": "Harribel",
       "genero": "Mujer",
       "serie": "Bleach",
@@ -3528,14 +3520,6 @@
       "valor": 1000,
       "tag": "nelliel_tu_odelschwanck",
       "id": "nelliel_tu_odelschwanck"
-    },
-    {
-      "nombre": "Soi Fon",
-      "genero": "Mujer",
-      "serie": "Bleach",
-      "valor": 1000,
-      "tag": "soi_fon",
-      "id": "soi_fon"
     },
     {
       "nombre": "Sajin Komamura",
@@ -4904,14 +4888,6 @@
       "valor": 1500,
       "tag": "itoshi_sae",
       "id": "itoshi_sae"
-    },
-    {
-      "nombre": "Itoshi Rin",
-      "genero": "Hombre",
-      "serie": "Blue Lock",
-      "valor": 1400,
-      "tag": "itoshi_rin",
-      "id": "itoshi_rin"
     },
     {
       "nombre": "Kaiser",
@@ -6667,14 +6643,6 @@
       "id": "reine_murasame_date_a_live"
     },
     {
-      "nombre": "White Queen",
-      "genero": "Mujer",
-      "serie": "Date A Live",
-      "valor": 457,
-      "tag": "white_queen_(date_a_live)",
-      "id": "white_queen_date_a_live"
-    },
-    {
       "nombre": "Mana Takamiya",
       "genero": "Mujer",
       "serie": "Date A Live",
@@ -6865,14 +6833,6 @@
       "valor": 800,
       "tag": "mello_(death_note)",
       "id": "mello_death_note"
-    },
-    {
-      "nombre": "Rem death note",
-      "genero": "Mujer",
-      "serie": "Death Note",
-      "valor": 700,
-      "tag": "rem_(death_note)",
-      "id": "rem_death_note"
     },
     {
       "nombre": "Ryuk",
@@ -8197,22 +8157,6 @@
       "id": "ganesha_dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_daro"
     },
     {
-      "nombre": "Hiryute Tiona",
-      "genero": "Mujer",
-      "serie": "Dungeon Ni Deai Wo Motomeru No Wa Machigatteiru Darou Ka",
-      "valor": 145,
-      "tag": "tiona_hiryute",
-      "id": "hiryute_tiona_dungeon_ni_deai_wo_motomeru_no_wa_machigatteir"
-    },
-    {
-      "nombre": "Alf Ljos Riveria",
-      "genero": "Mujer",
-      "serie": "Dungeon Ni Deai Wo Motomeru No Wa Machigatteiru Darou Ka",
-      "valor": 104,
-      "tag": "riveria_ljos_alf",
-      "id": "alf_ljos_riveria_dungeon_ni_deai_wo_motomeru_no_wa_machigatt"
-    },
-    {
       "nombre": "Edd",
       "genero": "Hombre",
       "serie": "Eddsworld",
@@ -8515,14 +8459,6 @@
       "valor": 13030,
       "tag": "artoria_pendragon_(fate)",
       "id": "artoria_pendragon_fate"
-    },
-    {
-      "nombre": "Rin Tohsaka",
-      "genero": "Mujer",
-      "serie": "Fate",
-      "valor": 12550,
-      "tag": "rin_tohsaka",
-      "id": "rin_tohsaka"
     },
     {
       "nombre": "Medusa",
@@ -9445,14 +9381,6 @@
       "id": "columbina"
     },
     {
-      "nombre": "Ayaka Kamisato",
-      "genero": "Mujer",
-      "serie": "Genshin Impact",
-      "valor": 13119,
-      "tag": "kamisato_ayaka_genshin_impa",
-      "id": "ayaka_kamisato"
-    },
-    {
       "nombre": "Miko Yae",
       "genero": "Mujer",
       "serie": "Genshin Impact",
@@ -9597,14 +9525,6 @@
       "id": "barbara_genshin_impact"
     },
     {
-      "nombre": "Raiden Shogun",
-      "genero": "Mujer",
-      "serie": "Genshin Impact",
-      "valor": 1200,
-      "tag": "raiden_shogun",
-      "id": "raiden_shogun"
-    },
-    {
       "nombre": "Neuvilette",
       "genero": "Hombre",
       "serie": "Genshin Impact",
@@ -9635,14 +9555,6 @@
       "valor": 1150,
       "tag": "arlecchino_(genshin_impact)",
       "id": "arlecchino_genshin_impact"
-    },
-    {
-      "nombre": "Yae Miko",
-      "genero": "Mujer",
-      "serie": "Genshin Impact",
-      "valor": 1100,
-      "tag": "yae_miko",
-      "id": "yae_miko"
     },
     {
       "nombre": "Furina",
@@ -12357,28 +12269,12 @@
       "id": "elysia_honkai"
     },
     {
-      "nombre": "Raiden Mei",
-      "genero": "Mujer",
-      "serie": "Honkai Impact",
-      "valor": 1100,
-      "tag": "raiden_mei",
-      "id": "raiden_mei"
-    },
-    {
       "nombre": "Kiana",
       "genero": "Mujer",
       "serie": "Honkai Impact",
       "valor": 1000,
       "tag": "kiana_kaslana",
       "id": "kiana_kaslana"
-    },
-    {
-      "nombre": "Bronya Zaychik",
-      "genero": "Mujer",
-      "serie": "Honkai Impact",
-      "valor": 1000,
-      "tag": "bronya_zaychik",
-      "id": "bronya_zaychik"
     },
     {
       "nombre": "Seele Vollerei",
@@ -14197,14 +14093,6 @@
       "id": "speedwagon_eo_robert"
     },
     {
-      "nombre": "Dio Brando",
-      "genero": "Hombre",
-      "serie": "JoJo's Bizarre Adventure",
-      "valor": 1500,
-      "tag": "dio_brando",
-      "id": "dio_brando"
-    },
-    {
       "nombre": "Jotaro Kujo",
       "genero": "Hombre",
       "serie": "JoJo's Bizarre Adventure",
@@ -14219,14 +14107,6 @@
       "valor": 1300,
       "tag": "kujo_jolyne",
       "id": "cujoh_jolyne"
-    },
-    {
-      "nombre": "Giorno Giovanna",
-      "genero": "Hombre",
-      "serie": "JoJo's Bizarre Adventure",
-      "valor": 1200,
-      "tag": "giorno_giovanna",
-      "id": "giorno_giovanna"
     },
     {
       "nombre": "Yoshikage Kira",
@@ -14251,14 +14131,6 @@
       "valor": 1000,
       "tag": "lisa_lisa_(jojo)",
       "id": "lisa_lisa_jojo"
-    },
-    {
-      "nombre": "Gyro Zeppeli",
-      "genero": "Hombre",
-      "serie": "JoJo's Bizarre Adventure",
-      "valor": 900,
-      "tag": "gyro_zeppeli",
-      "id": "gyro_zeppeli"
     },
     {
       "nombre": "Yasuho Hirose",
@@ -18109,22 +17981,6 @@
       "id": "miyako_arima"
     },
     {
-      "nombre": "Mita Crazy",
-      "genero": "Mujer",
-      "serie": "MiSide",
-      "valor": 8632,
-      "tag": "crazy_mita_(miside)_miside",
-      "id": "mita_crazy"
-    },
-    {
-      "nombre": "Mita Kind",
-      "genero": "Mujer",
-      "serie": "MiSide",
-      "valor": 7492,
-      "tag": "kind_mita_(miside)_miside",
-      "id": "mita_kind"
-    },
-    {
       "nombre": "Mita Cool",
       "genero": "Mujer",
       "serie": "MiSide",
@@ -18133,36 +17989,12 @@
       "id": "mita_cool"
     },
     {
-      "nombre": "Mita Chibi",
-      "genero": "Mujer",
-      "serie": "MiSide",
-      "valor": 7000,
-      "tag": "chibi_mita_(miside)_miside",
-      "id": "mita_chibi"
-    },
-    {
       "nombre": "Mita Sleepy",
       "genero": "Mujer",
       "serie": "MiSide",
       "valor": 6435,
       "tag": "sleepy_mita_(miside)_miside",
       "id": "mita_sleepy"
-    },
-    {
-      "nombre": "Mita Tiny",
-      "genero": "Mujer",
-      "serie": "MiSide",
-      "valor": 6084,
-      "tag": "tiny_mita_(miside)_miside",
-      "id": "mita_tiny"
-    },
-    {
-      "nombre": "Mita 2d",
-      "genero": "Mujer",
-      "serie": "MiSide",
-      "valor": 5896,
-      "tag": "2d_mita_(miside)_miside",
-      "id": "mita_2d"
     },
     {
       "nombre": "Crazy Mita",
@@ -18216,15 +18048,6 @@
       "favorito": false,
       "id": "miside_tiny_mita",
       "tag": "tiny_mita_(miside)"
-    },
-    {
-      "nombre": "Sleepy Mita",
-      "serie": "MiSide",
-      "genero": "Mujer",
-      "valor": 980,
-      "favorito": false,
-      "id": "miside_sleepy_mita",
-      "tag": "sleepy_mita_(miside)"
     },
     {
       "nombre": "Kind Mita",
@@ -20970,14 +20793,6 @@
       "valor": 1300,
       "tag": "trafalgar_law",
       "id": "trafalgar_law"
-    },
-    {
-      "nombre": "Boa Hancock",
-      "genero": "Mujer",
-      "serie": "One Piece",
-      "valor": 1200,
-      "tag": "boa_hancock",
-      "id": "boa_hancock"
     },
     {
       "nombre": "Sabo",
@@ -24426,14 +24241,6 @@
       "id": "chibi_chibi_sailor_moon"
     },
     {
-      "nombre": "Hino Rei",
-      "genero": "Mujer",
-      "serie": "Sailor Moon",
-      "valor": 715,
-      "tag": "rei_hino",
-      "id": "hino_rei_sailor_moon"
-    },
-    {
       "nombre": "Cosmos Sailor",
       "genero": "Mujer",
       "serie": "Sailor Moon",
@@ -25994,14 +25801,6 @@
       "id": "colette_lana_silent_witch_chinmoku_no_majo_no_kakushigoto"
     },
     {
-      "nombre": "Everett Monica",
-      "genero": "Mujer",
-      "serie": "Silent Witch Chinmoku No Majo No Kakushigoto",
-      "valor": 319,
-      "tag": "monica_everett",
-      "id": "everett_monica_silent_witch_chinmoku_no_majo_no_kakushigoto"
-    },
-    {
       "nombre": "Norton Isabelle",
       "genero": "Mujer",
       "serie": "Silent Witch Chinmoku No Majo No Kakushigoto",
@@ -26418,14 +26217,6 @@
       "id": "sung_jinwoo"
     },
     {
-      "nombre": "Thomas Andre",
-      "genero": "Hombre",
-      "serie": "Solo Leveling",
-      "valor": 2000,
-      "tag": "thomas_andre_(solo_leveling)",
-      "id": "thomas_andre_solo_leveling"
-    },
-    {
       "nombre": "Go Gunhee",
       "genero": "Hombre",
       "serie": "Solo Leveling",
@@ -26440,14 +26231,6 @@
       "valor": 1500,
       "tag": "beru_(solo_leveling)",
       "id": "beru_solo_leveling"
-    },
-    {
-      "nombre": "Cha Hae-In",
-      "genero": "Mujer",
-      "serie": "Solo Leveling",
-      "valor": 1400,
-      "tag": "cha_hae-in",
-      "id": "cha_hae_in"
     },
     {
       "nombre": "Baek Yoonho",
@@ -27296,14 +27079,6 @@
       "valor": 800,
       "tag": "kiryu_moeka",
       "id": "kiryu_moeka"
-    },
-    {
-      "nombre": "Zuberg Alice",
-      "genero": "Mujer",
-      "serie": "Sword Art Online",
-      "valor": 11483,
-      "tag": "alice_zuberg_sword_art_on",
-      "id": "zuberg_alice"
     },
     {
       "nombre": "Shino Asada",
@@ -28632,36 +28407,12 @@
       "id": "sylvie_indrath"
     },
     {
-      "nombre": "Alice Leywin",
-      "genero": "Mujer",
-      "serie": "The Beginning After The End",
-      "valor": 5971,
-      "tag": "alice_leywin_the_beginnin",
-      "id": "alice_leywin"
-    },
-    {
-      "nombre": "Eralith Tessia",
-      "genero": "Mujer",
-      "serie": "The Beginning After The End",
-      "valor": 813,
-      "tag": "tessia_eralith",
-      "id": "eralith_tessia_the_beginning_after_the_end"
-    },
-    {
       "nombre": "Aurae Varay",
       "genero": "Mujer",
       "serie": "The Beginning After The End",
       "valor": 808,
       "tag": "varay_aurae",
       "id": "aurae_varay_the_beginning_after_the_end"
-    },
-    {
-      "nombre": "Indrath Sylvie",
-      "genero": "Mujer",
-      "serie": "The Beginning After The End",
-      "valor": 674,
-      "tag": "sylvie_indrath",
-      "id": "indrath_sylvie_the_beginning_after_the_end"
     },
     {
       "nombre": "Vritra Melzri",
@@ -31160,14 +30911,6 @@
       "id": "len_kagamine"
     },
     {
-      "nombre": "Neru Akita",
-      "genero": "Mujer",
-      "serie": "Vocaloid",
-      "valor": 8444,
-      "tag": "akita_neru_vocaloid",
-      "id": "neru_akita"
-    },
-    {
       "nombre": "Haku Yowane",
       "genero": "Mujer",
       "serie": "Vocaloid",
@@ -31216,14 +30959,6 @@
       "id": "gakupo_kamui"
     },
     {
-      "nombre": "Yukari Yuzuki",
-      "genero": "Mujer",
-      "serie": "Vocaloid",
-      "valor": 7406,
-      "tag": "yuzuki_yukari_vocaloid",
-      "id": "yukari_yuzuki"
-    },
-    {
       "nombre": "Xingchen",
       "genero": "Mujer",
       "serie": "Vocaloid",
@@ -31254,14 +30989,6 @@
       "valor": 6943,
       "tag": "oliver_(vocaloid)",
       "id": "oliver"
-    },
-    {
-      "nombre": "Yuki Kaai",
-      "genero": "Mujer",
-      "serie": "Vocaloid",
-      "valor": 6918,
-      "tag": "kaai_yuki_vocaloid",
-      "id": "yuki_kaai"
     },
     {
       "nombre": "Tianyi Luo",
@@ -31398,14 +31125,6 @@
       "valor": 5595,
       "tag": "zunko_tohoku",
       "id": "tohoku_zunko"
-    },
-    {
-      "nombre": "Akari Kizuna",
-      "genero": "Mujer",
-      "serie": "Vocaloid",
-      "valor": 5586,
-      "tag": "kizuna_akari_vocaloid",
-      "id": "akari_kizuna"
     },
     {
       "nombre": "Hime Meika",
@@ -31726,14 +31445,6 @@
       "valor": 1200,
       "tag": "megurine_luka",
       "id": "megurine_luka"
-    },
-    {
-      "nombre": "Kagamine Rin",
-      "genero": "Mujer",
-      "serie": "Vocaloid",
-      "valor": 1100,
-      "tag": "kagamine_rin",
-      "id": "kagamine_rin"
     },
     {
       "nombre": "Kaito",
@@ -32752,30 +32463,6 @@
       "id": "manabu_horikita_youkoso_jitsuryoku_shijou_shugi_no_kyoushits"
     },
     {
-      "nombre": "Demara Nicole",
-      "genero": "Mujer",
-      "serie": "Zenless Zone Zero",
-      "valor": 9047,
-      "tag": "nicole_demara_zenless_zone",
-      "id": "demara_nicole"
-    },
-    {
-      "nombre": "White Burnice",
-      "genero": "Mujer",
-      "serie": "Zenless Zone Zero",
-      "valor": 8094,
-      "tag": "burnice_white_zenless_zone",
-      "id": "white_burnice"
-    },
-    {
-      "nombre": "Wheel Piper",
-      "genero": "Mujer",
-      "serie": "Zenless Zone Zero",
-      "valor": 7378,
-      "tag": "piper_wheel_zenless_zone",
-      "id": "wheel_piper"
-    },
-    {
       "nombre": "Ye Shunguang",
       "genero": "Mujer",
       "serie": "Zenless Zone Zero",
@@ -32790,14 +32477,6 @@
       "valor": 309,
       "tag": "rain_(zenless_zone_zero)",
       "id": "rain_zenless_zone_zero"
-    },
-    {
-      "nombre": "Doe Jane",
-      "genero": "Mujer",
-      "serie": "Zenless Zone Zero",
-      "valor": 5528,
-      "tag": "jane_doe_(zenless_zone_zero)_zenless_zone",
-      "id": "doe_jane"
     },
     {
       "nombre": "Lucia Elowen",
@@ -32896,14 +32575,6 @@
       "id": "banshee_vivian_zenless_zone_zero"
     },
     {
-      "nombre": "Yuan Zhu",
-      "genero": "Mujer",
-      "serie": "Zenless Zone Zero",
-      "valor": 1275,
-      "tag": "zhu_yuan",
-      "id": "yuan_zhu_zenless_zone_zero"
-    },
-    {
       "nombre": "11 Soldier",
       "genero": "Mujer",
       "serie": "Zenless Zone Zero",
@@ -32942,14 +32613,6 @@
       "valor": 1050,
       "tag": "astra_yao_(zzz)",
       "id": "astra_yao_zzz"
-    },
-    {
-      "nombre": "Caesar King",
-      "genero": "Mujer",
-      "serie": "Zenless Zone Zero",
-      "valor": 1050,
-      "tag": "caesar_king_(zzz)",
-      "id": "caesar_king_zzz"
     },
     {
       "nombre": "Jane Doe",
@@ -33102,14 +32765,6 @@
       "valor": 618,
       "tag": "tsukishiro_yanagi",
       "id": "yanagi_tsukishiro_zenless_zone_zero"
-    },
-    {
-      "nombre": "Yao Astra",
-      "genero": "Mujer",
-      "serie": "Zenless Zone Zero",
-      "valor": 565,
-      "tag": "astra_yao",
-      "id": "yao_astra_zenless_zone_zero"
     },
     {
       "nombre": "Montefio De Luciana",
@@ -33696,14 +33351,6 @@
       "id": "eren_yeager_shingeki_no_kyojin"
     },
     {
-      "nombre": "Hange Zoe",
-      "genero": "Desconocido",
-      "serie": "Shingeki no Kyojin",
-      "valor": 5080,
-      "tag": "hange_zoe_(shingeki_no_kyojin)",
-      "id": "hange_zoe_shingeki_no_kyojin"
-    },
-    {
       "nombre": "Krista Lenz",
       "genero": "Mujer",
       "serie": "Shingeki no Kyojin",
@@ -33726,54 +33373,6 @@
       "valor": 852,
       "tag": "narrator",
       "id": "narrator_shingeki_no_kyojin"
-    },
-    {
-      "nombre": "Bertolt Hoover",
-      "genero": "Hombre",
-      "serie": "Shingeki no Kyojin",
-      "valor": 393,
-      "tag": "bertolt_hoover_(shingeki_no_kyojin)_2",
-      "id": "bertolt_hoover_shingeki_no_kyojin_2"
-    },
-    {
-      "nombre": "Dot Pixis",
-      "genero": "Hombre",
-      "serie": "Shingeki no Kyojin",
-      "valor": 328,
-      "tag": "dot_pixis_(shingeki_no_kyojin)",
-      "id": "dot_pixis_shingeki_no_kyojin"
-    },
-    {
-      "nombre": "Petra Ral",
-      "genero": "Mujer",
-      "serie": "Shingeki no Kyojin",
-      "valor": 324,
-      "tag": "petra_ral_(shingeki_no_kyojin)",
-      "id": "petra_ral_shingeki_no_kyojin"
-    },
-    {
-      "nombre": "Marco Bott",
-      "genero": "Hombre",
-      "serie": "Shingeki no Kyojin",
-      "valor": 303,
-      "tag": "marco_bott_(shingeki_no_kyojin)",
-      "id": "marco_bott_shingeki_no_kyojin"
-    },
-    {
-      "nombre": "Hitch Dreyse",
-      "genero": "Mujer",
-      "serie": "Shingeki no Kyojin",
-      "valor": 303,
-      "tag": "hitch_dreyse_(shingeki_no_kyojin)",
-      "id": "hitch_dreyse_shingeki_no_kyojin"
-    },
-    {
-      "nombre": "Keith Shadis",
-      "genero": "Hombre",
-      "serie": "Shingeki no Kyojin",
-      "valor": 190,
-      "tag": "keith_shadis_(shingeki_no_kyojin)",
-      "id": "keith_shadis_shingeki_no_kyojin"
     },
     {
       "nombre": "Mike Zacharias",
@@ -34944,14 +34543,6 @@
       "id": "tomo_hosaka_sword_art_online"
     },
     {
-      "nombre": "Alicia Rue",
-      "genero": "Mujer",
-      "serie": "Sword Art Online",
-      "valor": 136,
-      "tag": "alicia_rue_(sword_art_online)",
-      "id": "alicia_rue_sword_art_online"
-    },
-    {
       "nombre": "Vassago Casals",
       "genero": "Desconocido",
       "serie": "Sword Art Online",
@@ -35022,14 +34613,6 @@
       "valor": 103,
       "tag": "eugene",
       "id": "eugene_sword_art_online"
-    },
-    {
-      "nombre": "Nobuyuki Sugou",
-      "genero": "Desconocido",
-      "serie": "Sword Art Online",
-      "valor": 103,
-      "tag": "nobuyuki_sugou_(sword_art_online)",
-      "id": "nobuyuki_sugou_sword_art_online"
     },
     {
       "nombre": "Shouko Nishimiya",
@@ -35976,14 +35559,6 @@
       "id": "felix_argyle_re_zero_kara_hajimeru_isekai_seikatsu"
     },
     {
-      "nombre": "Crusch Karsten",
-      "genero": "Mujer",
-      "serie": "Re:Zero kara Hajimeru Isekai Seikatsu",
-      "valor": 563,
-      "tag": "crusch_karsten_(re:zero_kara_hajimeru_isekai_seikatsu)",
-      "id": "crusch_karsten_re_zero_kara_hajimeru_isekai_seikatsu"
-    },
-    {
       "nombre": "Puck (Re:Zero kara Hajimeru Isekai Seikatsu OVAs)",
       "genero": "Desconocido",
       "serie": "Re:Zero kara Hajimeru Isekai Seikatsu OVAs",
@@ -36024,22 +35599,6 @@
       "id": "julius_euclius_re_zero_kara_hajimeru_isekai_seikatsu"
     },
     {
-      "nombre": "Priscilla Barielle",
-      "genero": "Mujer",
-      "serie": "Re:Zero kara Hajimeru Isekai Seikatsu",
-      "valor": 372,
-      "tag": "priscilla_barielle_(re:zero_kara_hajimeru_isekai_seikatsu)",
-      "id": "priscilla_barielle_re_zero_kara_hajimeru_isekai_seikatsu"
-    },
-    {
-      "nombre": "Frederica Baumann",
-      "genero": "Mujer",
-      "serie": "Re:Zero kara Hajimeru Isekai Seikatsu",
-      "valor": 312,
-      "tag": "frederica_baumann_(re:zero_kara_hajimeru_isekai_seikatsu)",
-      "id": "frederica_baumann_re_zero_kara_hajimeru_isekai_seikatsu"
-    },
-    {
       "nombre": "Elsa Granhiert",
       "genero": "Mujer",
       "serie": "Re:Zero kara Hajimeru Isekai Seikatsu",
@@ -36062,38 +35621,6 @@
       "valor": 246,
       "tag": "patrasche",
       "id": "patrasche_re_zero_kara_hajimeru_isekai_seikatsu"
-    },
-    {
-      "nombre": "Petra Leyte",
-      "genero": "Mujer",
-      "serie": "Re:Zero kara Hajimeru Isekai Seikatsu",
-      "valor": 245,
-      "tag": "petra_leyte_(re:zero_kara_hajimeru_isekai_seikatsu)",
-      "id": "petra_leyte_re_zero_kara_hajimeru_isekai_seikatsu"
-    },
-    {
-      "nombre": "Anastasia Hoshin",
-      "genero": "Mujer",
-      "serie": "Re:Zero kara Hajimeru Isekai Seikatsu",
-      "valor": 241,
-      "tag": "anastasia_hoshin_(re:zero_kara_hajimeru_isekai_seikatsu)",
-      "id": "anastasia_hoshin_re_zero_kara_hajimeru_isekai_seikatsu"
-    },
-    {
-      "nombre": "Theresia van Astrea",
-      "genero": "Mujer",
-      "serie": "Re:Zero kara Hajimeru Isekai Seikatsu",
-      "valor": 218,
-      "tag": "theresia_van_astrea_(re:zero_kara_hajimeru_isekai_seikatsu)",
-      "id": "theresia_van_astrea_re_zero_kara_hajimeru_isekai_seikatsu"
-    },
-    {
-      "nombre": "Mimi Pearlbaton",
-      "genero": "Mujer",
-      "serie": "Re:Zero kara Hajimeru Isekai Seikatsu",
-      "valor": 177,
-      "tag": "mimi_pearlbaton_(re:zero_kara_hajimeru_isekai_seikatsu)",
-      "id": "mimi_pearlbaton_re_zero_kara_hajimeru_isekai_seikatsu"
     },
     {
       "nombre": "Kaori Miyazono",
@@ -37334,14 +36861,6 @@
       "valor": 125,
       "tag": "magma",
       "id": "magma_dr_stone"
-    },
-    {
-      "nombre": "Shamil  Volkov",
-      "genero": "Hombre",
-      "serie": "Dr. STONE",
-      "valor": 125,
-      "tag": "shamil_volkov_(dr_stone)",
-      "id": "shamil_volkov_dr_stone"
     },
     {
       "nombre": "Ryokan Kurita",
@@ -38592,14 +38111,6 @@
       "id": "cabbage_kono_subarashii_sekai_ni_shukufuku_wo"
     },
     {
-      "nombre": "Uketsuke Succubus",
-      "genero": "Mujer",
-      "serie": "Kono Subarashii Sekai ni Shukufuku wo!",
-      "valor": 106,
-      "tag": "uketsuke_succubus",
-      "id": "uketsuke_succubus_kono_subarashii_sekai_ni_shukufuku_wo"
-    },
-    {
       "nombre": "Rin",
       "genero": "Mujer",
       "serie": "Kono Subarashii Sekai ni Shukufuku wo!",
@@ -38990,14 +38501,6 @@
       "valor": 241,
       "tag": "kyouryuu_no_hime",
       "id": "kyouryuu_no_hime_darling_in_the_franxx"
-    },
-    {
-      "nombre": "Miku (Darling in the Franxx)",
-      "genero": "Mujer",
-      "serie": "Darling in the Franxx",
-      "valor": 234,
-      "tag": "miku",
-      "id": "miku_(darling_in_the_franxx)_darling_in_the_franxx"
     },
     {
       "nombre": "9' Alpha",
@@ -40832,14 +40335,6 @@
       "id": "filo_tate_no_yuusha_no_nariagari_season_4"
     },
     {
-      "nombre": "Melty Q Melromarc",
-      "genero": "Mujer",
-      "serie": "Tate no Yuusha no Nariagari",
-      "valor": 316,
-      "tag": "melty_q_melromarc_(tate_no_yuusha_no_nariagari)",
-      "id": "melty_q_melromarc_tate_no_yuusha_no_nariagari"
-    },
-    {
       "nombre": "Mirellia Q Melromarc",
       "genero": "Mujer",
       "serie": "Tate no Yuusha no Nariagari",
@@ -40854,14 +40349,6 @@
       "valor": 231,
       "tag": "glass_(tate_no_yuusha_no_nariagari_season_2)",
       "id": "glass_tate_no_yuusha_no_nariagari_season_2"
-    },
-    {
-      "nombre": "Rishia Ivyred",
-      "genero": "Mujer",
-      "serie": "Tate no Yuusha no Nariagari",
-      "valor": 179,
-      "tag": "rishia_ivyred_(tate_no_yuusha_no_nariagari)",
-      "id": "rishia_ivyred_tate_no_yuusha_no_nariagari"
     },
     {
       "nombre": "Erhard",
@@ -40958,22 +40445,6 @@
       "valor": 104,
       "tag": "raphtalia_no_haha",
       "id": "raphtalia_no_haha_tate_no_yuusha_no_nariagari"
-    },
-    {
-      "nombre": "Rimuru Tempest",
-      "genero": "Hombre",
-      "serie": "Tensei Shitara Slime Datta Ken",
-      "valor": 4691,
-      "tag": "rimuru_tempest_(tensei_shitara_slime_datta_ken)",
-      "id": "rimuru_tempest_tensei_shitara_slime_datta_ken"
-    },
-    {
-      "nombre": "Milim Nava",
-      "genero": "Mujer",
-      "serie": "Tensei Shitara Slime Datta Ken",
-      "valor": 1359,
-      "tag": "milim_nava_(tensei_shitara_slime_datta_ken)",
-      "id": "milim_nava_tensei_shitara_slime_datta_ken"
     },
     {
       "nombre": "Shion (Tensei Shitara Slime Datta Ken: Soukai no Namida-hen)",
@@ -44632,22 +44103,6 @@
       "id": "tiona_hiryute_dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka"
     },
     {
-      "nombre": "Tione Hiryute",
-      "genero": "Desconocido",
-      "serie": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka",
-      "valor": 186,
-      "tag": "tione_hiryute_(dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka)",
-      "id": "tione_hiryute_dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka"
-    },
-    {
-      "nombre": "Bete Loga",
-      "genero": "Desconocido",
-      "serie": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka",
-      "valor": 184,
-      "tag": "bete_loga_(dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka)",
-      "id": "bete_loga_dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka"
-    },
-    {
       "nombre": "Hephaestus",
       "genero": "Desconocido",
       "serie": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka",
@@ -44672,44 +44127,12 @@
       "id": "riveria_ljos_alf_dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka"
     },
     {
-      "nombre": "Lefiya Viridis",
-      "genero": "Desconocido",
-      "serie": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka",
-      "valor": 134,
-      "tag": "lefiya_viridis_(dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka)",
-      "id": "lefiya_viridis_dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka"
-    },
-    {
-      "nombre": "Finn Deimne",
-      "genero": "Desconocido",
-      "serie": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka",
-      "valor": 130,
-      "tag": "finn_deimne_(dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka)",
-      "id": "finn_deimne_dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka"
-    },
-    {
       "nombre": "Anya Fromel",
       "genero": "Mujer",
       "serie": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka",
       "valor": 129,
       "tag": "anya_fromel",
       "id": "anya_fromel_dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka"
-    },
-    {
-      "nombre": "Chigusa Hitachi",
-      "genero": "Desconocido",
-      "serie": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka",
-      "valor": 115,
-      "tag": "chigusa_hitachi_(dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka)",
-      "id": "chigusa_hitachi_dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka"
-    },
-    {
-      "nombre": "Chloe Rollo",
-      "genero": "Mujer",
-      "serie": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka",
-      "valor": 114,
-      "tag": "chloe_rollo_(dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka)",
-      "id": "chloe_rollo_dungeon_ni_deai_wo_motomeru_no_wa_machigatteiru_darou_ka"
     },
     {
       "nombre": "Takemikazuchi (Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka)",
@@ -49512,38 +48935,6 @@
       "id": "crowley_eusford_owari_no_seraph"
     },
     {
-      "nombre": "Chess  Belle",
-      "genero": "Mujer",
-      "serie": "Owari no Seraph",
-      "valor": 154,
-      "tag": "chess_belle_(owari_no_seraph)",
-      "id": "chess_belle_owari_no_seraph"
-    },
-    {
-      "nombre": "Shigure Yukimi",
-      "genero": "Mujer",
-      "serie": "Owari no Seraph",
-      "valor": 129,
-      "tag": "shigure_yukimi_(owari_no_seraph)",
-      "id": "shigure_yukimi_owari_no_seraph"
-    },
-    {
-      "nombre": "Sayuri  Hanayori",
-      "genero": "Mujer",
-      "serie": "Owari no Seraph",
-      "valor": 123,
-      "tag": "sayuri_hanayori",
-      "id": "sayuri_hanayori_owari_no_seraph_2"
-    },
-    {
-      "nombre": "Lacus Welt",
-      "genero": "Hombre",
-      "serie": "Owari no Seraph",
-      "valor": 121,
-      "tag": "lacus_welt_(owari_no_seraph)",
-      "id": "lacus_welt_owari_no_seraph"
-    },
-    {
       "nombre": "Kureto Hiiragi",
       "genero": "Hombre",
       "serie": "Owari no Seraph",
@@ -49560,28 +48951,12 @@
       "id": "mito_juujou_owari_no_seraph"
     },
     {
-      "nombre": "Horn  Skuld",
-      "genero": "Mujer",
-      "serie": "Owari no Seraph",
-      "valor": 114,
-      "tag": "horn_skuld_(owari_no_seraph)",
-      "id": "horn_skuld_owari_no_seraph"
-    },
-    {
       "nombre": "Norito  Goshi",
       "genero": "Hombre",
       "serie": "Owari no Seraph",
       "valor": 113,
       "tag": "norito_goshi",
       "id": "norito_goshi_owari_no_seraph"
-    },
-    {
-      "nombre": "Akane  Hyakuya",
-      "genero": "Desconocido",
-      "serie": "Owari no Seraph",
-      "valor": 111,
-      "tag": "akane_hyakuya",
-      "id": "akane_hyakuya_owari_no_seraph_2"
     },
     {
       "nombre": "René Simm",
@@ -50048,14 +49423,6 @@
       "id": "hyouma_chigiri_blue_lock"
     },
     {
-      "nombre": "Shouei Barou",
-      "genero": "Hombre",
-      "serie": "Blue Lock",
-      "valor": 696,
-      "tag": "shouei_barou",
-      "id": "shouei_barou_blue_lock"
-    },
-    {
       "nombre": "Gin Gagamaru",
       "genero": "Hombre",
       "serie": "Blue Lock",
@@ -50256,68 +49623,12 @@
       "id": "vladilena_milize_86_eighty_six"
     },
     {
-      "nombre": "Kurena Kukumila",
-      "genero": "Mujer",
-      "serie": "86: Eighty Six",
-      "valor": 3363,
-      "tag": "kurena_kukumila_(86:_eighty_six)",
-      "id": "kurena_kukumila_86_eighty_six"
-    },
-    {
-      "nombre": "Shinei Nouzen",
-      "genero": "Hombre",
-      "serie": "86: Eighty Six",
-      "valor": 2677,
-      "tag": "shinei_nouzen_(86:_eighty_six)",
-      "id": "shinei_nouzen_86_eighty_six"
-    },
-    {
-      "nombre": "Anju Emma",
-      "genero": "Mujer",
-      "serie": "86: Eighty Six",
-      "valor": 490,
-      "tag": "anju_emma_(86:_eighty_six)",
-      "id": "anju_emma_86_eighty_six"
-    },
-    {
-      "nombre": "Raiden Shuga",
-      "genero": "Hombre",
-      "serie": "86: Eighty Six",
-      "valor": 380,
-      "tag": "raiden_shuga_(86:_eighty_six)",
-      "id": "raiden_shuga_86_eighty_six"
-    },
-    {
-      "nombre": "Frederica Rosenfort",
-      "genero": "Mujer",
-      "serie": "86: Eighty Six",
-      "valor": 366,
-      "tag": "frederica_rosenfort_(86:_eighty_six)",
-      "id": "frederica_rosenfort_86_eighty_six"
-    },
-    {
-      "nombre": "Theoto Rikka",
-      "genero": "Hombre",
-      "serie": "86: Eighty Six",
-      "valor": 326,
-      "tag": "theoto_rikka_(86:_eighty_six)",
-      "id": "theoto_rikka_86_eighty_six"
-    },
-    {
       "nombre": "Fido",
       "genero": "Desconocido",
       "serie": "86: Eighty Six",
       "valor": 227,
       "tag": "fido",
       "id": "fido_86_eighty_six"
-    },
-    {
-      "nombre": "Kaie Taniya",
-      "genero": "Mujer",
-      "serie": "86: Eighty Six",
-      "valor": 167,
-      "tag": "kaie_taniya_(86:_eighty_six)",
-      "id": "kaie_taniya_86_eighty_six"
     },
     {
       "nombre": "Henrietta von Penrose",
@@ -50328,28 +49639,12 @@
       "id": "henrietta_von_penrose_86_eighty_six"
     },
     {
-      "nombre": "Daiya Irma",
-      "genero": "Hombre",
-      "serie": "86: Eighty Six",
-      "valor": 126,
-      "tag": "daiya_irma_(86:_eighty_six)",
-      "id": "daiya_irma_86_eighty_six"
-    },
-    {
       "nombre": "Mina Atomica",
       "genero": "Desconocido",
       "serie": "86: Eighty Six",
       "valor": 119,
       "tag": "mina_atomica",
       "id": "mina_atomica_86_eighty_six"
-    },
-    {
-      "nombre": "Haruto Keats",
-      "genero": "Hombre",
-      "serie": "86: Eighty Six",
-      "valor": 118,
-      "tag": "haruto_keats_(86:_eighty_six)",
-      "id": "haruto_keats_86_eighty_six"
     },
     {
       "nombre": "Shourei Nouzen",
@@ -51576,44 +50871,12 @@
       "id": "terunosuke_miyamoto_jojo_no_kimyou_na_bouken_diamond_wa_kudakenai"
     },
     {
-      "nombre": "Yuuto Kiba",
-      "genero": "Hombre",
-      "serie": "High School DxD",
-      "valor": 209,
-      "tag": "yuuto_kiba",
-      "id": "yuuto_kiba_high_school_dxd"
-    },
-    {
-      "nombre": "Grayfia Lucifuge",
-      "genero": "Desconocido",
-      "serie": "High School DxD",
-      "valor": 199,
-      "tag": "grayfia_lucifuge_(high_school_dxd)",
-      "id": "grayfia_lucifuge_high_school_dxd"
-    },
-    {
-      "nombre": "Ravel Phenex",
-      "genero": "Mujer",
-      "serie": "High School DxD",
-      "valor": 175,
-      "tag": "ravel_phenex_(high_school_dxd)",
-      "id": "ravel_phenex_high_school_dxd"
-    },
-    {
       "nombre": "Ddraig",
       "genero": "Desconocido",
       "serie": "High School DxD",
       "valor": 146,
       "tag": "ddraig",
       "id": "ddraig_high_school_dxd"
-    },
-    {
-      "nombre": "Tsubaki Shinra",
-      "genero": "Mujer",
-      "serie": "High School DxD",
-      "valor": 136,
-      "tag": "tsubaki_shinra",
-      "id": "tsubaki_shinra_high_school_dxd"
     },
     {
       "nombre": "Souna Shitori",
@@ -52088,44 +51351,12 @@
       "id": "epsilon_kage_no_jitsuryokusha_ni_naritakute"
     },
     {
-      "nombre": "Alexia Midgar",
-      "genero": "Mujer",
-      "serie": "Kage no Jitsuryokusha ni Naritakute!",
-      "valor": 343,
-      "tag": "alexia_midgar_(kage_no_jitsuryokusha_ni_naritakute)",
-      "id": "alexia_midgar_kage_no_jitsuryokusha_ni_naritakute"
-    },
-    {
       "nombre": "Gamma (Kage no Jitsuryokusha ni Naritakute!)",
       "genero": "Mujer",
       "serie": "Kage no Jitsuryokusha ni Naritakute!",
       "valor": 334,
       "tag": "gamma",
       "id": "gamma_kage_no_jitsuryokusha_ni_naritakute"
-    },
-    {
-      "nombre": "Rose Oriana",
-      "genero": "Mujer",
-      "serie": "Kage no Jitsuryokusha ni Naritakute!",
-      "valor": 271,
-      "tag": "rose_oriana_(kage_no_jitsuryokusha_ni_naritakute)",
-      "id": "rose_oriana_kage_no_jitsuryokusha_ni_naritakute"
-    },
-    {
-      "nombre": "Iris  Midgar",
-      "genero": "Mujer",
-      "serie": "Kage no Jitsuryokusha ni Naritakute!",
-      "valor": 172,
-      "tag": "iris_midgar_(kage_no_jitsuryokusha_ni_naritakute)",
-      "id": "iris_midgar_kage_no_jitsuryokusha_ni_naritakute"
-    },
-    {
-      "nombre": "Sherry Barnett",
-      "genero": "Mujer",
-      "serie": "Kage no Jitsuryokusha ni Naritakute!",
-      "valor": 164,
-      "tag": "sherry_barnett_(kage_no_jitsuryokusha_ni_naritakute)",
-      "id": "sherry_barnett_kage_no_jitsuryokusha_ni_naritakute"
     },
     {
       "nombre": "Annerose Nichtsehen",
@@ -54784,14 +54015,6 @@
       "id": "rain_ames_mashle"
     },
     {
-      "nombre": "Lemon  Irvine",
-      "genero": "Mujer",
-      "serie": "MASHLE",
-      "valor": 254,
-      "tag": "lemon_irvine_(mashle)",
-      "id": "lemon_irvine_mashle"
-    },
-    {
       "nombre": "Abyss Razor",
       "genero": "Hombre",
       "serie": "MASHLE",
@@ -56576,14 +55799,6 @@
       "id": "oooka_yahari_ore_no_seishun_love_come_wa_machigatteiru_zoku"
     },
     {
-      "nombre": "Tanya Degurechaff",
-      "genero": "Mujer",
-      "serie": "Youjo Senki",
-      "valor": 2236,
-      "tag": "tanya_degurechaff_(youjo_senki)",
-      "id": "tanya_degurechaff_youjo_senki"
-    },
-    {
       "nombre": "Viktoriya Serebryakov",
       "genero": "Mujer",
       "serie": "Youjo Senki",
@@ -56600,28 +55815,12 @@
       "id": "erich_von_lergen_youjo_senki"
     },
     {
-      "nombre": "Hans von Zettour",
-      "genero": "Hombre",
-      "serie": "Youjo Senki",
-      "valor": 120,
-      "tag": "hans_von_zettour_(youjo_senki)",
-      "id": "hans_von_zettour_youjo_senki"
-    },
-    {
       "nombre": "Mary Sioux",
       "genero": "Mujer",
       "serie": "Youjo Senki",
       "valor": 118,
       "tag": "mary_sioux",
       "id": "mary_sioux_youjo_senki"
-    },
-    {
-      "nombre": "Matheus Johann Weiss",
-      "genero": "Hombre",
-      "serie": "Youjo Senki",
-      "valor": 112,
-      "tag": "matheus_johann_weiss_(youjo_senki)",
-      "id": "matheus_johann_weiss_youjo_senki"
     },
     {
       "nombre": "Sonzai X",
@@ -64118,14 +63317,6 @@
       "valor": 365,
       "tag": "sakura_nanamine",
       "id": "sakura_nanamine_jibaku_shounen_hanako_kun"
-    },
-    {
-      "nombre": "Akane Aoi",
-      "genero": "Hombre",
-      "serie": "Jibaku Shounen Hanako-kun",
-      "valor": 339,
-      "tag": "akane_aoi",
-      "id": "akane_aoi_jibaku_shounen_hanako_kun"
     },
     {
       "nombre": "Mei Shijima",
@@ -74198,14 +73389,6 @@
       "valor": 102,
       "tag": "kaoru_nanase",
       "id": "kaoru_nanase_tsurezure_children"
-    },
-    {
-      "nombre": "Tina Sprout",
-      "genero": "Desconocido",
-      "serie": "Black Bullet",
-      "valor": 216,
-      "tag": "tina_sprout_(black_bullet)",
-      "id": "tina_sprout_black_bullet"
     },
     {
       "nombre": "Kisara Tendo",
@@ -84904,14 +84087,6 @@
       "id": "takt_asahina_takt_op_destiny"
     },
     {
-      "nombre": "Anna Schneider",
-      "genero": "Mujer",
-      "serie": "takt op.Destiny",
-      "valor": 229,
-      "tag": "anna_schneider_(takt_opdestiny)",
-      "id": "anna_schneider_takt_op_destiny"
-    },
-    {
       "nombre": "Lenny",
       "genero": "Hombre",
       "serie": "takt op.Destiny",
@@ -89888,28 +89063,12 @@
       "id": "miko_yanase_gakusen_toshi_asterisk"
     },
     {
-      "nombre": "Louise Françoise Le Blanc de La Vallière",
-      "genero": "Mujer",
-      "serie": "Zero no Tsukaima",
-      "valor": 548,
-      "tag": "louise_francoise_le_blanc_de_la_valliere_(zero_no_tsukaima)",
-      "id": "louise_francoise_le_blanc_de_la_valliere_zero_no_tsukaima"
-    },
-    {
       "nombre": "Siesta (Zero no Tsukaima) 2",
       "genero": "Mujer",
       "serie": "Zero no Tsukaima",
       "valor": 162,
       "tag": "siesta",
       "id": "siesta_(zero_no_tsukaima)_2_zero_no_tsukaima"
-    },
-    {
-      "nombre": "Henrietta de Tristain",
-      "genero": "Mujer",
-      "serie": "Zero no Tsukaima",
-      "valor": 157,
-      "tag": "henrietta_de_tristain_(zero_no_tsukaima)",
-      "id": "henrietta_de_tristain_zero_no_tsukaima"
     },
     {
       "nombre": "Charlotte Orléans",
@@ -89920,36 +89079,12 @@
       "id": "charlotte_orleans_zero_no_tsukaima"
     },
     {
-      "nombre": "Kirche Augusta Frederica von Anhalt-Zerbst",
-      "genero": "Mujer",
-      "serie": "Zero no Tsukaima",
-      "valor": 142,
-      "tag": "kirche_augusta_frederica_von_anhalt_zerbst_(zero_no_tsukaima)",
-      "id": "kirche_augusta_frederica_von_anhalt_zerbst_zero_no_tsukaima"
-    },
-    {
       "nombre": "Derflinger",
       "genero": "Hombre",
       "serie": "Zero no Tsukaima",
       "valor": 138,
       "tag": "derflinger",
       "id": "derflinger_zero_no_tsukaima"
-    },
-    {
-      "nombre": "Guiche de Gramont",
-      "genero": "Hombre",
-      "serie": "Zero no Tsukaima",
-      "valor": 107,
-      "tag": "guiche_de_gramont_(zero_no_tsukaima)",
-      "id": "guiche_de_gramont_zero_no_tsukaima"
-    },
-    {
-      "nombre": "Montmorency Margarita la Fère de Montmorency",
-      "genero": "Mujer",
-      "serie": "Zero no Tsukaima",
-      "valor": 107,
-      "tag": "montmorency_margarita_la_fere_de_montmorency_(zero_no_tsukaima)",
-      "id": "montmorency_margarita_la_fere_de_montmorency_zero_no_tsukaima"
     },
     {
       "nombre": "Jean Colbert",
@@ -92670,14 +91805,6 @@
       "valor": 852,
       "tag": "narrator_(uzakichan_wa_asobitai)",
       "id": "narrator_uzaki_chan_wa_asobitai"
-    },
-    {
-      "nombre": "Tsuki  Uzaki",
-      "genero": "Mujer",
-      "serie": "Uzaki-chan wa Asobitai!",
-      "valor": 249,
-      "tag": "tsuki_uzaki",
-      "id": "tsuki_uzaki_uzaki_chan_wa_asobitai"
     },
     {
       "nombre": "Kuso Cat",
@@ -97328,14 +96455,6 @@
       "id": "sun_shu_xian_wang_de_richang_shenghuo"
     },
     {
-      "nombre": "Konjiki no Yami",
-      "genero": "Mujer",
-      "serie": "To LOVE-Ru",
-      "valor": 651,
-      "tag": "konjiki_no_yami_(to_loveru)",
-      "id": "konjiki_no_yami_to_love_ru"
-    },
-    {
       "nombre": "Lala Deviluke",
       "genero": "Mujer",
       "serie": "To LOVE-Ru",
@@ -97366,14 +96485,6 @@
       "valor": 228,
       "tag": "haruna_sairenji_(to_loveru_ova)",
       "id": "haruna_sairenji_to_love_ru_ova"
-    },
-    {
-      "nombre": "Run Elsie Jewelria",
-      "genero": "Mujer",
-      "serie": "To LOVE-Ru",
-      "valor": 183,
-      "tag": "run_elsie_jewelria_(to_loveru)",
-      "id": "run_elsie_jewelria_to_love_ru"
     },
     {
       "nombre": "Risa Momioka (To LOVE-Ru OVA)",
@@ -124816,14 +123927,6 @@
       "id": "pizza_shokunin_promare"
     },
     {
-      "nombre": "Ninym Ralei",
-      "genero": "Mujer",
-      "serie": "Tensai Ouji no Akaji Kokka Saisei Jutsu",
-      "valor": 686,
-      "tag": "ninym_ralei_(tensai_ouji_no_akaji_kokka_saisei_jutsu)",
-      "id": "ninym_ralei_tensai_ouji_no_akaji_kokka_saisei_jutsu"
-    },
-    {
       "nombre": "Wein Arbalest",
       "genero": "Hombre",
       "serie": "Tensai Ouji no Akaji Kokka Saisei Jutsu",
@@ -124838,22 +123941,6 @@
       "valor": 152,
       "tag": "zeno_(tensai_ouji_no_akaji_kokka_saisei_jutsu)",
       "id": "zeno_tensai_ouji_no_akaji_kokka_saisei_jutsu"
-    },
-    {
-      "nombre": "Lowellmina Earthworld",
-      "genero": "Mujer",
-      "serie": "Tensai Ouji no Akaji Kokka Saisei Jutsu",
-      "valor": 146,
-      "tag": "lowellmina_earthworld_(tensai_ouji_no_akaji_kokka_saisei_jutsu)",
-      "id": "lowellmina_earthworld_tensai_ouji_no_akaji_kokka_saisei_jutsu"
-    },
-    {
-      "nombre": "Falanya Elk Arbalest",
-      "genero": "Mujer",
-      "serie": "Tensai Ouji no Akaji Kokka Saisei Jutsu",
-      "valor": 142,
-      "tag": "falanya_elk_arbalest_(tensai_ouji_no_akaji_kokka_saisei_jutsu)",
-      "id": "falanya_elk_arbalest_tensai_ouji_no_akaji_kokka_saisei_jutsu"
     },
     {
       "nombre": "Nanaki Ralei",
@@ -142048,22 +141135,6 @@
       "id": "nero_silent_witch_chinmoku_no_majo_no_kakushigoto"
     },
     {
-      "nombre": "Isabelle Norton",
-      "genero": "Mujer",
-      "serie": "Silent Witch: Chinmoku no Majo no Kakushigoto",
-      "valor": 151,
-      "tag": "isabelle_norton_(silent_witch:_chinmoku_no_majo_no_kakushigoto)",
-      "id": "isabelle_norton_silent_witch_chinmoku_no_majo_no_kakushigoto"
-    },
-    {
-      "nombre": "Lana Colette",
-      "genero": "Mujer",
-      "serie": "Silent Witch: Chinmoku no Majo no Kakushigoto",
-      "valor": 140,
-      "tag": "lana_colette_(silent_witch:_chinmoku_no_majo_no_kakushigoto)",
-      "id": "lana_colette_silent_witch_chinmoku_no_majo_no_kakushigoto"
-    },
-    {
       "nombre": "Rynzbelfeid",
       "genero": "Mujer",
       "serie": "Silent Witch: Chinmoku no Majo no Kakushigoto",
@@ -142078,38 +141149,6 @@
       "valor": 136,
       "tag": "felix_ridill",
       "id": "felix_ridill_silent_witch_chinmoku_no_majo_no_kakushigoto"
-    },
-    {
-      "nombre": "Claudia Ashley",
-      "genero": "Mujer",
-      "serie": "Silent Witch: Chinmoku no Majo no Kakushigoto",
-      "valor": 125,
-      "tag": "claudia_ashley_(silent_witch:_chinmoku_no_majo_no_kakushigoto)",
-      "id": "claudia_ashley_silent_witch_chinmoku_no_majo_no_kakushigoto"
-    },
-    {
-      "nombre": "Louis Miller",
-      "genero": "Hombre",
-      "serie": "Silent Witch: Chinmoku no Majo no Kakushigoto",
-      "valor": 124,
-      "tag": "louis_miller_(silent_witch:_chinmoku_no_majo_no_kakushigoto)",
-      "id": "louis_miller_silent_witch_chinmoku_no_majo_no_kakushigoto"
-    },
-    {
-      "nombre": "Cyril Ashley",
-      "genero": "Hombre",
-      "serie": "Silent Witch: Chinmoku no Majo no Kakushigoto",
-      "valor": 122,
-      "tag": "cyril_ashley_(silent_witch:_chinmoku_no_majo_no_kakushigoto)",
-      "id": "cyril_ashley_silent_witch_chinmoku_no_majo_no_kakushigoto"
-    },
-    {
-      "nombre": "Casey Grove",
-      "genero": "Mujer",
-      "serie": "Silent Witch: Chinmoku no Majo no Kakushigoto",
-      "valor": 110,
-      "tag": "casey_grove_(silent_witch:_chinmoku_no_majo_no_kakushigoto)",
-      "id": "casey_grove_silent_witch_chinmoku_no_majo_no_kakushigoto"
     },
     {
       "nombre": "Mary Harvey",
@@ -166096,60 +165135,12 @@
       "id": "beatrice_yvonne_von_guldenhorf_zero_no_tsukaima_princesses_no_rondo"
     },
     {
-      "nombre": "Utena Hiiragi",
-      "genero": "Mujer",
-      "serie": "Mahou Shoujo ni Akogarete",
-      "valor": 573,
-      "tag": "utena_hiiragi",
-      "id": "utena_hiiragi_mahou_shoujo_ni_akogarete"
-    },
-    {
-      "nombre": "Kiwi Araga",
-      "genero": "Mujer",
-      "serie": "Mahou Shoujo ni Akogarete",
-      "valor": 309,
-      "tag": "kiwi_araga",
-      "id": "kiwi_araga_mahou_shoujo_ni_akogarete"
-    },
-    {
-      "nombre": "Sayo Minakami",
-      "genero": "Mujer",
-      "serie": "Mahou Shoujo ni Akogarete",
-      "valor": 198,
-      "tag": "sayo_minakami",
-      "id": "sayo_minakami_mahou_shoujo_ni_akogarete"
-    },
-    {
-      "nombre": "Kaoruko Tenkawa",
-      "genero": "Mujer",
-      "serie": "Mahou Shoujo ni Akogarete",
-      "valor": 197,
-      "tag": "kaoruko_tenkawa",
-      "id": "kaoruko_tenkawa_mahou_shoujo_ni_akogarete"
-    },
-    {
-      "nombre": "Korisu Morino",
-      "genero": "Mujer",
-      "serie": "Mahou Shoujo ni Akogarete",
-      "valor": 180,
-      "tag": "korisu_morino",
-      "id": "korisu_morino_mahou_shoujo_ni_akogarete"
-    },
-    {
       "nombre": "Matama Akoya",
       "genero": "Mujer",
       "serie": "Mahou Shoujo ni Akogarete",
       "valor": 168,
       "tag": "matama_akoya",
       "id": "matama_akoya_mahou_shoujo_ni_akogarete"
-    },
-    {
-      "nombre": "Haruka Hanabishi",
-      "genero": "Mujer",
-      "serie": "Mahou Shoujo ni Akogarete",
-      "valor": 166,
-      "tag": "haruka_hanabishi",
-      "id": "haruka_hanabishi_mahou_shoujo_ni_akogarete"
     },
     {
       "nombre": "Vatz",
@@ -185224,14 +184215,6 @@
       "id": "mayuri_hanyuu_(25_jigen_no_ririsa)_25_jigen_no_ririsa"
     },
     {
-      "nombre": "753♡",
-      "genero": "Mujer",
-      "serie": "2.5 Jigen no Ririsa",
-      "valor": 153,
-      "tag": "753",
-      "id": "753_25_jigen_no_ririsa"
-    },
-    {
       "nombre": "Noa Ebisu",
       "genero": "Mujer",
       "serie": "2.5 Jigen no Ririsa",
@@ -192838,14 +191821,6 @@
       "valor": 101,
       "tag": "natsumi_katou",
       "id": "natsumi_katou_bakuman_2"
-    },
-    {
-      "nombre": "Mongfa Bai",
-      "genero": "Mujer",
-      "serie": "Renai Flops",
-      "valor": 195,
-      "tag": "mongfa_bai",
-      "id": "mongfa_bai_renai_flops"
     },
     {
       "nombre": "Ilya Ilyukhin",
@@ -332784,14 +331759,6 @@
       "id": "sakura_nanamine_houkago_shounen_hanako_kun"
     },
     {
-      "nombre": "Akane Aoi (Houkago Shounen Hanako-kun)",
-      "genero": "Hombre",
-      "serie": "Houkago Shounen Hanako-kun",
-      "valor": 339,
-      "tag": "akane_aoi_(houkago_shounen_hanakokun)",
-      "id": "akane_aoi_houkago_shounen_hanako_kun"
-    },
-    {
       "nombre": "Natsuhiko Hyuuga (Houkago Shounen Hanako-kun)",
       "genero": "Hombre",
       "serie": "Houkago Shounen Hanako-kun",
@@ -357430,6 +356397,1126 @@
       "valor": 250,
       "tag": "kotobuki_taiga",
       "id": "taiga_kotobuki_seitokai_ni_mo_ana_wa_aru"
+    },
+    {
+      "nombre": "Pim Pimling",
+      "genero": "Hombre",
+      "serie": "Smiling Friends",
+      "valor": 1500,
+      "tag": "pim_pimling",
+      "id": "pim_pimling_smiling_friends"
+    },
+    {
+      "nombre": "Charlie Dompler",
+      "genero": "Hombre",
+      "serie": "Smiling Friends",
+      "valor": 1500,
+      "tag": "charlie_dompler",
+      "id": "charlie_dompler_smiling_friends"
+    },
+    {
+      "nombre": "Allan Red",
+      "genero": "Hombre",
+      "serie": "Smiling Friends",
+      "valor": 900,
+      "tag": "allan_red",
+      "id": "allan_red_smiling_friends"
+    },
+    {
+      "nombre": "Glep",
+      "genero": "Hombre",
+      "serie": "Smiling Friends",
+      "valor": 1200,
+      "tag": "glep",
+      "id": "glep_smiling_friends"
+    },
+    {
+      "nombre": "Mr. Boss",
+      "genero": "Hombre",
+      "serie": "Smiling Friends",
+      "valor": 1000,
+      "tag": "mr_boss",
+      "id": "mr_boss_smiling_friends"
+    },
+    {
+      "nombre": "Mr. Frog",
+      "genero": "Hombre",
+      "serie": "Smiling Friends",
+      "valor": 1100,
+      "tag": "mr_frog",
+      "id": "mr_frog_smiling_friends"
+    },
+    {
+      "nombre": "Smormu",
+      "genero": "Mujer",
+      "serie": "Smiling Friends",
+      "valor": 400,
+      "tag": "smormu",
+      "id": "smormu_smiling_friends"
+    },
+    {
+      "nombre": "Rick Sanchez",
+      "genero": "Hombre",
+      "serie": "Rick and Morty",
+      "valor": 2000,
+      "tag": "rick_sanchez",
+      "id": "rick_sanchez_rick_and_morty"
+    },
+    {
+      "nombre": "Beth Smith",
+      "genero": "Mujer",
+      "serie": "Rick and Morty",
+      "valor": 900,
+      "tag": "beth_smith",
+      "id": "beth_smith_rick_and_morty"
+    },
+    {
+      "nombre": "Jerry Smith",
+      "genero": "Hombre",
+      "serie": "Rick and Morty",
+      "valor": 600,
+      "tag": "jerry_smith",
+      "id": "jerry_smith_rick_and_morty"
+    },
+    {
+      "nombre": "Mr. Meeseeks",
+      "genero": "Hombre",
+      "serie": "Rick and Morty",
+      "valor": 1000,
+      "tag": "mr_meeseeks",
+      "id": "mr_meeseeks_rick_and_morty"
+    },
+    {
+      "nombre": "Birdperson",
+      "genero": "Hombre",
+      "serie": "Rick and Morty",
+      "valor": 800,
+      "tag": "birdperson",
+      "id": "birdperson_rick_and_morty"
+    },
+    {
+      "nombre": "Squanchy",
+      "genero": "Hombre",
+      "serie": "Rick and Morty",
+      "valor": 500,
+      "tag": "squanchy",
+      "id": "squanchy_rick_and_morty"
+    },
+    {
+      "nombre": "Mr. Poopybutthole",
+      "genero": "Hombre",
+      "serie": "Rick and Morty",
+      "valor": 600,
+      "tag": "mr_poopybutthole",
+      "id": "mr_poopybutthole_rick_and_morty"
+    },
+    {
+      "nombre": "Unity",
+      "genero": "Desconocido",
+      "serie": "Rick and Morty",
+      "valor": 700,
+      "tag": "unity",
+      "id": "unity_rick_and_morty"
+    },
+    {
+      "nombre": "Dipper Pines",
+      "genero": "Hombre",
+      "serie": "Gravity Falls",
+      "valor": 1400,
+      "tag": "dipper_pines",
+      "id": "dipper_pines_gravity_falls"
+    },
+    {
+      "nombre": "Mabel Pines",
+      "genero": "Mujer",
+      "serie": "Gravity Falls",
+      "valor": 1500,
+      "tag": "mabel_pines",
+      "id": "mabel_pines_gravity_falls"
+    },
+    {
+      "nombre": "Stanley Pines",
+      "genero": "Hombre",
+      "serie": "Gravity Falls",
+      "valor": 1200,
+      "tag": "stanley_pines",
+      "id": "stanley_pines_gravity_falls"
+    },
+    {
+      "nombre": "Stanford Pines",
+      "genero": "Hombre",
+      "serie": "Gravity Falls",
+      "valor": 1200,
+      "tag": "stanford_pines",
+      "id": "stanford_pines_gravity_falls"
+    },
+    {
+      "nombre": "Bill Cipher",
+      "genero": "Hombre",
+      "serie": "Gravity Falls",
+      "valor": 2000,
+      "tag": "bill_cipher",
+      "id": "bill_cipher_gravity_falls"
+    },
+    {
+      "nombre": "Wendy Corduroy",
+      "genero": "Mujer",
+      "serie": "Gravity Falls",
+      "valor": 1000,
+      "tag": "wendy_corduroy",
+      "id": "wendy_corduroy_gravity_falls"
+    },
+    {
+      "nombre": "Soos Ramirez",
+      "genero": "Hombre",
+      "serie": "Gravity Falls",
+      "valor": 800,
+      "tag": "soos_ramirez",
+      "id": "soos_ramirez_gravity_falls"
+    },
+    {
+      "nombre": "Pacifica Northwest",
+      "genero": "Mujer",
+      "serie": "Gravity Falls",
+      "valor": 900,
+      "tag": "pacifica_northwest",
+      "id": "pacifica_northwest_gravity_falls"
+    },
+    {
+      "nombre": "Charlie Morningstar",
+      "genero": "Mujer",
+      "serie": "Hazbin Hotel",
+      "valor": 1600,
+      "tag": "charlie_morningstar",
+      "id": "charlie_morningstar_hazbin_hotel"
+    },
+    {
+      "nombre": "Vaggie",
+      "genero": "Mujer",
+      "serie": "Hazbin Hotel",
+      "valor": 1100,
+      "tag": "vaggie",
+      "id": "vaggie_hazbin_hotel"
+    },
+    {
+      "nombre": "Alastor",
+      "genero": "Hombre",
+      "serie": "Hazbin Hotel",
+      "valor": 2000,
+      "tag": "alastor",
+      "id": "alastor_hazbin_hotel"
+    },
+    {
+      "nombre": "Angel Dust",
+      "genero": "Hombre",
+      "serie": "Hazbin Hotel",
+      "valor": 1700,
+      "tag": "angel_dust",
+      "id": "angel_dust_hazbin_hotel"
+    },
+    {
+      "nombre": "Husk",
+      "genero": "Hombre",
+      "serie": "Hazbin Hotel",
+      "valor": 900,
+      "tag": "husk",
+      "id": "husk_hazbin_hotel"
+    },
+    {
+      "nombre": "Niffty",
+      "genero": "Mujer",
+      "serie": "Hazbin Hotel",
+      "valor": 900,
+      "tag": "niffty",
+      "id": "niffty_hazbin_hotel"
+    },
+    {
+      "nombre": "Lucifer Morningstar",
+      "genero": "Hombre",
+      "serie": "Hazbin Hotel",
+      "valor": 1500,
+      "tag": "lucifer_morningstar",
+      "id": "lucifer_morningstar_hazbin_hotel"
+    },
+    {
+      "nombre": "Vox",
+      "genero": "Hombre",
+      "serie": "Hazbin Hotel",
+      "valor": 1200,
+      "tag": "vox",
+      "id": "vox_hazbin_hotel"
+    },
+    {
+      "nombre": "Valentino",
+      "genero": "Hombre",
+      "serie": "Hazbin Hotel",
+      "valor": 700,
+      "tag": "valentino",
+      "id": "valentino_hazbin_hotel"
+    },
+    {
+      "nombre": "Velvette",
+      "genero": "Mujer",
+      "serie": "Hazbin Hotel",
+      "valor": 800,
+      "tag": "velvette",
+      "id": "velvette_hazbin_hotel"
+    },
+    {
+      "nombre": "Sir Pentious",
+      "genero": "Hombre",
+      "serie": "Hazbin Hotel",
+      "valor": 900,
+      "tag": "sir_pentious",
+      "id": "sir_pentious_hazbin_hotel"
+    },
+    {
+      "nombre": "Blitzo",
+      "genero": "Hombre",
+      "serie": "Helluva Boss",
+      "valor": 1500,
+      "tag": "blitzo",
+      "id": "blitzo_helluva_boss"
+    },
+    {
+      "nombre": "Moxxie",
+      "genero": "Hombre",
+      "serie": "Helluva Boss",
+      "valor": 1100,
+      "tag": "moxxie",
+      "id": "moxxie_helluva_boss"
+    },
+    {
+      "nombre": "Millie",
+      "genero": "Mujer",
+      "serie": "Helluva Boss",
+      "valor": 1100,
+      "tag": "millie",
+      "id": "millie_helluva_boss"
+    },
+    {
+      "nombre": "Loona",
+      "genero": "Mujer",
+      "serie": "Helluva Boss",
+      "valor": 1400,
+      "tag": "loona",
+      "id": "loona_helluva_boss"
+    },
+    {
+      "nombre": "Stolas",
+      "genero": "Hombre",
+      "serie": "Helluva Boss",
+      "valor": 1400,
+      "tag": "stolas",
+      "id": "stolas_helluva_boss"
+    },
+    {
+      "nombre": "Octavia",
+      "genero": "Mujer",
+      "serie": "Helluva Boss",
+      "valor": 800,
+      "tag": "octavia",
+      "id": "octavia_helluva_boss"
+    },
+    {
+      "nombre": "Fizzarolli",
+      "genero": "Hombre",
+      "serie": "Helluva Boss",
+      "valor": 900,
+      "tag": "fizzarolli",
+      "id": "fizzarolli_helluva_boss"
+    },
+    {
+      "nombre": "Verosika Mayday",
+      "genero": "Mujer",
+      "serie": "Helluva Boss",
+      "valor": 700,
+      "tag": "verosika_mayday",
+      "id": "verosika_mayday_helluva_boss"
+    },
+    {
+      "nombre": "Pomni",
+      "genero": "Mujer",
+      "serie": "The Amazing Digital Circus",
+      "valor": 1700,
+      "tag": "pomni",
+      "id": "pomni_the_amazing_digital_circus"
+    },
+    {
+      "nombre": "Jax",
+      "genero": "Hombre",
+      "serie": "The Amazing Digital Circus",
+      "valor": 1600,
+      "tag": "jax",
+      "id": "jax_the_amazing_digital_circus"
+    },
+    {
+      "nombre": "Ragatha",
+      "genero": "Mujer",
+      "serie": "The Amazing Digital Circus",
+      "valor": 1200,
+      "tag": "ragatha",
+      "id": "ragatha_the_amazing_digital_circus"
+    },
+    {
+      "nombre": "Caine",
+      "genero": "Hombre",
+      "serie": "The Amazing Digital Circus",
+      "valor": 1200,
+      "tag": "caine",
+      "id": "caine_the_amazing_digital_circus"
+    },
+    {
+      "nombre": "Gangle",
+      "genero": "Mujer",
+      "serie": "The Amazing Digital Circus",
+      "valor": 900,
+      "tag": "gangle",
+      "id": "gangle_the_amazing_digital_circus"
+    },
+    {
+      "nombre": "Zooble",
+      "genero": "Desconocido",
+      "serie": "The Amazing Digital Circus",
+      "valor": 900,
+      "tag": "zooble",
+      "id": "zooble_the_amazing_digital_circus"
+    },
+    {
+      "nombre": "Kinger",
+      "genero": "Hombre",
+      "serie": "The Amazing Digital Circus",
+      "valor": 900,
+      "tag": "kinger",
+      "id": "kinger_the_amazing_digital_circus"
+    },
+    {
+      "nombre": "Bubble",
+      "genero": "Desconocido",
+      "serie": "The Amazing Digital Circus",
+      "valor": 400,
+      "tag": "bubble",
+      "id": "bubble_the_amazing_digital_circus"
+    },
+    {
+      "nombre": "Luz Noceda",
+      "genero": "Mujer",
+      "serie": "The Owl House",
+      "valor": 1400,
+      "tag": "luz_noceda",
+      "id": "luz_noceda_the_owl_house"
+    },
+    {
+      "nombre": "Amity Blight",
+      "genero": "Mujer",
+      "serie": "The Owl House",
+      "valor": 1500,
+      "tag": "amity_blight",
+      "id": "amity_blight_the_owl_house"
+    },
+    {
+      "nombre": "Eda Clawthorne",
+      "genero": "Mujer",
+      "serie": "The Owl House",
+      "valor": 1200,
+      "tag": "eda_clawthorne",
+      "id": "eda_clawthorne_the_owl_house"
+    },
+    {
+      "nombre": "King Clawthorne",
+      "genero": "Hombre",
+      "serie": "The Owl House",
+      "valor": 900,
+      "tag": "king_clawthorne",
+      "id": "king_clawthorne_the_owl_house"
+    },
+    {
+      "nombre": "Hunter",
+      "genero": "Hombre",
+      "serie": "The Owl House",
+      "valor": 1100,
+      "tag": "hunter",
+      "id": "hunter_the_owl_house"
+    },
+    {
+      "nombre": "Willow Park",
+      "genero": "Mujer",
+      "serie": "The Owl House",
+      "valor": 900,
+      "tag": "willow_park",
+      "id": "willow_park_the_owl_house"
+    },
+    {
+      "nombre": "Gus Porter",
+      "genero": "Hombre",
+      "serie": "The Owl House",
+      "valor": 600,
+      "tag": "gus_porter",
+      "id": "gus_porter_the_owl_house"
+    },
+    {
+      "nombre": "Lilith Clawthorne",
+      "genero": "Mujer",
+      "serie": "The Owl House",
+      "valor": 700,
+      "tag": "lilith_clawthorne",
+      "id": "lilith_clawthorne_the_owl_house"
+    },
+    {
+      "nombre": "Steven Universe",
+      "genero": "Hombre",
+      "serie": "Steven Universe",
+      "valor": 1300,
+      "tag": "steven_universe",
+      "id": "steven_universe_steven_universe"
+    },
+    {
+      "nombre": "Garnet",
+      "genero": "Mujer",
+      "serie": "Steven Universe",
+      "valor": 1300,
+      "tag": "garnet",
+      "id": "garnet_steven_universe"
+    },
+    {
+      "nombre": "Amethyst",
+      "genero": "Mujer",
+      "serie": "Steven Universe",
+      "valor": 1000,
+      "tag": "amethyst",
+      "id": "amethyst_steven_universe"
+    },
+    {
+      "nombre": "Pearl",
+      "genero": "Mujer",
+      "serie": "Steven Universe",
+      "valor": 1100,
+      "tag": "pearl",
+      "id": "pearl_steven_universe"
+    },
+    {
+      "nombre": "Connie Maheswaran",
+      "genero": "Mujer",
+      "serie": "Steven Universe",
+      "valor": 800,
+      "tag": "connie_maheswaran",
+      "id": "connie_maheswaran_steven_universe"
+    },
+    {
+      "nombre": "Peridot",
+      "genero": "Mujer",
+      "serie": "Steven Universe",
+      "valor": 1200,
+      "tag": "peridot",
+      "id": "peridot_steven_universe"
+    },
+    {
+      "nombre": "Lapis Lazuli",
+      "genero": "Mujer",
+      "serie": "Steven Universe",
+      "valor": 1300,
+      "tag": "lapis_lazuli",
+      "id": "lapis_lazuli_steven_universe"
+    },
+    {
+      "nombre": "Rose Quartz",
+      "genero": "Mujer",
+      "serie": "Steven Universe",
+      "valor": 900,
+      "tag": "rose_quartz",
+      "id": "rose_quartz_steven_universe"
+    },
+    {
+      "nombre": "Uzi Doorman",
+      "genero": "Mujer",
+      "serie": "Murder Drones",
+      "valor": 1500,
+      "tag": "uzi_doorman",
+      "id": "uzi_doorman_murder_drones"
+    },
+    {
+      "nombre": "Serial Designation N",
+      "genero": "Hombre",
+      "serie": "Murder Drones",
+      "valor": 1400,
+      "tag": "serial_designation_n",
+      "id": "serial_designation_n_murder_drones"
+    },
+    {
+      "nombre": "Serial Designation V",
+      "genero": "Mujer",
+      "serie": "Murder Drones",
+      "valor": 1200,
+      "tag": "serial_designation_v",
+      "id": "serial_designation_v_murder_drones"
+    },
+    {
+      "nombre": "Serial Designation J",
+      "genero": "Mujer",
+      "serie": "Murder Drones",
+      "valor": 900,
+      "tag": "serial_designation_j",
+      "id": "serial_designation_j_murder_drones"
+    },
+    {
+      "nombre": "Cyn",
+      "genero": "Mujer",
+      "serie": "Murder Drones",
+      "valor": 1100,
+      "tag": "cyn",
+      "id": "cyn_murder_drones"
+    },
+    {
+      "nombre": "Eric Cartman",
+      "genero": "Hombre",
+      "serie": "South Park",
+      "valor": 1500,
+      "tag": "eric_cartman",
+      "id": "eric_cartman_south_park"
+    },
+    {
+      "nombre": "Stan Marsh",
+      "genero": "Hombre",
+      "serie": "South Park",
+      "valor": 900,
+      "tag": "stan_marsh",
+      "id": "stan_marsh_south_park"
+    },
+    {
+      "nombre": "Kyle Broflovski",
+      "genero": "Hombre",
+      "serie": "South Park",
+      "valor": 900,
+      "tag": "kyle_broflovski",
+      "id": "kyle_broflovski_south_park"
+    },
+    {
+      "nombre": "Kenny McCormick",
+      "genero": "Hombre",
+      "serie": "South Park",
+      "valor": 1300,
+      "tag": "kenny_mccormick",
+      "id": "kenny_mccormick_south_park"
+    },
+    {
+      "nombre": "Butters Stotch",
+      "genero": "Hombre",
+      "serie": "South Park",
+      "valor": 1200,
+      "tag": "butters_stotch",
+      "id": "butters_stotch_south_park"
+    },
+    {
+      "nombre": "Randy Marsh",
+      "genero": "Hombre",
+      "serie": "South Park",
+      "valor": 800,
+      "tag": "randy_marsh",
+      "id": "randy_marsh_south_park"
+    },
+    {
+      "nombre": "Wendy Testaburger",
+      "genero": "Mujer",
+      "serie": "South Park",
+      "valor": 600,
+      "tag": "wendy_testaburger",
+      "id": "wendy_testaburger_south_park"
+    },
+    {
+      "nombre": "Aang",
+      "genero": "Hombre",
+      "serie": "Avatar: The Last Airbender",
+      "valor": 1500,
+      "tag": "aang",
+      "id": "aang_avatar_the_last_airbender"
+    },
+    {
+      "nombre": "Katara",
+      "genero": "Mujer",
+      "serie": "Avatar: The Last Airbender",
+      "valor": 1500,
+      "tag": "katara",
+      "id": "katara_avatar_the_last_airbender"
+    },
+    {
+      "nombre": "Sokka",
+      "genero": "Hombre",
+      "serie": "Avatar: The Last Airbender",
+      "valor": 1100,
+      "tag": "sokka",
+      "id": "sokka_avatar_the_last_airbender"
+    },
+    {
+      "nombre": "Toph Beifong",
+      "genero": "Mujer",
+      "serie": "Avatar: The Last Airbender",
+      "valor": 1600,
+      "tag": "toph_beifong",
+      "id": "toph_beifong_avatar_the_last_airbender"
+    },
+    {
+      "nombre": "Zuko",
+      "genero": "Hombre",
+      "serie": "Avatar: The Last Airbender",
+      "valor": 1800,
+      "tag": "zuko",
+      "id": "zuko_avatar_the_last_airbender"
+    },
+    {
+      "nombre": "Azula",
+      "genero": "Mujer",
+      "serie": "Avatar: The Last Airbender",
+      "valor": 1700,
+      "tag": "azula",
+      "id": "azula_avatar_the_last_airbender"
+    },
+    {
+      "nombre": "Iroh",
+      "genero": "Hombre",
+      "serie": "Avatar: The Last Airbender",
+      "valor": 1400,
+      "tag": "iroh",
+      "id": "iroh_avatar_the_last_airbender"
+    },
+    {
+      "nombre": "Ty Lee",
+      "genero": "Mujer",
+      "serie": "Avatar: The Last Airbender",
+      "valor": 900,
+      "tag": "ty_lee",
+      "id": "ty_lee_avatar_the_last_airbender"
+    },
+    {
+      "nombre": "Mai",
+      "genero": "Mujer",
+      "serie": "Avatar: The Last Airbender",
+      "valor": 900,
+      "tag": "mai",
+      "id": "mai_avatar_the_last_airbender"
+    },
+    {
+      "nombre": "Korra",
+      "genero": "Mujer",
+      "serie": "The Legend of Korra",
+      "valor": 1500,
+      "tag": "korra",
+      "id": "korra_the_legend_of_korra"
+    },
+    {
+      "nombre": "Asami Sato",
+      "genero": "Mujer",
+      "serie": "The Legend of Korra",
+      "valor": 1400,
+      "tag": "asami_sato",
+      "id": "asami_sato_the_legend_of_korra"
+    },
+    {
+      "nombre": "Mako",
+      "genero": "Hombre",
+      "serie": "The Legend of Korra",
+      "valor": 800,
+      "tag": "mako",
+      "id": "mako_the_legend_of_korra"
+    },
+    {
+      "nombre": "Bolin",
+      "genero": "Hombre",
+      "serie": "The Legend of Korra",
+      "valor": 900,
+      "tag": "bolin",
+      "id": "bolin_the_legend_of_korra"
+    },
+    {
+      "nombre": "Kuvira",
+      "genero": "Mujer",
+      "serie": "The Legend of Korra",
+      "valor": 900,
+      "tag": "kuvira",
+      "id": "kuvira_the_legend_of_korra"
+    },
+    {
+      "nombre": "Phineas Flynn",
+      "genero": "Hombre",
+      "serie": "Phineas and Ferb",
+      "valor": 1000,
+      "tag": "phineas_flynn",
+      "id": "phineas_flynn_phineas_and_ferb"
+    },
+    {
+      "nombre": "Ferb Fletcher",
+      "genero": "Hombre",
+      "serie": "Phineas and Ferb",
+      "valor": 900,
+      "tag": "ferb_fletcher",
+      "id": "ferb_fletcher_phineas_and_ferb"
+    },
+    {
+      "nombre": "Candace Flynn",
+      "genero": "Mujer",
+      "serie": "Phineas and Ferb",
+      "valor": 900,
+      "tag": "candace_flynn",
+      "id": "candace_flynn_phineas_and_ferb"
+    },
+    {
+      "nombre": "Perry the Platypus",
+      "genero": "Hombre",
+      "serie": "Phineas and Ferb",
+      "valor": 1400,
+      "tag": "perry_the_platypus",
+      "id": "perry_the_platypus_phineas_and_ferb"
+    },
+    {
+      "nombre": "Doctor Doofenshmirtz",
+      "genero": "Hombre",
+      "serie": "Phineas and Ferb",
+      "valor": 1300,
+      "tag": "doctor_doofenshmirtz",
+      "id": "doctor_doofenshmirtz_phineas_and_ferb"
+    },
+    {
+      "nombre": "Isabella Garcia-Shapiro",
+      "genero": "Mujer",
+      "serie": "Phineas and Ferb",
+      "valor": 800,
+      "tag": "isabella_garcia_shapiro",
+      "id": "isabella_garcia_shapiro_phineas_and_ferb"
+    },
+    {
+      "nombre": "Vanessa Doofenshmirtz",
+      "genero": "Mujer",
+      "serie": "Phineas and Ferb",
+      "valor": 800,
+      "tag": "vanessa_doofenshmirtz",
+      "id": "vanessa_doofenshmirtz_phineas_and_ferb"
+    },
+    {
+      "nombre": "Homer Simpson",
+      "genero": "Hombre",
+      "serie": "The Simpsons",
+      "valor": 1500,
+      "tag": "homer_simpson",
+      "id": "homer_simpson_the_simpsons"
+    },
+    {
+      "nombre": "Marge Simpson",
+      "genero": "Mujer",
+      "serie": "The Simpsons",
+      "valor": 900,
+      "tag": "marge_simpson",
+      "id": "marge_simpson_the_simpsons"
+    },
+    {
+      "nombre": "Bart Simpson",
+      "genero": "Hombre",
+      "serie": "The Simpsons",
+      "valor": 1300,
+      "tag": "bart_simpson",
+      "id": "bart_simpson_the_simpsons"
+    },
+    {
+      "nombre": "Lisa Simpson",
+      "genero": "Mujer",
+      "serie": "The Simpsons",
+      "valor": 1000,
+      "tag": "lisa_simpson",
+      "id": "lisa_simpson_the_simpsons"
+    },
+    {
+      "nombre": "Maggie Simpson",
+      "genero": "Mujer",
+      "serie": "The Simpsons",
+      "valor": 600,
+      "tag": "maggie_simpson",
+      "id": "maggie_simpson_the_simpsons"
+    },
+    {
+      "nombre": "Ned Flanders",
+      "genero": "Hombre",
+      "serie": "The Simpsons",
+      "valor": 600,
+      "tag": "ned_flanders",
+      "id": "ned_flanders_the_simpsons"
+    },
+    {
+      "nombre": "Mr. Burns",
+      "genero": "Hombre",
+      "serie": "The Simpsons",
+      "valor": 700,
+      "tag": "mr_burns",
+      "id": "mr_burns_the_simpsons"
+    },
+    {
+      "nombre": "Philip J. Fry",
+      "genero": "Hombre",
+      "serie": "Futurama",
+      "valor": 1100,
+      "tag": "philip_j_fry",
+      "id": "philip_j_fry_futurama"
+    },
+    {
+      "nombre": "Turanga Leela",
+      "genero": "Mujer",
+      "serie": "Futurama",
+      "valor": 1200,
+      "tag": "turanga_leela",
+      "id": "turanga_leela_futurama"
+    },
+    {
+      "nombre": "Bender Rodriguez",
+      "genero": "Hombre",
+      "serie": "Futurama",
+      "valor": 1500,
+      "tag": "bender_rodriguez",
+      "id": "bender_rodriguez_futurama"
+    },
+    {
+      "nombre": "Amy Wong",
+      "genero": "Mujer",
+      "serie": "Futurama",
+      "valor": 800,
+      "tag": "amy_wong",
+      "id": "amy_wong_futurama"
+    },
+    {
+      "nombre": "Doctor Zoidberg",
+      "genero": "Hombre",
+      "serie": "Futurama",
+      "valor": 900,
+      "tag": "doctor_zoidberg",
+      "id": "doctor_zoidberg_futurama"
+    },
+    {
+      "nombre": "Star Butterfly",
+      "genero": "Mujer",
+      "serie": "Star vs. the Forces of Evil",
+      "valor": 1500,
+      "tag": "star_butterfly",
+      "id": "star_butterfly_star_vs_the_forces_of_evil"
+    },
+    {
+      "nombre": "Marco Diaz",
+      "genero": "Hombre",
+      "serie": "Star vs. the Forces of Evil",
+      "valor": 1100,
+      "tag": "marco_diaz",
+      "id": "marco_diaz_star_vs_the_forces_of_evil"
+    },
+    {
+      "nombre": "Eclipsa Butterfly",
+      "genero": "Mujer",
+      "serie": "Star vs. the Forces of Evil",
+      "valor": 900,
+      "tag": "eclipsa_butterfly",
+      "id": "eclipsa_butterfly_star_vs_the_forces_of_evil"
+    },
+    {
+      "nombre": "Janna Ordonia",
+      "genero": "Mujer",
+      "serie": "Star vs. the Forces of Evil",
+      "valor": 700,
+      "tag": "janna_ordonia",
+      "id": "janna_ordonia_star_vs_the_forces_of_evil"
+    },
+    {
+      "nombre": "Tom Lucitor",
+      "genero": "Hombre",
+      "serie": "Star vs. the Forces of Evil",
+      "valor": 700,
+      "tag": "tom_lucitor",
+      "id": "tom_lucitor_star_vs_the_forces_of_evil"
+    },
+    {
+      "nombre": "Marinette Dupain-Cheng",
+      "genero": "Mujer",
+      "serie": "Miraculous Ladybug",
+      "valor": 1400,
+      "tag": "marinette_dupain_cheng",
+      "id": "marinette_dupain_cheng_miraculous_ladybug"
+    },
+    {
+      "nombre": "Adrien Agreste",
+      "genero": "Hombre",
+      "serie": "Miraculous Ladybug",
+      "valor": 1300,
+      "tag": "adrien_agreste",
+      "id": "adrien_agreste_miraculous_ladybug"
+    },
+    {
+      "nombre": "Alya Cesaire",
+      "genero": "Mujer",
+      "serie": "Miraculous Ladybug",
+      "valor": 700,
+      "tag": "alya_cesaire",
+      "id": "alya_cesaire_miraculous_ladybug"
+    },
+    {
+      "nombre": "Chloe Bourgeois",
+      "genero": "Mujer",
+      "serie": "Miraculous Ladybug",
+      "valor": 800,
+      "tag": "chloe_bourgeois",
+      "id": "chloe_bourgeois_miraculous_ladybug"
+    },
+    {
+      "nombre": "Kagami Tsurugi",
+      "genero": "Mujer",
+      "serie": "Miraculous Ladybug",
+      "valor": 700,
+      "tag": "kagami_tsurugi",
+      "id": "kagami_tsurugi_miraculous_ladybug"
+    },
+    {
+      "nombre": "Starfire",
+      "genero": "Mujer",
+      "serie": "Teen Titans",
+      "valor": 1600,
+      "tag": "starfire",
+      "id": "starfire_teen_titans"
+    },
+    {
+      "nombre": "Raven",
+      "genero": "Mujer",
+      "serie": "Teen Titans",
+      "valor": 1800,
+      "tag": "raven",
+      "id": "raven_teen_titans"
+    },
+    {
+      "nombre": "Beast Boy",
+      "genero": "Hombre",
+      "serie": "Teen Titans",
+      "valor": 1000,
+      "tag": "beast_boy",
+      "id": "beast_boy_teen_titans"
+    },
+    {
+      "nombre": "Cyborg",
+      "genero": "Hombre",
+      "serie": "Teen Titans",
+      "valor": 900,
+      "tag": "cyborg",
+      "id": "cyborg_teen_titans"
+    },
+    {
+      "nombre": "Terra",
+      "genero": "Mujer",
+      "serie": "Teen Titans",
+      "valor": 700,
+      "tag": "terra",
+      "id": "terra_teen_titans"
+    },
+    {
+      "nombre": "Trevor Belmont",
+      "genero": "Hombre",
+      "serie": "Castlevania",
+      "valor": 1100,
+      "tag": "trevor_belmont",
+      "id": "trevor_belmont_castlevania"
+    },
+    {
+      "nombre": "Sypha Belnades",
+      "genero": "Mujer",
+      "serie": "Castlevania",
+      "valor": 1100,
+      "tag": "sypha_belnades",
+      "id": "sypha_belnades_castlevania"
+    },
+    {
+      "nombre": "Alucard",
+      "genero": "Hombre",
+      "serie": "Castlevania",
+      "valor": 1700,
+      "tag": "alucard",
+      "id": "alucard_castlevania"
+    },
+    {
+      "nombre": "Carmilla",
+      "genero": "Mujer",
+      "serie": "Castlevania",
+      "valor": 1000,
+      "tag": "carmilla",
+      "id": "carmilla_castlevania"
+    },
+    {
+      "nombre": "Lenore",
+      "genero": "Mujer",
+      "serie": "Castlevania",
+      "valor": 800,
+      "tag": "lenore",
+      "id": "lenore_castlevania"
+    },
+    {
+      "nombre": "Wirt",
+      "genero": "Hombre",
+      "serie": "Over the Garden Wall",
+      "valor": 900,
+      "tag": "wirt",
+      "id": "wirt_over_the_garden_wall"
+    },
+    {
+      "nombre": "Gregory",
+      "genero": "Hombre",
+      "serie": "Over the Garden Wall",
+      "valor": 700,
+      "tag": "gregory",
+      "id": "gregory_over_the_garden_wall"
+    },
+    {
+      "nombre": "Beatrice",
+      "genero": "Mujer",
+      "serie": "Over the Garden Wall",
+      "valor": 800,
+      "tag": "beatrice",
+      "id": "beatrice_over_the_garden_wall"
+    },
+    {
+      "nombre": "The Beast",
+      "genero": "Desconocido",
+      "serie": "Over the Garden Wall",
+      "valor": 600,
+      "tag": "the_beast",
+      "id": "the_beast_over_the_garden_wall"
+    },
+    {
+      "nombre": "BoJack Horseman",
+      "genero": "Hombre",
+      "serie": "BoJack Horseman",
+      "valor": 1300,
+      "tag": "bojack_horseman",
+      "id": "bojack_horseman_bojack_horseman"
+    },
+    {
+      "nombre": "Princess Carolyn",
+      "genero": "Mujer",
+      "serie": "BoJack Horseman",
+      "valor": 800,
+      "tag": "princess_carolyn",
+      "id": "princess_carolyn_bojack_horseman"
+    },
+    {
+      "nombre": "Diane Nguyen",
+      "genero": "Mujer",
+      "serie": "BoJack Horseman",
+      "valor": 800,
+      "tag": "diane_nguyen",
+      "id": "diane_nguyen_bojack_horseman"
+    },
+    {
+      "nombre": "Todd Chavez",
+      "genero": "Hombre",
+      "serie": "BoJack Horseman",
+      "valor": 900,
+      "tag": "todd_chavez",
+      "id": "todd_chavez_bojack_horseman"
+    },
+    {
+      "nombre": "Mr. Peanutbutter",
+      "genero": "Hombre",
+      "serie": "BoJack Horseman",
+      "valor": 900,
+      "tag": "mr_peanutbutter",
+      "id": "mr_peanutbutter_bojack_horseman"
     }
   ]
 }

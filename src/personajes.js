@@ -1713,7 +1713,40 @@ async function manejarMensajePersonajes(sock, msg) {
         // 🎁 REGALAR PERSONAJE
         case 'givechar':
         case 'givewaifu':
-        case 'regalar': {
+        case 'regalar':
+        case 'giveallharem': {
+            // REGALAR_TODO
+            const palabras = args.map(x => x.toLowerCase());
+            const todo = palabras.includes('all') || palabras.includes('todo') ||
+                String(msg.message.extendedTextMessage?.text || '').toLowerCase().startsWith('#giveallharem');
+            if (todo) {
+                const destino = (msg.message.extendedTextMessage?.contextInfo?.mentionedJid || [])
+                    .map(j => resolverJid(j.replace(/:\d+@/, '@')))
+                    .filter(j => j && j.endsWith('@g.us') === false)[0];
+                if (!destino) return sock.sendMessage(jid, { text: `${ERR} Uso: #regalar all @usuario` }, Q);
+                if (destino === senderJid) return sock.sendMessage(jid, { text: `${ERR} No puedes regalarte tu propio harem.` }, Q);
+                const mios = [...getHaremGrupo(u, groupId), ...(u.harem || [])];
+                if (!mios.length) return sock.sendMessage(jid, { text: `${ERR} Tu harem está vacío.` }, Q);
+                if (palabras.includes('confirmar') === false) {
+                    return sock.sendMessage(jid, { text: `${INFO} Vas a regalar *${mios.length}* personajes y no se puede deshacer.\nEscribe: *#regalar all @usuario confirmar*` }, Q);
+                }
+                const otro = asegurarUsuario(usuarios, destino);
+                const suyos = getHaremGrupo(otro, groupId);
+                const repetidos = [];
+                let dados = 0;
+                for (const p of mios) {
+                    if (estaEnHarem(suyos, obtenerNombrePersonajeValor(p))) repetidos.push(p);
+                    else { suyos.push(p); dados++; }
+                }
+                u.haremGrupo[groupId] = repetidos;
+                u.harem = [];
+                usuarios[senderJid] = u;
+                usuarios[destino] = otro;
+                guardarUsuarios(usuarios);
+                const aviso = repetidos.length ? `\n${repetidos.length} se quedaron contigo porque ya los tenía.` : '';
+                await sock.sendMessage(jid, { text: `${OK} \`${pushName}\` regaló ${dados} personajes a \`${destino.split('@')[0]}\`${aviso}` }, Q);
+                break;
+            }
             const mencionados = (msg.message.extendedTextMessage?.contextInfo?.mentionedJid || [])
                 .map(j => resolverJid(j.replace(/:\d+@/, '@')))
                 .filter(j => j && !j.endsWith('@g.us') && !j.endsWith('@broadcast'));
@@ -1740,35 +1773,6 @@ async function manejarMensajePersonajes(sock, msg) {
             guardarUsuarios(usuarios);
             await sock.sendMessage(jid, {
                 text: `${OK} \`${pushName}\` regaló a *${nombre}* a \`${objetivoJid.split('@')[0]}\``
-            }, Q);
-            break;
-        }
-
-        // 🎁 REGALAR TODO EL HAREM
-        case 'giveallharem': {
-            const mencionados = (msg.message.extendedTextMessage?.contextInfo?.mentionedJid || [])
-                .map(j => resolverJid(j.replace(/:\d+@/, '@')))
-                .filter(j => j && !j.endsWith('@g.us') && !j.endsWith('@broadcast'));
-            if (!mencionados.length) return sock.sendMessage(jid, { text: `${ERR} Uso: #giveallharem @usuario` }, Q);
-            const haremGiveAll = getHaremGrupo(u, groupId);
-            const legacyGiveAll = (u.harem || []);
-            if (!haremGiveAll.length && !legacyGiveAll.length) return sock.sendMessage(jid, { text: `${ERR} Tu harem está vacío.` }, Q);
-
-            const objetivoJid = mencionados[0];
-            const u2 = asegurarUsuario(usuarios, objetivoJid);
-            const haremDest = getHaremGrupo(u2, groupId);
-            for (const p of [...haremGiveAll, ...legacyGiveAll]) {
-                const nombreP = obtenerNombrePersonajeValor(p);
-                if (!estaEnHarem(haremDest, nombreP)) haremDest.push(p);
-            }
-            const total = haremGiveAll.length + legacyGiveAll.length;
-            u.haremGrupo[groupId] = [];
-            u.harem = [];
-            usuarios[senderJid] = u;
-            usuarios[objetivoJid] = u2;
-            guardarUsuarios(usuarios);
-            await sock.sendMessage(jid, {
-                text: `${OK} \`${pushName}\` regaló todos sus personajes (${total}) a \`${objetivoJid.split('@')[0]}\``
             }, Q);
             break;
         }
@@ -2783,7 +2787,7 @@ async function manejarMensajePersonajes(sock, msg) {
 
 module.exports = {
     manejarMensajePersonajes, migracionDuplicados, validarIntegridadPersonajes,
-    _internos: {
+    _internos: { buscarImagenPersonajeConFallback,
         formatCaption, extraerNombreCitado, extraerSerieCitada, cartaCitadaEsRollActivo,
         resolverTagPersonaje, construirQueriesPersonaje, _evaluarTagDanbooru, _tryPixiv,
         _descargarDePools, _descargarImagenSegura, filtrarPinsPorNombre, _enviarCartaConImagen,

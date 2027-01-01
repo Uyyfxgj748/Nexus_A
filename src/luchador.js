@@ -1,10 +1,11 @@
 // Luchadores del harem: elegir, entrenar y mejorar
 const { getUsuario, guardarUsuario } = require('./database');
+const { tarjeta, imagenPersonaje, enviar } = require('./imagenes_juego');
 
 const NIVEL_MAX = 50;
 const CADA_ENTRENO = 2 * 60 * 60 * 1000;
 const PAGADAS_POR_DIA = 3;
-const STATS = { ataque: '⚔️ Ataque', defensa: '🛡️ Defensa', vida: '❤️ Vida' };
+const STATS = { ataque: '⟡ Ataque', defensa: '☾ Defensa', vida: '♡ Vida' };
 
 const limpiar = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const nivelDe = p => p.ataque + p.defensa + p.vida;
@@ -28,17 +29,23 @@ function datos(u, jid) {
 // Devuelve el luchador activo solo si sigue en el harem
 function activo(u, jid) {
     const d = datos(u, jid);
-    return d.activo && harem(u, jid).some(p => clave(p) === d.activo) ? d.personajes[d.activo] : null;
+    const enHarem = d.activo && harem(u, jid).find(p => clave(p) === d.activo);
+    const p = enHarem && d.personajes[d.activo];
+    if (!p) return null;
+    // El nombre y la serie siempre como salen en el harem
+    p.nombre = enHarem.nombre;
+    p.serie = enHarem.serie || p.serie || '';
+    return p;
 }
 
 function ficha(p) {
     const avance = nivelDe(p) >= NIVEL_MAX ? 'Nivel máximo' : `Siguiente mejora: ${precioDe(p).toLocaleString('es-CO')} nexcoins`;
     const lineas = Object.entries(STATS).map(([s, n]) => `${n}: *${p[s]}*  (entreno ${p.progreso[s] || 0}/${entrenosDe(p)})`);
-    return `🥊 *${p.nombre}* — Nivel ${nivelDe(p)}/${NIVEL_MAX}\n\n${lineas.join('\n')}\n\n${avance}`;
+    return tarjeta(p.nombre, [...(p.serie ? [`❦ ${p.serie}`] : []), `✧ Nivel ${nivelDe(p)}/${NIVEL_MAX}`, ...lineas], avance, true);
 }
 
 async function cmdLuchador(sock, jid, senderJid, comando, args) {
-    const decir = text => sock.sendMessage(jid, { text });
+    const decir = text => sock.sendMessage(jid, { text: text.startsWith('꒰') || text.includes('\n꒰') ? text : `✧ ${text}` });
     if (!jid.endsWith('@g.us')) return decir('Los luchadores solo funcionan en grupos.');
     const u = getUsuario(senderJid);
     const d = datos(u, jid);
@@ -56,13 +63,14 @@ async function cmdLuchador(sock, jid, senderJid, comando, args) {
         const k = clave(hallados[0]);
         d.personajes[k] = d.personajes[k] || { nombre: hallados[0].nombre, ataque: 0, defensa: 0, vida: 0, progreso: {} };
         d.activo = k;
+        d.personajes[k].serie = hallados[0].serie || '';
         guardarUsuario(senderJid, u);
-        return decir('Luchador elegido.\n\n' + ficha(d.personajes[k]));
+        return enviar(sock, jid, ficha(d.personajes[k]), await imagenPersonaje(d.personajes[k]));
     }
 
     const p = activo(u, jid);
     if (!p) return decir('No tienes un luchador en tu harem. Usa: #elegirchar <nombre>');
-    if (comando === 'mychar') return decir(ficha(p));
+    if (comando === 'mychar') return enviar(sock, jid, ficha(p), await imagenPersonaje(p));
 
     if (!Object.hasOwn(STATS, texto)) return decir(`Usa: #${comando} ataque | defensa | vida`);
     if (nivelDe(p) >= NIVEL_MAX) return decir(`${p.nombre} ya está al nivel máximo.`);
@@ -78,7 +86,7 @@ async function cmdLuchador(sock, jid, senderJid, comando, args) {
             p[texto] += 1;
         }
         guardarUsuario(senderJid, u);
-        return decir((subio ? `¡Subió ${STATS[texto]}!` : 'Entrenamiento completado.') + '\n\n' + ficha(p));
+        return enviar(sock, jid, (subio ? `✧ ¡Subió ${STATS[texto]}!` : '✧ Entrenamiento completado.') + '\n\n' + ficha(p), await imagenPersonaje(p));
     }
 
     // mejorarchar
@@ -93,7 +101,7 @@ async function cmdLuchador(sock, jid, senderJid, comando, args) {
     p[texto] += 1;
     d.pagadas += 1;
     guardarUsuario(senderJid, u);
-    return decir(`Mejora comprada (${d.pagadas}/${PAGADAS_POR_DIA} hoy).\n\n` + ficha(p));
+    return enviar(sock, jid, `✧ Mejora comprada (${d.pagadas}/${PAGADAS_POR_DIA} hoy).\n\n` + ficha(p), await imagenPersonaje(p));
 }
 
 module.exports = { cmdLuchador, activo };

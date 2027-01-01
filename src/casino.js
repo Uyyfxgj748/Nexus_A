@@ -158,7 +158,7 @@ async function cmdStand(sock, jid, senderJid) {
 // ══════════════════════════════════════════
 //  SLOTS ANIMADOS
 // ══════════════════════════════════════════
-const SIMBOLOS = ['♧', '◆', '◇', '☆', '◈', '7', '⛀'];
+const SIMBOLOS = ['♠️', '♥️', '♣️', '🔔', '⭐', '💎', '7️⃣']; // ESTILO_NEXUS
 
 const CASINO_PATH = path.join(__dirname, '../data/casino.json');
 
@@ -182,7 +182,8 @@ const _sleep = ms => new Promise(r => setTimeout(r, ms));
 const _rand  = () => SIMBOLOS[Math.floor(Math.random() * SIMBOLOS.length)];
 
 function _buildFrame(a, b, c, footer) {
-    return `${H('S L O T S')}\n\n┌─────────────────┐\n│   ${a}  ${b}  ${c}   │\n└─────────────────┘\n\n${footer}`;
+    const pie = footer.split('\n').filter(l => l.trim()).map(l => '┊ ' + l).join('\n');
+    return `꒰ঌ 𝐒𝐋𝐎𝐓𝐒 ໒꒱\n୨୧ ─────── ୨୧\n┊  ${a}  ┊  ${b}  ┊  ${c}  ┊\n୨୧ ─────── ୨୧\n${pie}`;
 }
 
 async function cmdSlots(sock, jid, senderJid, args) {
@@ -208,7 +209,7 @@ async function cmdSlots(sock, jid, senderJid, args) {
     const s3 = SIMBOLOS[Math.floor(Math.random() * SIMBOLOS.length)];
 
     const sent = await sock.sendMessage(jid, {
-        text: _buildFrame('◇', '◇', '◇', '_Girando..._')
+        text: _buildFrame('❔', '❔', '❔', '_Girando..._')
     });
     const key = sent?.key;
 
@@ -224,18 +225,18 @@ async function cmdSlots(sock, jid, senderJid, args) {
     let msg = '';
 
     if (s1 === s2 && s2 === s3) {
-        if (s1 === '7') {
+        if (s1 === '7️⃣') {
             ganancia = JACKPOT_POOL.monto;
             u.contadores.jackpotsGanados = (u.contadores.jackpotsGanados || 0) + 1;
             JACKPOT_POOL.monto = 500000;
             persistirJackpot();
             msg = `${OK} *JACKPOT* — Ganaste *${ganancia.toLocaleString()} ⓃNexCoins*`;
-        } else if (s1 === '◈') {
+        } else if (s1 === '💎') {
             ganancia = apuesta * 10;
-            msg = `${FI} *TRIPLE ◈ — x10* — +*${ganancia.toLocaleString()} ⓃNexCoins*`;
-        } else if (s1 === '☆') {
+            msg = `${FI} *TRIPLE 💎 — x10* — +*${ganancia.toLocaleString()} ⓃNexCoins*`;
+        } else if (s1 === '⭐') {
             ganancia = apuesta * 5;
-            msg = `${F} *TRIPLE ☆ — x5* — +*${ganancia.toLocaleString()} ⓃNexCoins*`;
+            msg = `${F} *TRIPLE ⭐ — x5* — +*${ganancia.toLocaleString()} ⓃNexCoins*`;
         } else {
             ganancia = apuesta * 3;
             msg = `${OK} *TRIPLE — x3* — +*${ganancia.toLocaleString()} ⓃNexCoins*`;
@@ -249,7 +250,7 @@ async function cmdSlots(sock, jid, senderJid, args) {
     }
 
     const evSlots = obtenerEventoActivo(jid);
-    if (ganancia > 0 && s1 !== '7') {
+    if (ganancia > 0 && s1 !== '7️⃣') {
         if (evSlots?.tipo === 'fiebre_casino') {
             ganancia *= 2;
             msg += '\n| Fiebre de Casino — Ganancias x2';

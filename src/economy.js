@@ -122,7 +122,7 @@ async function cmdDiario(sock, jid, senderJid) {
         const horas   = Math.floor(restante / 3600000);
         const minutos = Math.floor((restante % 3600000) / 60000);
         await sock.sendMessage(jid, {
-            text: `${WARN} Ya recogiste tu diario. Vuelve en *${horas}h ${minutos}m*\n${FI} Racha actual » *${u.dailyStreak || 1}* día(s)`
+            text: require('./imagenes_juego').tarjeta('Daily', ['☾ Ya recogiste tu diario', `⌕ Vuelve en *${horas}h ${minutos}m*`, `♡ Racha: *${u.dailyStreak || 1}* día(s)`])
         });
         return;
     }
@@ -188,7 +188,14 @@ async function cmdDiario(sock, jid, senderJid) {
         : `${FI} _Racha iniciada — reclama cada día para más bonus_`;
 
     await sock.sendMessage(jid, {
-        text: `${H('Recompensa Diaria')}\n\n${FE} Base » *+${base.toLocaleString()} ⓃNC*\n${streak > 1 ? `${FS} Bonus racha » *+${bonus.toLocaleString()} ⓃNC*\n` : ''}${FI} Total » *+${ganadas.toLocaleString()} ⓃNC*${eventoMsg}\n${rachaMsg}\n\n${F} Saldo » *${u.monedas.toLocaleString()} ⓃNC*`
+        text: require('./imagenes_juego').tarjeta('Recompensa diaria', [
+            `⟡ Base: *+${base.toLocaleString()} ⓃNC*`,
+            ...(streak > 1 ? [`✧ Bonus racha: *+${bonus.toLocaleString()} ⓃNC*`] : []),
+            `❀ Total: *+${ganadas.toLocaleString()} ⓃNC*`,
+            ...eventoMsg.split('\n').filter(Boolean).map(l => '⊹ ' + l.replace('| ', '')),
+            streak > 1 ? `♡ Racha: día *${streak}*` : '♡ Racha iniciada',
+            `☾ Saldo: *${u.monedas.toLocaleString()} ⓃNC*`,
+        ])
     });
 }
 

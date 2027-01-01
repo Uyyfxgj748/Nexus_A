@@ -1249,12 +1249,9 @@ async function cmdToggleNsfw(sock, jid, groupMetadata, senderJid, args) {
     const g = getGrupo(jid);
     g.nsfw = opcion === 'enable' || opcion === 'on';
     guardarGrupo(jid, g);
-    const texto = g.nsfw
-        ? '🔞 *NSFW activado ✅*\n\nYa pueden usar los comandos +18 en este grupo.\n' +
-          'Usa *#menunsfw* para ver la lista.\n\n' +
-          '_El gacha (#rw) también mostrará imágenes +18 de los personajes._'
-        : '🔞 *NSFW desactivado ❌*\n\nLos comandos +18 ya no están disponibles en este grupo.\n\n' +
-          '_El gacha (#rw) volverá a usar solo imágenes aptas para todo público._';
+    const texto = require('./imagenes_juego').tarjeta('NSFW', g.nsfw
+        ? ['♡ Estado: *activado*', '✧ Comandos +18 disponibles en este grupo']
+        : ['☾ Estado: *desactivado*', '✧ Comandos +18 no disponibles en este grupo']);
     await sock.sendMessage(jid, { text: texto });
 }
 
